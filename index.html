@@ -18,9 +18,9 @@
 <link rel="icon" href="/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title data-en="labfond — A small toolbox for words and learning">labfond｜言葉と学びのちいさな道具箱</title>
-<meta name="description" content="文字数カウントのモジツール、色名当てクイズ「これは何色？」、多言語クロスワード、多言語単語辞典、JSTQB練習問題など、ブラウザだけで使える無料のウェブツールと学習コンテンツを、使い方の解説やコラムとあわせて公開しています。">
+<meta name="description" content="文字数カウントのモジツールや多言語単語辞典などのツール、ソフトウェアテストの学習サイト、色の名前や漢字の読み方のクイズ、多言語クロスワードのゲームなど、ブラウザだけで使える無料のサイトを、使い方の解説やコラムとあわせて公開しています。">
 <meta property="og:title" content="labfond｜言葉と学びのちいさな道具箱">
-<meta property="og:description" content="文字数カウントのモジツール、色名当てクイズ「これは何色？」、多言語クロスワード、多言語単語辞典、JSTQB練習問題など、ブラウザだけで使える無料のウェブツールと学習コンテンツを、使い方の解説やコラムとあわせて公開しています。">
+<meta property="og:description" content="文字数カウントのモジツールや多言語単語辞典などのツール、ソフトウェアテストの学習サイト、色の名前や漢字の読み方のクイズ、多言語クロスワードのゲームなど、ブラウザだけで使える無料のサイトを、使い方の解説やコラムとあわせて公開しています。">
 <meta property="og:url" content="https://labfond.com/">
 <meta property="og:type" content="website">
 <style>
@@ -157,6 +157,24 @@
   .tool-card:hover .tool-arrow { color: var(--accent); transform: translateX(3px); }
   .tool-links a { position: relative; z-index: 1; }
   .tool-links .lbl { font-size: 0.75rem; color: var(--text-sub); }
+
+  /* categories */
+  .hero { background: radial-gradient(120% 140% at 0% 0%, var(--accent-soft) 0%, transparent 60%), var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 32px; }
+  .hero-points { background: var(--bg); }
+  .cat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .cat-chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 700; transition: border-color .15s; }
+  .cat-chip:hover { border-color: var(--c); }
+  .cat-chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+  .cat-chip .n { font-size: 0.72rem; color: var(--text-sub); font-weight: 600; }
+  .cat { margin-top: 44px; scroll-margin-top: 16px; }
+  .cat-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .cat-mark { width: 6px; align-self: stretch; min-height: 40px; border-radius: 3px; background: var(--c); }
+  .cat-head h2 { font-size: 1.3rem; font-weight: 800; margin: 0; }
+  .cat-head p { font-size: 0.85rem; color: var(--text-sub); margin: 2px 0 0; }
+  .cat .tool-card { border-top: 3px solid var(--c); }
+  .cat .tool-card:hover { border-color: var(--c); }
+  .cat .tool-card:hover .tool-arrow { color: var(--c); }
+  @media (max-width: 760px) { .hero { padding: 22px 18px; } }
 </style>
 </head>
 <body>
@@ -165,7 +183,7 @@
     <a class="site-brand" href="/">labfond</a>
     <div class="header-right">
       <nav class="site-nav">
-        <a href="/#tools" data-en="Tools">ツール</a>
+        <a href="/#sites" data-en="Sites">サイト一覧</a>
         <a href="/articles/" data-en="Columns">コラム</a>
         <a href="/about.html" data-en="About">運営者情報</a>
       </nav>
@@ -176,7 +194,13 @@
   <section class="hero">
     <div>
       <h1 data-en="A small toolbox&lt;br&gt;for words and learning.">言葉と学びの、<br>ちいさな道具箱。</h1>
-      <p data-en="Free tools and quizzes that run right in your browser — a character counter, a color-name quiz, a multilingual crossword, a multilingual word dictionary and more.">文字数カウントや色の名前クイズ、多言語のクロスワードや単語辞典など、ブラウザだけで使える無料のツールとクイズを集めています。</p>
+      <p data-en="Free tools, learning sites, quizzes and games that run right in your browser.">便利なツールから、学習サイト、クイズ、ゲームまで。ブラウザだけで使える無料のサイトを集めています。</p>
+      <nav class="cat-chips" aria-label="カテゴリ">
+        <a class="cat-chip" href="#cat-tool" style="--c:#3b6ef6"><span class="dot"></span><span data-en="Tools">ツール</span><span class="n">2</span></a>
+        <a class="cat-chip" href="#cat-learn" style="--c:#1f9d6b"><span class="dot"></span><span data-en="Learning">学習サイト</span><span class="n">3</span></a>
+        <a class="cat-chip" href="#cat-quiz" style="--c:#e0812a"><span class="dot"></span><span data-en="Quizzes">クイズ</span><span class="n">2</span></a>
+        <a class="cat-chip" href="#cat-game" style="--c:#9b5de5"><span class="dot"></span><span data-en="Games">ゲーム</span><span class="n">1</span></a>
+      </nav>
     </div>
     <ul class="hero-points">
       <li><b>✓</b><span data-en="Free, no sign-up">すべて無料・会員登録なし</span></li>
@@ -185,8 +209,16 @@
     </ul>
   </section>
 
-  <div class="section-head" id="tools"><h2 data-en="Tools">ツール</h2></div>
-  <div class="tool-grid">
+  <div id="sites"></div>
+  <section class="cat" id="cat-tool" style="--c:#3b6ef6">
+    <div class="cat-head">
+      <span class="cat-mark" aria-hidden="true"></span>
+      <div>
+        <h2 data-en="Tools">ツール</h2>
+        <p data-en="Handy utilities — count characters or look up a word in many languages">作業にすぐ使える、文字数カウントや多言語の調べもの</p>
+      </div>
+    </div>
+    <div class="tool-grid">
     <article class="tool-card">
       <span class="tool-arrow" aria-hidden="true">→</span>
       <div class="tool-top">
@@ -202,29 +234,6 @@
     <article class="tool-card">
       <span class="tool-arrow" aria-hidden="true">→</span>
       <div class="tool-top">
-        <span class="tool-icon tool-icon-color" aria-hidden="true"></span>
-        <div><h3 class="tool-name"><a href="https://colorquiz.labfond.com/" data-en="What Color Is This?">これは何色？</a></h3><p class="tool-tag" data-en="Color name quiz">色の名前当てクイズ</p></div>
-      </div>
-      <p data-en="Look at a color and pick its correct name from four choices. Five levels take you from everyday colors like red and blue to traditional Japanese colors such as kurenai and asagi-iro. After each correct answer you&#x27;ll see where the color name comes from and how it is used — great for designers who want to learn color names, or anyone curious about Japanese color culture.">表示された色を見て、正しい色の名前を4択で選ぶクイズです。赤や青などの定番の色から、紅（くれない）や浅葱色（あさぎいろ）といった日本の伝統色まで、5つのレベルがあります。正解後には色の由来や使われ方が表示されるので、デザインで色名を正確に覚えたい人や、日本の色の文化に興味がある人におすすめです。</p>
-      <div class="tool-links">
-        <a href="https://colorquiz.labfond.com/wairo.html" data-en="Traditional Japanese colors">和色図鑑</a>
-        <a href="https://colorquiz.labfond.com/hex-color-code.html" data-en="Reading HEX color codes">カラーコードの読み方</a>
-      </div>
-    </article>
-    <article class="tool-card">
-      <span class="tool-arrow" aria-hidden="true">→</span>
-      <div class="tool-top">
-        <span class="tool-icon" aria-hidden="true">あA</span>
-        <div><h3 class="tool-name"><a href="https://crossword.labfond.com/" data-en="Multilingual Crossword">多言語クロスワード</a></h3><p class="tool-tag" data-en="Japanese · Korean · English">日本語・한국어・English</p></div>
-      </div>
-      <p data-en="A crossword puzzle you can play in Japanese, Korean or English. Choose a topic such as fruit, animals or countries and a difficulty level, and a new puzzle is generated on the spot. Clues are written in the language you choose, so it doubles as practice for learning words together with their meanings.">日本語・韓国語・英語の3つの言語で遊べるクロスワードパズルです。果物・動物・国などのお題と、初級・中級・上級の難易度を選ぶと、その場でパズルが自動で作られます。ヒントは選んだ言語で書かれているので、韓国語や英語の単語を意味と一緒に覚える練習にもなります。</p>
-      <div class="tool-links">
-        <a href="https://crossword.labfond.com/howto.html" data-en="How to play">遊び方</a>
-      </div>
-    </article>
-    <article class="tool-card">
-      <span class="tool-arrow" aria-hidden="true">→</span>
-      <div class="tool-top">
         <span class="tool-icon" style="background:#234b6e;color:#fff" aria-hidden="true">言</span>
         <div><h3 class="tool-name"><a href="https://kotoba.labfond.com/" data-en="How to Say It in World Languages">世界の言葉でなんて言う？</a></h3><p class="tool-tag" data-en="Multilingual word dictionary">多言語単語辞典</p></div>
       </div>
@@ -233,18 +242,17 @@
         <a href="https://kotoba.labfond.com/words/" data-en="Word list">収録語一覧</a>
       </div>
     </article>
-    <article class="tool-card">
-      <span class="tool-arrow" aria-hidden="true">→</span>
-      <div class="tool-top">
-        <span class="tool-icon" style="background:#b8452f;color:#fff" aria-hidden="true">読</span>
-        <div><h3 class="tool-name"><a href="https://kanjireadings.labfond.com/" data-en="Kanji Readings Quiz">漢字の読み分けクイズ</a></h3><p class="tool-tag" data-en="Kanji reading quiz (for learners of Japanese, in English)">漢字の読み方クイズ（英語・日本語学習者向け）</p></div>
+    </div>
+  </section>
+  <section class="cat" id="cat-learn" style="--c:#1f9d6b">
+    <div class="cat-head">
+      <span class="cat-mark" aria-hidden="true"></span>
+      <div>
+        <h2 data-en="Learning">学習サイト</h2>
+        <p data-en="Learn software testing and engineering roles, hands-on">ソフトウェアテストやエンジニアの仕事を、手を動かしながら学ぶ</p>
       </div>
-      <p data-en="Many kanji have more than one reading: 生 has 12 and 下 has 12 in the official Jōyō list. This quiz uses real sentences to teach which reading fits, with Easy, Hard and Very hard levels. Each kanji has its own page listing every reading with example words and tips for telling them apart. The site is written in English.">生や下のように、1つの漢字にたくさんの読み方がある漢字（常用漢字表で生は12通り、下も12通り）を、実際の文章で読み分けるクイズです。やさしい・むずかしい・超むずかしいの3段階があり、漢字ごとに全部の読み方と例の単語、見分け方のコツをまとめたページもあります。サイト本体は英語で書かれています。</p>
-      <div class="tool-links">
-        <a href="https://kanjireadings.labfond.com/kanji/sei-life/" data-en="All readings of 生">生の読み方一覧</a>
-        <a href="https://kanjireadings.labfond.com/kanji/ka-down/" data-en="All readings of 下">下の読み方一覧</a>
-      </div>
-    </article>
+    </div>
+    <div class="tool-grid">
     <article class="tool-card">
       <span class="tool-arrow" aria-hidden="true">→</span>
       <div class="tool-top">
@@ -280,7 +288,65 @@
         <a href="https://engineer-map.labfond.com/check.html" data-en="Job posting checker">募集要項チェック</a>
       </div>
     </article>
-  </div>
+    </div>
+  </section>
+  <section class="cat" id="cat-quiz" style="--c:#e0812a">
+    <div class="cat-head">
+      <span class="cat-mark" aria-hidden="true"></span>
+      <div>
+        <h2 data-en="Quizzes">クイズ</h2>
+        <p data-en="Learn color names and kanji readings through quizzes">色の名前や漢字の読み方を、クイズで楽しく覚える</p>
+      </div>
+    </div>
+    <div class="tool-grid">
+    <article class="tool-card">
+      <span class="tool-arrow" aria-hidden="true">→</span>
+      <div class="tool-top">
+        <span class="tool-icon tool-icon-color" aria-hidden="true"></span>
+        <div><h3 class="tool-name"><a href="https://colorquiz.labfond.com/" data-en="What Color Is This?">これは何色？</a></h3><p class="tool-tag" data-en="Color name quiz">色の名前当てクイズ</p></div>
+      </div>
+      <p data-en="Look at a color and pick its correct name from four choices. Five levels take you from everyday colors like red and blue to traditional Japanese colors such as kurenai and asagi-iro. After each correct answer you&#x27;ll see where the color name comes from and how it is used — great for designers who want to learn color names, or anyone curious about Japanese color culture.">表示された色を見て、正しい色の名前を4択で選ぶクイズです。赤や青などの定番の色から、紅（くれない）や浅葱色（あさぎいろ）といった日本の伝統色まで、5つのレベルがあります。正解後には色の由来や使われ方が表示されるので、デザインで色名を正確に覚えたい人や、日本の色の文化に興味がある人におすすめです。</p>
+      <div class="tool-links">
+        <a href="https://colorquiz.labfond.com/wairo.html" data-en="Traditional Japanese colors">和色図鑑</a>
+        <a href="https://colorquiz.labfond.com/hex-color-code.html" data-en="Reading HEX color codes">カラーコードの読み方</a>
+      </div>
+    </article>
+    <article class="tool-card">
+      <span class="tool-arrow" aria-hidden="true">→</span>
+      <div class="tool-top">
+        <span class="tool-icon" style="background:#b8452f;color:#fff" aria-hidden="true">読</span>
+        <div><h3 class="tool-name"><a href="https://kanjireadings.labfond.com/" data-en="Kanji Readings Quiz">漢字の読み分けクイズ</a></h3><p class="tool-tag" data-en="Kanji reading quiz (for learners of Japanese, in English)">漢字の読み方クイズ（英語・日本語学習者向け）</p></div>
+      </div>
+      <p data-en="Many kanji have more than one reading: 生 has 12 and 下 has 12 in the official Jōyō list. This quiz uses real sentences to teach which reading fits, with Easy, Hard and Very hard levels. Each kanji has its own page listing every reading with example words and tips for telling them apart. The site is written in English.">生や下のように、1つの漢字にたくさんの読み方がある漢字（常用漢字表で生は12通り、下も12通り）を、実際の文章で読み分けるクイズです。やさしい・むずかしい・超むずかしいの3段階があり、漢字ごとに全部の読み方と例の単語、見分け方のコツをまとめたページもあります。サイト本体は英語で書かれています。</p>
+      <div class="tool-links">
+        <a href="https://kanjireadings.labfond.com/kanji/sei-life/" data-en="All readings of 生">生の読み方一覧</a>
+        <a href="https://kanjireadings.labfond.com/kanji/ka-down/" data-en="All readings of 下">下の読み方一覧</a>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section class="cat" id="cat-game" style="--c:#9b5de5">
+    <div class="cat-head">
+      <span class="cat-mark" aria-hidden="true"></span>
+      <div>
+        <h2 data-en="Games">ゲーム</h2>
+        <p data-en="Puzzles that double as language practice">遊びながら語学の練習にもなるパズル</p>
+      </div>
+    </div>
+    <div class="tool-grid">
+    <article class="tool-card">
+      <span class="tool-arrow" aria-hidden="true">→</span>
+      <div class="tool-top">
+        <span class="tool-icon" aria-hidden="true">あA</span>
+        <div><h3 class="tool-name"><a href="https://crossword.labfond.com/" data-en="Multilingual Crossword">多言語クロスワード</a></h3><p class="tool-tag" data-en="Japanese · Korean · English">日本語・한국어・English</p></div>
+      </div>
+      <p data-en="A crossword puzzle you can play in Japanese, Korean or English. Choose a topic such as fruit, animals or countries and a difficulty level, and a new puzzle is generated on the spot. Clues are written in the language you choose, so it doubles as practice for learning words together with their meanings.">日本語・韓国語・英語の3つの言語で遊べるクロスワードパズルです。果物・動物・国などのお題と、初級・中級・上級の難易度を選ぶと、その場でパズルが自動で作られます。ヒントは選んだ言語で書かれているので、韓国語や英語の単語を意味と一緒に覚える練習にもなります。</p>
+      <div class="tool-links">
+        <a href="https://crossword.labfond.com/howto.html" data-en="How to play">遊び方</a>
+      </div>
+    </article>
+    </div>
+  </section>
 
   <div class="section-head"><h2 data-en="Columns">コラム</h2><a href="/articles/" data-en="View all →">すべて見る →</a></div>
   <p class="lead" data-lang="en" hidden>Our columns are currently available in Japanese only.</p>
