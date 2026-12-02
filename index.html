@@ -166,14 +166,14 @@
   .cat-chip:hover { border-color: var(--c); }
   .cat-chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
   .cat-chip .n { font-size: 0.72rem; color: var(--text-sub); font-weight: 600; }
-  .cat { margin-top: 44px; scroll-margin-top: 16px; }
+  .cat-sec { margin-top: 44px; scroll-margin-top: 16px; }
   .cat-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
   .cat-mark { width: 6px; align-self: stretch; min-height: 40px; border-radius: 3px; background: var(--c); }
   .cat-head h2 { font-size: 1.3rem; font-weight: 800; margin: 0; }
   .cat-head p { font-size: 0.85rem; color: var(--text-sub); margin: 2px 0 0; }
-  .cat .tool-card { border-top: 3px solid var(--c); }
-  .cat .tool-card:hover { border-color: var(--c); }
-  .cat .tool-card:hover .tool-arrow { color: var(--c); }
+  .cat-sec .tool-card { border-top: 3px solid var(--c); }
+  .cat-sec .tool-card:hover { border-color: var(--c); }
+  .cat-sec .tool-card:hover .tool-arrow { color: var(--c); }
   @media (max-width: 760px) { .hero { padding: 22px 18px; } }
 </style>
 </head>
@@ -210,7 +210,7 @@
   </section>
 
   <div id="sites"></div>
-  <section class="cat" id="cat-tool" style="--c:#3b6ef6">
+  <section class="cat-sec" id="cat-tool" style="--c:#3b6ef6">
     <div class="cat-head">
       <span class="cat-mark" aria-hidden="true"></span>
       <div>
@@ -244,7 +244,7 @@
     </article>
     </div>
   </section>
-  <section class="cat" id="cat-learn" style="--c:#1f9d6b">
+  <section class="cat-sec" id="cat-learn" style="--c:#1f9d6b">
     <div class="cat-head">
       <span class="cat-mark" aria-hidden="true"></span>
       <div>
@@ -290,7 +290,7 @@
     </article>
     </div>
   </section>
-  <section class="cat" id="cat-quiz" style="--c:#e0812a">
+  <section class="cat-sec" id="cat-quiz" style="--c:#e0812a">
     <div class="cat-head">
       <span class="cat-mark" aria-hidden="true"></span>
       <div>
@@ -325,7 +325,7 @@
     </article>
     </div>
   </section>
-  <section class="cat" id="cat-game" style="--c:#9b5de5">
+  <section class="cat-sec" id="cat-game" style="--c:#9b5de5">
     <div class="cat-head">
       <span class="cat-mark" aria-hidden="true"></span>
       <div>
@@ -379,7 +379,7 @@
       <p>I care about keeping what you type on your own device, and about checking that every calculation and explanation is correct before publishing it.</p>
     </div>
     <dl class="about-facts">
-      <div><dt data-en="Operator">運営者</dt><dd data-en="FD (QA engineer)">FD（QAエンジニア）</dd></div>
+      <div><dt data-en="Operator">運営者</dt><dd>FD</dd></div>
       <div><dt data-en="Price">料金</dt><dd data-en="Free">すべて無料</dd></div>
       <div><dt data-en="More">詳しく</dt><dd><a href="/about.html" data-en="About">運営者情報</a></dd></div>
       <div><dt data-en="Contact">連絡先</dt><dd><a href="/contact.html" data-en="Contact form">お問い合わせ</a></dd></div>
