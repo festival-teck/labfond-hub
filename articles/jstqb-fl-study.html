@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://labfond.com/articles/jstqb-fl-study.html">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK0SS0BLJ9');
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title data-en="JSTQB Foundation Level の勉強の進め方 ― 章ごとの出題数から考える｜labfond">JSTQB Foundation Level の勉強の進め方 ― 章ごとの出題数から考える｜labfond</title>
+<meta name="description" content="JSTQB Foundation Level（シラバス4.0）は40問・60分、26問で合格です。章ごとの出題数から優先順位を考え、シラバスの読み方から模擬試験までの進め方を紹介します。">
+<meta property="og:title" content="JSTQB Foundation Level の勉強の進め方 ― 章ごとの出題数から考える｜labfond">
+<meta property="og:description" content="JSTQB Foundation Level（シラバス4.0）は40問・60分、26問で合格です。章ごとの出題数から優先順位を考え、シラバスの読み方から模擬試験までの進め方を紹介します。">
+<meta property="og:url" content="https://labfond.com/articles/jstqb-fl-study.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JSTQB Foundation Level の勉強の進め方 ― 章ごとの出題数から考える", "description": "JSTQB Foundation Level（シラバス4.0）は40問・60分、26問で合格です。章ごとの出題数から優先順位を考え、シラバスの読み方から模擬試験までの進め方を紹介します。", "datePublished": "2026-12-14", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/jstqb-fl-study.html", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about.html"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
+<style>
+  :root {
+    --bg: #f7f7f8; --panel: #ffffff; --border: #e2e2e6; --text: #1a1a1e;
+    --text-sub: #6b6b74; --accent: #3b6ef6; --accent-soft: #eef2ff; --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
+      --text-sub: #9b9aa3; --accent: #6f93ff; --accent-soft: #262a3f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
+    --text-sub: #9b9aa3; --accent: #6f93ff; --accent-soft: #262a3f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Segoe UI", sans-serif;
+    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+  }
+  .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 20px 0 40px; }
+  .wrap.wide { max-width: 1080px; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
+  .site-brand { font-size: 1.05rem; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: 0.04em; }
+  .site-nav { display: flex; gap: 18px; font-size: 0.85rem; }
+  .site-nav a { color: var(--text-sub); text-decoration: none; }
+  .site-nav a:hover { color: var(--accent); }
+  .site-footer {
+    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    font-size: 0.75rem; color: var(--text-sub);
+  }
+  .site-footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
+  .site-footer a { color: var(--text-sub); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  h1 { font-size: 1.25rem; font-weight: 700; margin: 0 0 4px; }
+  .lead { color: var(--text-sub); font-size: 0.85rem; margin: 0 0 24px; line-height: 1.7; }
+  .doc-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .doc-panel h2 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+  .doc-panel h2:first-child { margin-top: 0; }
+  .doc-panel p, .doc-panel li { font-size: 0.9rem; line-height: 1.85; }
+  .doc-panel ul { margin: 8px 0; padding-left: 1.4em; }
+  .doc-panel a { color: var(--accent); }
+  .profile-row { display: flex; gap: 16px; margin-bottom: 8px; font-size: 0.9rem; }
+  .profile-row .k { width: 96px; flex-shrink: 0; color: var(--text-sub); }
+  .updated { color: var(--text-sub); font-size: 0.8rem !important; margin-top: 24px; }
+  .form-btn {
+    display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 10px;
+    background: var(--accent); color: #fff !important; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+  }
+  .form-btn:hover { opacity: 0.9; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 0 14px; }
+  .section-head h2 { font-size: 1.2rem; font-weight: 800; margin: 0; }
+  .section-head a { font-size: 0.85rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
+  .article-list { list-style: none; padding: 0; margin: 0 0 12px; }
+  .article-list li { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; }
+  .article-list a { font-weight: 700; color: var(--text); text-decoration: none; }
+  .article-list a:hover { color: var(--accent); }
+  .article-list p { margin: 4px 0 0; font-size: 0.84rem; color: var(--text-sub); line-height: 1.7; }
+  .article { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 10px; }
+  .article h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 8px; }
+  .article h2:first-child { margin-top: 0; }
+  .article p, .article li { font-size: 0.92rem; line-height: 1.9; }
+  .article table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 8px 0 16px; }
+  .article th, .article td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
+  .article th { color: var(--text-sub); font-size: 0.8rem; }
+  .article a { color: var(--accent); }
+  .meta { color: var(--text-sub); font-size: 0.8rem; margin: -2px 0 18px; }
+  .note-box { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; font-size: 0.86rem !important; }
+  .tbl { overflow-x: auto; }
+  .more h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 10px; }
+
+  /* language toggle & clickable cards */
+  .header-right { display: flex; align-items: center; gap: 18px; }
+  .lang-toggle { background: var(--panel); border: 1.5px solid var(--border); color: var(--text-sub); font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+  .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  [data-lang][hidden] { display: none !important; }
+  .article-list li { position: relative; transition: border-color .15s; }
+  .article-list li:hover { border-color: var(--accent); }
+  .article-list li > a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="site-brand" href="/">labfond</a>
+    <div class="header-right">
+      <nav class="site-nav">
+        <a href="/#sites" data-en="Sites">サイト一覧</a>
+        <a href="/articles/" data-en="Columns">コラム</a>
+        <a href="/about.html" data-en="About">運営者情報</a>
+      </nav>
+      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+    </div>
+  </header>
+
+  <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
+  <h1>JSTQB Foundation Level の勉強の進め方<br>― 章ごとの出題数から考える</h1>
+  <p class="meta">公開日：2026年12月14日｜運営者：FD</p>
+  <div class="article">
+    <h2>試験の概要</h2>
+    <p>JSTQB認定テスト技術者資格の Foundation Level（FL）は、ソフトウェアテストの入門となる資格です。現在のシラバス（2023V4.0.J02）にもとづく試験は、次のとおりです。</p>
+    <div class="tbl"><table>
+      <tbody>
+        <tr><th>問題数・時間</th><td>選択式40問・60分</td></tr>
+        <tr><th>合格ライン</th><td>65%（26問）</td></tr>
+        <tr><th>受験方法</th><td>ピアソンVUEのテストセンターで、コンピューターを使って受験（CBT）</td></tr>
+      </tbody>
+    </table></div>
+    <p>受験料や申し込みの方法は変わることがあるので、必ず<a href="https://jstqb.jp/" rel="noopener">JSTQBの公式サイト</a>で確認してください。</p>
+
+    <h2>章ごとの出題数を見ると、優先順位が決まる</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>章</th><th>内容</th><th>出題数</th></tr></thead>
+      <tbody>
+        <tr><td>1章</td><td>テストの基礎</td><td>8問</td></tr>
+        <tr><td>2章</td><td>ソフトウェア開発ライフサイクル全体を通してのテスト</td><td>6問</td></tr>
+        <tr><td>3章</td><td>静的テスト</td><td>4問</td></tr>
+        <tr><td>4章</td><td>テスト分析と設計</td><td>11問</td></tr>
+        <tr><td>5章</td><td>テスト活動のマネジメント</td><td>9問</td></tr>
+        <tr><td>6章</td><td>テストツール</td><td>2問</td></tr>
+      </tbody>
+    </table></div>
+    <p>4章・5章・1章の3つで28問、全体の7割を占めます。特に4章は、同値分割・境界値分析・デシジョンテーブル・状態遷移テストといった<b>テスト技法</b>の章で、ケース数を数えたりカバレッジを求めたりする問題が出ます。読むだけでなく、実際に手を動かして解く練習が必要な章です。</p>
+
+    <h2>おすすめの進め方</h2>
+    <ol>
+      <li><b>シラバスをひととおり読む</b>：細かく覚えようとせず、まず全体の流れをつかみます。シラバスと用語集は公式サイトで公開されています。</li>
+      <li><b>用語をおさえる</b>：FLの問題は、用語の意味を正しく区別できるかを問うものが多くあります。「エラー」「欠陥」「故障」のように、日常では同じ意味で使う言葉の違いに注意します。</li>
+      <li><b>章ごとに問題を解く</b>：間違えた問題は、シラバスの該当する節を読み直してから解き直します。</li>
+      <li><b>4章の計算問題をくり返す</b>：境界値のテストケース数、ステートメントカバレッジ・ブランチカバレッジなどは、解き方を覚えれば確実に得点できます。</li>
+      <li><b>模擬試験で時間配分を確かめる</b>：60分で40問なので、1問あたり1分半ほどです。本番と同じ時間で解いて、65%を安定して超えられるか確かめます。</li>
+    </ol>
+
+    <h2>シラバスを読むときのコツ</h2>
+    <p>シラバスの各節には<b>学習目標</b>がついていて、K1（覚えている）・K2（理解している）・K3（使える）のレベルが示されています。K3の項目は、実際に技法を使って答えを出す問題として出やすいので、例題を自分で解けるようにしておきましょう。</p>
+    <p>また、現場でテストの仕事をしている人ほど、<b>職場での言葉の使い方と、シラバスの定義が違う</b>ことでつまずきがちです。問題を解くときは「自分の現場ではどう言うか」ではなく、「シラバスではどう定義されているか」で答えます。</p>
+
+    <h2>問題演習をするなら</h2>
+    <p><a href="https://tesdori.labfond.com/">テスドリ</a>は、筆者が作っている非公式の練習問題サイトです。FLの全6章・259問（計算問題41問を含む）と、本番と同じ40問・60分の模擬試験を無料で解けます。すべての問題に、根拠となるシラバスの節番号と解説をつけています。</p>
+    <p class="note-box">試験の形式や合格ラインは、2026年12月時点の公開情報にもとづいています。最新の情報は必ずJSTQBの公式サイトで確認してください。テスドリの問題はすべてオリジナルで、実際の試験問題ではありません。</p>
+  </div>
+
+  <div class="more">
+    <h2 data-en="More columns">ほかのコラム</h2>
+    <ul class="article-list">
+      <li><a href="/articles/test-viewpoint.html">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a><p>テストケースをいきなり書くと、漏れや重複が起きやすくなります。テスト観点の考え方と洗い出し方、観点表の作り方を、予約フォームの例で解説します。</p></li>
+      <li><a href="/articles/flaky-bug.html">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報</a><p>「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。</p></li>
+      <li><a href="/articles/form-bugs.html">入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと</a><p>前後の空白、全角数字、上限ちょうどの文字数、二重送信、ブラウザの「戻る」…。入力フォームのテストで、筆者が最初に試すことにしている10のパターンを紹介します。</p></li>
+      <li><a href="/articles/korean-numbers.html">韓国語の数字はなぜ2種類？ ― 漢数詞と固有数詞の使い分け</a><p>韓国語には「일, 이, 삼」と「하나, 둘, 셋」の2種類の数字があります。それぞれを使う場面、数える言葉の前で形が変わるルール、時刻や年齢の言い方を整理します。</p></li>
+      <li><a href="/articles/numbers-languages.html">70は「60と10」、80は「4つの20」 ― 言語によって違う数字の数え方</a><p>フランス語の70・80・90、一の位から言うドイツ語、「二」と「两」を使い分ける中国語、4桁で区切る日本語と3桁で区切る英語。言語ごとの数字の数え方のちがいを紹介します。</p></li>
+    </ul>
+  </div>
+  <footer class="site-footer">
+    <span>© 2026 labfond</span>
+    <nav>
+      <a href="/" data-en="Home">トップ</a>
+      <a href="/articles/" data-en="Columns">コラム</a>
+      <a href="/about.html" data-en="About">運営者情報</a>
+      <a href="/privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
+      <a href="/contact.html" data-en="Contact">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+<script>
+(function () {
+  var KEY = "labfond-lang", lang = "ja";
+  try { if (localStorage.getItem(KEY) === "en") lang = "en"; } catch (e) {}
+  var btn = document.getElementById("lang-toggle");
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-lang]").forEach(function (el) { el.hidden = el.getAttribute("data-lang") !== lang; });
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      if (!el.hasAttribute("data-ja")) el.setAttribute("data-ja", el.innerHTML);
+      el.innerHTML = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-ja");
+    });
+    if (btn) btn.textContent = lang === "en" ? "日本語" : "EN";
+  }
+  if (btn) btn.addEventListener("click", function () {
+    lang = lang === "en" ? "ja" : "en";
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

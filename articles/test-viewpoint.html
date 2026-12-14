@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://labfond.com/articles/test-viewpoint.html">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK0SS0BLJ9');
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title data-en="テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する｜labfond">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する｜labfond</title>
+<meta name="description" content="テストケースをいきなり書くと、漏れや重複が起きやすくなります。テスト観点の考え方と洗い出し方、観点表の作り方を、予約フォームの例で解説します。">
+<meta property="og:title" content="テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する｜labfond">
+<meta property="og:description" content="テストケースをいきなり書くと、漏れや重複が起きやすくなります。テスト観点の考え方と洗い出し方、観点表の作り方を、予約フォームの例で解説します。">
+<meta property="og:url" content="https://labfond.com/articles/test-viewpoint.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する", "description": "テストケースをいきなり書くと、漏れや重複が起きやすくなります。テスト観点の考え方と洗い出し方、観点表の作り方を、予約フォームの例で解説します。", "datePublished": "2026-12-14", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/test-viewpoint.html", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about.html"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
+<style>
+  :root {
+    --bg: #f7f7f8; --panel: #ffffff; --border: #e2e2e6; --text: #1a1a1e;
+    --text-sub: #6b6b74; --accent: #3b6ef6; --accent-soft: #eef2ff; --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
+      --text-sub: #9b9aa3; --accent: #6f93ff; --accent-soft: #262a3f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
+    --text-sub: #9b9aa3; --accent: #6f93ff; --accent-soft: #262a3f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Segoe UI", sans-serif;
+    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+  }
+  .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 20px 0 40px; }
+  .wrap.wide { max-width: 1080px; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
+  .site-brand { font-size: 1.05rem; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: 0.04em; }
+  .site-nav { display: flex; gap: 18px; font-size: 0.85rem; }
+  .site-nav a { color: var(--text-sub); text-decoration: none; }
+  .site-nav a:hover { color: var(--accent); }
+  .site-footer {
+    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    font-size: 0.75rem; color: var(--text-sub);
+  }
+  .site-footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
+  .site-footer a { color: var(--text-sub); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  h1 { font-size: 1.25rem; font-weight: 700; margin: 0 0 4px; }
+  .lead { color: var(--text-sub); font-size: 0.85rem; margin: 0 0 24px; line-height: 1.7; }
+  .doc-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .doc-panel h2 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+  .doc-panel h2:first-child { margin-top: 0; }
+  .doc-panel p, .doc-panel li { font-size: 0.9rem; line-height: 1.85; }
+  .doc-panel ul { margin: 8px 0; padding-left: 1.4em; }
+  .doc-panel a { color: var(--accent); }
+  .profile-row { display: flex; gap: 16px; margin-bottom: 8px; font-size: 0.9rem; }
+  .profile-row .k { width: 96px; flex-shrink: 0; color: var(--text-sub); }
+  .updated { color: var(--text-sub); font-size: 0.8rem !important; margin-top: 24px; }
+  .form-btn {
+    display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 10px;
+    background: var(--accent); color: #fff !important; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+  }
+  .form-btn:hover { opacity: 0.9; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 0 14px; }
+  .section-head h2 { font-size: 1.2rem; font-weight: 800; margin: 0; }
+  .section-head a { font-size: 0.85rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
+  .article-list { list-style: none; padding: 0; margin: 0 0 12px; }
+  .article-list li { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; }
+  .article-list a { font-weight: 700; color: var(--text); text-decoration: none; }
+  .article-list a:hover { color: var(--accent); }
+  .article-list p { margin: 4px 0 0; font-size: 0.84rem; color: var(--text-sub); line-height: 1.7; }
+  .article { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 10px; }
+  .article h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 8px; }
+  .article h2:first-child { margin-top: 0; }
+  .article p, .article li { font-size: 0.92rem; line-height: 1.9; }
+  .article table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 8px 0 16px; }
+  .article th, .article td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
+  .article th { color: var(--text-sub); font-size: 0.8rem; }
+  .article a { color: var(--accent); }
+  .meta { color: var(--text-sub); font-size: 0.8rem; margin: -2px 0 18px; }
+  .note-box { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; font-size: 0.86rem !important; }
+  .tbl { overflow-x: auto; }
+  .more h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 10px; }
+
+  /* language toggle & clickable cards */
+  .header-right { display: flex; align-items: center; gap: 18px; }
+  .lang-toggle { background: var(--panel); border: 1.5px solid var(--border); color: var(--text-sub); font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+  .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  [data-lang][hidden] { display: none !important; }
+  .article-list li { position: relative; transition: border-color .15s; }
+  .article-list li:hover { border-color: var(--accent); }
+  .article-list li > a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="site-brand" href="/">labfond</a>
+    <div class="header-right">
+      <nav class="site-nav">
+        <a href="/#sites" data-en="Sites">サイト一覧</a>
+        <a href="/articles/" data-en="Columns">コラム</a>
+        <a href="/about.html" data-en="About">運営者情報</a>
+      </nav>
+      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+    </div>
+  </header>
+
+  <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
+  <h1>テスト観点とは？<br>― テストケースを書く前に「何を確かめるか」を整理する</h1>
+  <p class="meta">公開日：2026年12月14日｜運営者：FD</p>
+  <div class="article">
+    <h2>テストケースから書き始めると起きること</h2>
+    <p>新しい機能のテストを任されたとき、いきなりテストケース（手順と期待結果）を書き始めていないでしょうか。小さな画面ならそれでも回りますが、機能が大きくなると次のようなことが起きがちです。</p>
+    <ul>
+      <li>同じことを確かめるケースが何本もある一方で、まったく確かめていない部分が残る</li>
+      <li>人によってケースの細かさがばらばらになる</li>
+      <li>レビューする人が「何が足りないか」を判断しにくい</li>
+    </ul>
+    <p>そこで役に立つのが、テストケースを書く前に<b>「何を確かめるか」を一覧にしておく</b>ことです。この切り口を、現場では<b>テスト観点</b>と呼びます。</p>
+
+    <h2>観点は「何を」、テストケースは「どうやって」</h2>
+    <p>テスト観点とテストケースの違いを、レストランの予約フォームで考えてみます。</p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>テスト観点</th><th>テストケース</th></tr></thead>
+      <tbody>
+        <tr><td>答える問い</td><td>何を確かめるか</td><td>どうやって確かめるか</td></tr>
+        <tr><td>例</td><td>予約できる人数の上限</td><td>人数に「8」を入れて予約できること／「9」でエラーが出ること</td></tr>
+        <tr><td>粒度</td><td>大まか（数十個程度）</td><td>具体的（観点ごとに数本〜）</td></tr>
+      </tbody>
+    </table></div>
+    <p>観点を先に決めておくと、テストケースは「この観点をどう確かめるか」を考えるだけになります。漏れがあれば観点の段階で見つかり、レビューも観点の一覧を見れば済むようになります。</p>
+
+    <h2>観点の洗い出し方</h2>
+    <p>観点は、いくつかの方向から集めると漏れにくくなります。</p>
+    <ol>
+      <li><b>仕様書の要素から</b>：画面の項目（名前・日付・人数…）と操作（入力・送信・戻る…）を1つずつ拾い、それぞれに確かめることを書きます。</li>
+      <li><b>品質の種類から</b>：機能が正しく動くかだけでなく、使いやすさ、性能、セキュリティなどの切り口でも考えます。ソフトウェアの品質特性をまとめた国際規格 ISO/IEC 25010 の分類が、考えるときの手がかりになります。</li>
+      <li><b>過去のバグから</b>：似た機能でどんなバグが出たかは、そのまま観点になります。</li>
+      <li><b>使う人の行動から</b>：実際のユーザーは、仕様書どおりの順番で操作するとは限りません。途中でブラウザの「戻る」を押す、別のタブで同時に開く、などの行動も観点です。</li>
+    </ol>
+
+    <h2>観点表の例</h2>
+    <p>予約フォームの観点を表にすると、たとえば次のようになります。右の列に「どのテスト技法を使うか」を書いておくと、テストケースを作る段階で迷いません。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>観点</th><th>確かめること</th><th>使う技法</th></tr></thead>
+      <tbody>
+        <tr><td>必須項目</td><td>未入力・空白だけの入力でエラーになるか</td><td>同値分割</td></tr>
+        <tr><td>人数の範囲</td><td>上限・下限ちょうどと、その外側</td><td>境界値分析</td></tr>
+        <tr><td>予約できる日</td><td>当日・定休日・受付期間の端</td><td>境界値分析</td></tr>
+        <tr><td>割引の条件</td><td>会員かどうか×人数×曜日の組み合わせ</td><td>デシジョンテーブル</td></tr>
+        <tr><td>画面の流れ</td><td>入力→確認→完了、確認から戻ったときの入力内容</td><td>状態遷移テスト</td></tr>
+        <tr><td>二重送信</td><td>送信ボタンの連打で予約が2件にならないか</td><td>経験ベース</td></tr>
+        <tr><td>表示</td><td>確認画面と完了メールの内容が入力と一致するか</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>うまく使うコツ</h2>
+    <ul>
+      <li><b>細かくしすぎない</b>：観点が1つのテストケースと同じ細かさになったら、それは観点ではなくケースです。</li>
+      <li><b>優先度をつける</b>：全部を同じ深さでテストする時間はたいていありません。壊れたときの影響が大きい観点から厚くテストします。</li>
+      <li><b>開発者と早めに見せ合う</b>：観点の一覧は、実装前に開発者やプロダクトの担当者と共有すると、「その条件は仕様に書いていなかった」という気づきが生まれやすくなります。</li>
+    </ul>
+
+    <h2>練習するなら</h2>
+    <p><a href="https://otesuto.labfond.com/">テスプラ</a>では、架空のレストラン「おてすと亭」の予約フォームの仕様書を読んで、テスト設計を練習できます。<a href="https://otesuto.labfond.com/techniques.html">テスト技法ガイド</a>では、表の右の列に出てくる技法を解説しています。</p>
+    <p class="note-box">この記事は、筆者（QAエンジニア）の実務経験をもとに書いています。「テスト観点」は現場でよく使われる言葉ですが、JSTQBのシラバスで定義された用語ではなく、意味の幅は職場によって少しずつ違います。</p>
+  </div>
+
+  <div class="more">
+    <h2 data-en="More columns">ほかのコラム</h2>
+    <ul class="article-list">
+      <li><a href="/articles/flaky-bug.html">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報</a><p>「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。</p></li>
+      <li><a href="/articles/form-bugs.html">入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと</a><p>前後の空白、全角数字、上限ちょうどの文字数、二重送信、ブラウザの「戻る」…。入力フォームのテストで、筆者が最初に試すことにしている10のパターンを紹介します。</p></li>
+      <li><a href="/articles/boundary-value.html">境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで</a><p>境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。</p></li>
+      <li><a href="/articles/jstqb-fl-study.html">JSTQB Foundation Level の勉強の進め方 ― 章ごとの出題数から考える</a><p>JSTQB Foundation Level（シラバス4.0）は40問・60分、26問で合格です。章ごとの出題数から優先順位を考え、シラバスの読み方から模擬試験までの進め方を紹介します。</p></li>
+      <li><a href="/articles/korean-numbers.html">韓国語の数字はなぜ2種類？ ― 漢数詞と固有数詞の使い分け</a><p>韓国語には「일, 이, 삼」と「하나, 둘, 셋」の2種類の数字があります。それぞれを使う場面、数える言葉の前で形が変わるルール、時刻や年齢の言い方を整理します。</p></li>
+    </ul>
+  </div>
+  <footer class="site-footer">
+    <span>© 2026 labfond</span>
+    <nav>
+      <a href="/" data-en="Home">トップ</a>
+      <a href="/articles/" data-en="Columns">コラム</a>
+      <a href="/about.html" data-en="About">運営者情報</a>
+      <a href="/privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
+      <a href="/contact.html" data-en="Contact">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+<script>
+(function () {
+  var KEY = "labfond-lang", lang = "ja";
+  try { if (localStorage.getItem(KEY) === "en") lang = "en"; } catch (e) {}
+  var btn = document.getElementById("lang-toggle");
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-lang]").forEach(function (el) { el.hidden = el.getAttribute("data-lang") !== lang; });
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      if (!el.hasAttribute("data-ja")) el.setAttribute("data-ja", el.innerHTML);
+      el.innerHTML = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-ja");
+    });
+    if (btn) btn.textContent = lang === "en" ? "日本語" : "EN";
+  }
+  if (btn) btn.addEventListener("click", function () {
+    lang = lang === "en" ? "ja" : "en";
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

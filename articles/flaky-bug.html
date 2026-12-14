@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://labfond.com/articles/flaky-bug.html">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK0SS0BLJ9');
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title data-en="再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報｜labfond">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報｜labfond</title>
+<meta name="description" content="「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。">
+<meta property="og:title" content="再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報｜labfond">
+<meta property="og:description" content="「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。">
+<meta property="og:url" content="https://labfond.com/articles/flaky-bug.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報", "description": "「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。", "datePublished": "2026-12-14", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/flaky-bug.html", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about.html"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
+<style>
+  :root {
+    --bg: #f7f7f8; --panel: #ffffff; --border: #e2e2e6; --text: #1a1a1e;
+    --text-sub: #6b6b74; --accent: #3b6ef6; --accent-soft: #eef2ff; --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
+      --text-sub: #9b9aa3; --accent: #6f93ff; --accent-soft: #262a3f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
+    --text-sub: #9b9aa3; --accent: #6f93ff; --accent-soft: #262a3f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Segoe UI", sans-serif;
+    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+  }
+  .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 20px 0 40px; }
+  .wrap.wide { max-width: 1080px; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
+  .site-brand { font-size: 1.05rem; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: 0.04em; }
+  .site-nav { display: flex; gap: 18px; font-size: 0.85rem; }
+  .site-nav a { color: var(--text-sub); text-decoration: none; }
+  .site-nav a:hover { color: var(--accent); }
+  .site-footer {
+    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    font-size: 0.75rem; color: var(--text-sub);
+  }
+  .site-footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
+  .site-footer a { color: var(--text-sub); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  h1 { font-size: 1.25rem; font-weight: 700; margin: 0 0 4px; }
+  .lead { color: var(--text-sub); font-size: 0.85rem; margin: 0 0 24px; line-height: 1.7; }
+  .doc-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .doc-panel h2 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+  .doc-panel h2:first-child { margin-top: 0; }
+  .doc-panel p, .doc-panel li { font-size: 0.9rem; line-height: 1.85; }
+  .doc-panel ul { margin: 8px 0; padding-left: 1.4em; }
+  .doc-panel a { color: var(--accent); }
+  .profile-row { display: flex; gap: 16px; margin-bottom: 8px; font-size: 0.9rem; }
+  .profile-row .k { width: 96px; flex-shrink: 0; color: var(--text-sub); }
+  .updated { color: var(--text-sub); font-size: 0.8rem !important; margin-top: 24px; }
+  .form-btn {
+    display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 10px;
+    background: var(--accent); color: #fff !important; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+  }
+  .form-btn:hover { opacity: 0.9; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 0 14px; }
+  .section-head h2 { font-size: 1.2rem; font-weight: 800; margin: 0; }
+  .section-head a { font-size: 0.85rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
+  .article-list { list-style: none; padding: 0; margin: 0 0 12px; }
+  .article-list li { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; }
+  .article-list a { font-weight: 700; color: var(--text); text-decoration: none; }
+  .article-list a:hover { color: var(--accent); }
+  .article-list p { margin: 4px 0 0; font-size: 0.84rem; color: var(--text-sub); line-height: 1.7; }
+  .article { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 10px; }
+  .article h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 8px; }
+  .article h2:first-child { margin-top: 0; }
+  .article p, .article li { font-size: 0.92rem; line-height: 1.9; }
+  .article table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 8px 0 16px; }
+  .article th, .article td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
+  .article th { color: var(--text-sub); font-size: 0.8rem; }
+  .article a { color: var(--accent); }
+  .meta { color: var(--text-sub); font-size: 0.8rem; margin: -2px 0 18px; }
+  .note-box { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; font-size: 0.86rem !important; }
+  .tbl { overflow-x: auto; }
+  .more h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 10px; }
+
+  /* language toggle & clickable cards */
+  .header-right { display: flex; align-items: center; gap: 18px; }
+  .lang-toggle { background: var(--panel); border: 1.5px solid var(--border); color: var(--text-sub); font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+  .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  [data-lang][hidden] { display: none !important; }
+  .article-list li { position: relative; transition: border-color .15s; }
+  .article-list li:hover { border-color: var(--accent); }
+  .article-list li > a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="site-brand" href="/">labfond</a>
+    <div class="header-right">
+      <nav class="site-nav">
+        <a href="/#sites" data-en="Sites">サイト一覧</a>
+        <a href="/articles/" data-en="Columns">コラム</a>
+        <a href="/about.html" data-en="About">運営者情報</a>
+      </nav>
+      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+    </div>
+  </header>
+
+  <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
+  <h1>再現しないバグに出会ったら<br>― QAエンジニアがまず集める5つの情報</h1>
+  <p class="meta">公開日：2026年12月14日｜運営者：FD</p>
+  <div class="article">
+    <h2>「さっきは起きたのに」は、よくあること</h2>
+    <p>テストをしていると、一度だけおかしな動きを見たのに、同じ操作をくり返しても二度と起きない、ということがあります。このまま「再現しませんでした」で終わらせると、そのバグはリリース後にユーザーのところで起きるかもしれません。</p>
+    <p>再現しないバグを直してもらえるかどうかは、<b>起きた直後にどれだけ情報を残せたか</b>でほぼ決まります。ここでは、筆者がQAの現場でまず集めるようにしている5つの情報を紹介します。</p>
+
+    <h2>1. 直前までの操作を、順番どおりに</h2>
+    <p>バグが起きた操作だけでなく、<b>その前に何をしていたか</b>を書き出します。別の画面を開いていた、一度ログアウトした、入力を途中で消した、といった「関係なさそうな操作」が原因のことはよくあります。記憶が新しいうちに、メモ帳に箇条書きで残しておきましょう。</p>
+
+    <h2>2. 環境</h2>
+    <ul>
+      <li>端末とOS、ブラウザの種類とバージョン</li>
+      <li>画面の大きさ（スマホの縦向き・横向き、ブラウザの拡大率）</li>
+      <li>ネットワーク（社内Wi-Fi、モバイル回線、VPNの有無）</li>
+      <li>ログインしていたアカウントと、その権限</li>
+      <li>ブラウザの拡張機能（広告ブロックなどが動作に影響することがあります）</li>
+    </ul>
+
+    <h2>3. 使ったデータ</h2>
+    <p>入力した値や、操作した対象のデータを控えます。特定の名前や日付、データの状態（キャンセル済み、在庫ゼロなど）のときだけ起きるバグは少なくありません。個人情報を含む本番データの場合は、社内のルールに従って扱ってください。</p>
+
+    <h2>4. 発生した時刻と、目に見える証拠</h2>
+    <ul>
+      <li><b>発生した日時</b>：開発者がサーバーのログを探すときの手がかりになります。時刻は秒まで、できればタイムゾーンも書きます。</li>
+      <li><b>スクリーンショットや画面録画</b>：普段から画面録画をしながらテストすると、一度きりのバグも証拠が残ります。</li>
+      <li><b>ブラウザの開発者ツール</b>：Webアプリなら、Console（エラーメッセージ）とNetwork（通信の結果）のタブを見ておくと、原因の手がかりが残っていることがあります。</li>
+    </ul>
+
+    <h2>5. 再現率</h2>
+    <p>同じ手順を何回試して、何回起きたかを数えます。「10回中1回」のような書き方で十分です。「たまに起きる」と書くより、直す人が調査の手間を見積もりやすくなります。</p>
+
+    <h2>再現しないバグのよくある原因</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>原因の種類</th><th>例</th><th>試してみること</th></tr></thead>
+      <tbody>
+        <tr><td>タイミング</td><td>通信を待っている間にボタンを押した</td><td>ボタンを素早く連打する、回線を遅くする</td></tr>
+        <tr><td>キャッシュ</td><td>古い画面や古いデータが残っていた</td><td>再読み込み、シークレットウィンドウで試す</td></tr>
+        <tr><td>データ</td><td>特定の状態のデータのときだけ起きる</td><td>同じ状態のデータを作って試す</td></tr>
+        <tr><td>日時</td><td>日付の切り替わりや月末だけ起きる</td><td>発生時刻の前後の条件を確かめる</td></tr>
+        <tr><td>同時操作</td><td>別のタブや別の人が同じデータを更新した</td><td>2つの画面で同時に操作する</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>報告するときのポイント</h2>
+    <ul>
+      <li><b>再現しないことも、そのまま書く</b>：再現率と、試した条件の一覧を書いておけば、同じ確認をくり返さずに済みます。</li>
+      <li><b>事実と推測を分ける</b>：「〜したら起きた」は事実、「たぶん通信のタイミングが原因」は推測です。推測は書いてかまいませんが、事実とは分けて書きます。</li>
+      <li><b>1件に1つのバグ</b>：別の現象を見つけたら、別の報告にします。</li>
+    </ul>
+    <p>バグ報告の基本的な書き方は、<a href="https://otesuto.labfond.com/step1.html">テスプラの「はじめてのテスト」</a>で、テストケースの書き方と一緒に練習できます。</p>
+    <p class="note-box">この記事は、筆者（QAエンジニア）の実務経験をもとにした一般的な進め方です。報告に使うツールや書式は、職場のルールに合わせてください。</p>
+  </div>
+
+  <div class="more">
+    <h2 data-en="More columns">ほかのコラム</h2>
+    <ul class="article-list">
+      <li><a href="/articles/test-viewpoint.html">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a><p>テストケースをいきなり書くと、漏れや重複が起きやすくなります。テスト観点の考え方と洗い出し方、観点表の作り方を、予約フォームの例で解説します。</p></li>
+      <li><a href="/articles/form-bugs.html">入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと</a><p>前後の空白、全角数字、上限ちょうどの文字数、二重送信、ブラウザの「戻る」…。入力フォームのテストで、筆者が最初に試すことにしている10のパターンを紹介します。</p></li>
+      <li><a href="/articles/boundary-value.html">境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで</a><p>境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。</p></li>
+      <li><a href="/articles/jstqb-fl-study.html">JSTQB Foundation Level の勉強の進め方 ― 章ごとの出題数から考える</a><p>JSTQB Foundation Level（シラバス4.0）は40問・60分、26問で合格です。章ごとの出題数から優先順位を考え、シラバスの読み方から模擬試験までの進め方を紹介します。</p></li>
+      <li><a href="/articles/korean-numbers.html">韓国語の数字はなぜ2種類？ ― 漢数詞と固有数詞の使い分け</a><p>韓国語には「일, 이, 삼」と「하나, 둘, 셋」の2種類の数字があります。それぞれを使う場面、数える言葉の前で形が変わるルール、時刻や年齢の言い方を整理します。</p></li>
+    </ul>
+  </div>
+  <footer class="site-footer">
+    <span>© 2026 labfond</span>
+    <nav>
+      <a href="/" data-en="Home">トップ</a>
+      <a href="/articles/" data-en="Columns">コラム</a>
+      <a href="/about.html" data-en="About">運営者情報</a>
+      <a href="/privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
+      <a href="/contact.html" data-en="Contact">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+<script>
+(function () {
+  var KEY = "labfond-lang", lang = "ja";
+  try { if (localStorage.getItem(KEY) === "en") lang = "en"; } catch (e) {}
+  var btn = document.getElementById("lang-toggle");
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-lang]").forEach(function (el) { el.hidden = el.getAttribute("data-lang") !== lang; });
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      if (!el.hasAttribute("data-ja")) el.setAttribute("data-ja", el.innerHTML);
+      el.innerHTML = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-ja");
+    });
+    if (btn) btn.textContent = lang === "en" ? "日本語" : "EN";
+  }
+  if (btn) btn.addEventListener("click", function () {
+    lang = lang === "en" ? "ja" : "en";
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
