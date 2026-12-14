@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://labfond.com/articles/char-count-methods.html">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK0SS0BLJ9');
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title data-en="同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表｜labfond">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表｜labfond</title>
+<meta name="description" content="「𠮷野家」は3文字？4文字？絵文字や半角カナ、濁点を使った文字列を、JavaScript・Python・UTF-8・Shift_JIS・Xの数え方で実際に数えた比較表と、データベースごとの上限の数え方を解説します。">
+<meta property="og:title" content="同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表｜labfond">
+<meta property="og:description" content="「𠮷野家」は3文字？4文字？絵文字や半角カナ、濁点を使った文字列を、JavaScript・Python・UTF-8・Shift_JIS・Xの数え方で実際に数えた比較表と、データベースごとの上限の数え方を解説します。">
+<meta property="og:url" content="https://labfond.com/articles/char-count-methods.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表", "description": "「𠮷野家」は3文字？4文字？絵文字や半角カナ、濁点を使った文字列を、JavaScript・Python・UTF-8・Shift_JIS・Xの数え方で実際に数えた比較表と、データベースごとの上限の数え方を解説します。", "datePublished": "2026-12-14", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/char-count-methods.html", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about.html"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
+<style>
+  :root {
+    --bg: #f4f4f1; --panel: #fbfbf9; --border: #d9d9d3; --text: #1d1f22;
+    --text-sub: #5d6168; --accent: #1e4e8c; --accent-soft: #e6ecf4; --radius: 4px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
+      --text-sub: #a3a6ab; --accent: #8fb3e6; --accent-soft: #24303f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
+    --text-sub: #a3a6ab; --accent: #8fb3e6; --accent-soft: #24303f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Segoe UI", sans-serif;
+    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+  }
+  .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 20px 0 40px; }
+  .wrap.wide { max-width: 1080px; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
+  .site-brand { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: 0.04em; }
+  .site-nav { display: flex; gap: 18px; font-size: 0.85rem; }
+  .site-nav a { color: var(--text-sub); text-decoration: none; }
+  .site-nav a:hover { color: var(--accent); }
+  .site-footer {
+    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    font-size: 0.75rem; color: var(--text-sub);
+  }
+  .site-footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
+  .site-footer a { color: var(--text-sub); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  h1 { font-size: 1.25rem; font-weight: 700; margin: 0 0 4px; }
+  .lead { color: var(--text-sub); font-size: 0.85rem; margin: 0 0 24px; line-height: 1.7; }
+  .doc-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .doc-panel h2 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+  .doc-panel h2:first-child { margin-top: 0; }
+  .doc-panel p, .doc-panel li { font-size: 0.9rem; line-height: 1.85; }
+  .doc-panel ul { margin: 8px 0; padding-left: 1.4em; }
+  .doc-panel a { color: var(--accent); }
+  .profile-row { display: flex; gap: 16px; margin-bottom: 8px; font-size: 0.9rem; }
+  .profile-row .k { width: 96px; flex-shrink: 0; color: var(--text-sub); }
+  .updated { color: var(--text-sub); font-size: 0.8rem !important; margin-top: 24px; }
+  .form-btn {
+    display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 10px;
+    background: var(--accent); color: #fff !important; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+  }
+  .form-btn:hover { opacity: 0.9; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 0 14px; }
+  .section-head h2 { font-size: 1.2rem; font-weight: 800; margin: 0; }
+  .section-head a { font-size: 0.85rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
+  .article-list { list-style: none; padding: 0; margin: 0 0 12px; }
+  .article-list li { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; }
+  .article-list a { font-weight: 700; color: var(--text); text-decoration: none; }
+  .article-list a:hover { color: var(--accent); }
+  .article-list p { margin: 4px 0 0; font-size: 0.84rem; color: var(--text-sub); line-height: 1.7; }
+  .article { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 10px; }
+  .article h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 8px; }
+  .article h2:first-child { margin-top: 0; }
+  .article p, .article li { font-size: 0.92rem; line-height: 1.9; }
+  .article table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 8px 0 16px; }
+  .article th, .article td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
+  .article th { color: var(--text-sub); font-size: 0.8rem; }
+  .article a { color: var(--accent); }
+  .meta { color: var(--text-sub); font-size: 0.8rem; margin: -2px 0 18px; }
+  .note-box { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; font-size: 0.86rem !important; }
+  .tbl { overflow-x: auto; }
+  .more h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 10px; }
+
+  /* language toggle & clickable cards */
+  .header-right { display: flex; align-items: center; gap: 18px; }
+  .lang-toggle { background: var(--panel); border: 1.5px solid var(--border); color: var(--text-sub); font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+  .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  [data-lang][hidden] { display: none !important; }
+  .article-list li { position: relative; transition: border-color .15s; }
+  .article-list li:hover { border-color: var(--accent); }
+  .article-list li > a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="site-brand" href="/">labfond</a>
+    <div class="header-right">
+      <nav class="site-nav">
+        <a href="/#sites" data-en="Sites">サイト一覧</a>
+        <a href="/articles/" data-en="Columns">コラム</a>
+        <a href="/about.html" data-en="About">運営者情報</a>
+      </nav>
+      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+    </div>
+  </header>
+
+  <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
+  <h1>同じ文字列なのに文字数が違う<br>― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</h1>
+  <p class="meta">公開日：2026年12月14日｜運営者：FD</p>
+  <div class="article">
+    <h2>「文字数」は、数え方によって変わる</h2>
+    <p>入力欄の上限が「20文字」と決まっていても、その「1文字」をどう数えるかは、プログラミング言語やデータベース、サービスによって違います。画面では20文字に収まったのに、保存するときにエラーになる――そんなバグの多くは、この<b>数え方のずれ</b>から起きます。</p>
+    <p>この記事では、ずれが起きやすい文字列を実際にいくつかの方法で数えた結果を表にまとめ、仕様を決めるときやテストをするときに確認したいポイントを整理します。</p>
+
+    <h2>比較表：同じ文字列を6つの方法で数える</h2>
+    <p>表の数字は、筆者がこの記事のために実際にプログラムで数えた結果です（2026年12月）。</p>
+    <div class="tbl"><table style="min-width:640px">
+      <thead><tr><th>文字列</th><th>見た目の文字数</th><th>JavaScript<br>length</th><th>Python<br>len()</th><th>UTF-8<br>バイト数</th><th>Shift_JIS<br>（CP932）バイト数</th><th>X<br>（換算）</th></tr></thead>
+      <tbody>
+        <tr><td>abc</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+        <tr><td>あいう</td><td>3</td><td>3</td><td>3</td><td>9</td><td>6</td><td>6</td></tr>
+        <tr><td>ｶﾞｷﾞ（半角カナ）</td><td>2</td><td>4</td><td>4</td><td>12</td><td>4</td><td>8</td></tr>
+        <tr><td>が（濁点を別の文字で付けた形）</td><td>1</td><td>2</td><td>2</td><td>6</td><td>保存できない</td><td>2</td></tr>
+        <tr><td>𠮷野家</td><td>3</td><td>4</td><td>3</td><td>10</td><td>保存できない</td><td>6</td></tr>
+        <tr><td>😀</td><td>1</td><td>2</td><td>1</td><td>4</td><td>保存できない</td><td>2</td></tr>
+        <tr><td>👨‍👩‍👧（家族の絵文字）</td><td>1</td><td>8</td><td>5</td><td>18</td><td>保存できない</td><td>2</td></tr>
+        <tr><td>①</td><td>1</td><td>1</td><td>1</td><td>3</td><td>2</td><td>2</td></tr>
+        <tr><td>改行をはさむ a↵b</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><b>見た目の文字数</b>：人が1文字と感じる単位（書記素クラスタ）。JavaScriptでは <code>Intl.Segmenter</code> で数えられます。</li>
+      <li><b>JavaScript の length</b>：UTF-16という形式での長さ。𠮷や絵文字は2、家族の絵文字のように複数の絵文字をつないだものは、さらに大きくなります。Java の <code>String.length()</code> も同じ数え方です。</li>
+      <li><b>Python の len()</b>：Unicodeの文字（コードポイント）の数。𠮷は1になりますが、家族の絵文字は5です。</li>
+      <li><b>Shift_JIS（CP932）</b>：「保存できない」は、その文字がShift_JISに存在せず、変換できないという意味です。古いシステムやCSVの取り込みで文字化けやエラーになる原因です。</li>
+      <li><b>X（換算）</b>：Xが公開している数え方（日本語などは1文字を2、絵文字は1つを2として数える）に合わせた<a href="https://moji.labfond.com/">モジツール</a>の計算です。</li>
+    </ul>
+
+    <h2>表から分かる、ずれやすい文字</h2>
+    <ul>
+      <li><b>𠮷（つちよし）などの一部の漢字</b>：JavaScriptでは2文字と数えられ、Shift_JISでは保存できません。名前の入力欄で起きやすい問題です。</li>
+      <li><b>絵文字</b>：1つの絵文字でも、JavaScriptで2〜8以上、UTF-8では4〜18バイト以上になります。肌の色や家族の絵文字は、複数の文字をつないで1つに見せているためです。</li>
+      <li><b>半角カナの濁点</b>：「ｶﾞ」は見た目は1文字ですが、「ｶ」と「ﾞ」の2文字でできています。</li>
+      <li><b>濁点を別の文字で付けた「が」</b>：Macで作ったファイル名などで見られる形で、見た目は同じ「が」でも中身は2文字です。Shift_JISには変換できません。</li>
+      <li><b>改行</b>：表では1文字ですが、フォームで送信するときは改行が2文字（CRLF）に変わります。画面のカウントとサーバーのカウントがずれる典型です。</li>
+    </ul>
+
+    <h2>データベースの上限は「文字」か「バイト」か</h2>
+    <p>保存先のデータベースが上限を何で数えるかも、確認しておきたいポイントです。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>データベース・型</th><th>上限の数え方</th></tr></thead>
+      <tbody>
+        <tr><td>MySQL の VARCHAR(n)</td><td>文字数（文字コードが utf8mb4 なら絵文字も1文字）</td></tr>
+        <tr><td>PostgreSQL の varchar(n)</td><td>文字数</td></tr>
+        <tr><td>Oracle の VARCHAR2(n)</td><td>初期設定ではバイト数（設定で文字数にもできる）</td></tr>
+        <tr><td>SQL Server の varchar(n)／nvarchar(n)</td><td>varchar はバイト数、nvarchar は UTF-16 の単位（𠮷や絵文字は2）</td></tr>
+      </tbody>
+    </table></div>
+    <p>たとえば Oracle で VARCHAR2(30) とした欄は、UTF-8 の日本語なら10文字ほどで上限に達します。画面の「30文字まで」とデータベースの「30バイトまで」が食い違っていないか、仕様の段階で確認しておくと安心です。</p>
+
+    <h2>仕様を決めるとき・テストするときのチェックポイント</h2>
+    <ol>
+      <li><b>「1文字」の定義を決める</b>：見た目の文字数か、コードポイントか、バイト数か。画面・API・データベースで同じ定義になっているか。</li>
+      <li><b>入力できる文字の範囲を決める</b>：絵文字や𠮷を受け付けるのか、エラーにするのか。</li>
+      <li><b>境界の文字列で試す</b>：上限ちょうどと1つ超えを、ふつうの文字だけでなく、𠮷・絵文字・半角カナ・改行を含む文字列でも試す。</li>
+      <li><b>保存したあとも確かめる</b>：一覧画面、メール、CSV出力など、別の場所で表示したときに文字化けや欠けがないか。</li>
+    </ol>
+    <p>テスト用の文字列は、<a href="https://moji.labfond.com/">モジツール</a>のテストデータ生成で、指定した文字数ちょうどのものを作れます。具体的なテストケースの一覧は、<a href="/articles/char-limit-tests.html">文字数上限のテストケース30選</a>にまとめました。</p>
+    <p class="note-box">表の値は、2026年12月時点で筆者が Node.js と Python を使って数えた結果です。HTML の maxlength 属性など、ブラウザの機能は実装によって数え方が異なる場合があるので、実際の画面でも確認してください。</p>
+  </div>
+
+  <div class="more">
+    <h2 data-en="More columns">ほかのコラム</h2>
+    <ul class="article-list">
+      <li><a href="/articles/browser-tools-privacy.html">入力した文章はどこへ行く？ブラウザだけで動くツールの仕組みと確かめ方</a><p>文字数カウントなどの無料ツールに文章を貼り付けても大丈夫？ブラウザ内で処理が完結する仕組みと、データが外部に送られていないかを自分で確かめる方法を解説します。</p></li>
+      <li><a href="/articles/char-limit-tests.html">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと</a><p>入力欄の文字数上限をテストするときに試したい30のケースを、境界値、文字の種類（絵文字・𠮷・半角カナ）、空白と改行、入力のしかた、保存したあとの表示の5つに分けて紹介します。</p></li>
+      <li><a href="/articles/test-viewpoint.html">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a><p>テストケースをいきなり書くと、漏れや重複が起きやすくなります。テスト観点の考え方と洗い出し方、観点表の作り方を、予約フォームの例で解説します。</p></li>
+      <li><a href="/articles/flaky-bug.html">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報</a><p>「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。</p></li>
+      <li><a href="/articles/jstqb-fl-study.html">JSTQB Foundation Level の勉強の進め方 ― 章ごとの出題数から考える</a><p>JSTQB Foundation Level（シラバス4.0）は40問・60分、26問で合格です。章ごとの出題数から優先順位を考え、シラバスの読み方から模擬試験までの進め方を紹介します。</p></li>
+    </ul>
+  </div>
+  <footer class="site-footer">
+    <span>© 2026 labfond</span>
+    <nav>
+      <a href="/" data-en="Home">トップ</a>
+      <a href="/articles/" data-en="Columns">コラム</a>
+      <a href="/about.html" data-en="About">運営者情報</a>
+      <a href="/privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
+      <a href="/contact.html" data-en="Contact">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+<script>
+(function () {
+  var KEY = "labfond-lang", lang = "ja";
+  try { if (localStorage.getItem(KEY) === "en") lang = "en"; } catch (e) {}
+  var btn = document.getElementById("lang-toggle");
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-lang]").forEach(function (el) { el.hidden = el.getAttribute("data-lang") !== lang; });
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      if (!el.hasAttribute("data-ja")) el.setAttribute("data-ja", el.innerHTML);
+      el.innerHTML = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-ja");
+    });
+    if (btn) btn.textContent = lang === "en" ? "日本語" : "EN";
+  }
+  if (btn) btn.addEventListener("click", function () {
+    lang = lang === "en" ? "ja" : "en";
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

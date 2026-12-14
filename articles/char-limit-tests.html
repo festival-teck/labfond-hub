@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://labfond.com/articles/char-limit-tests.html">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK0SS0BLJ9');
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title data-en="文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと｜labfond">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと｜labfond</title>
+<meta name="description" content="入力欄の文字数上限をテストするときに試したい30のケースを、境界値、文字の種類（絵文字・𠮷・半角カナ）、空白と改行、入力のしかた、保存したあとの表示の5つに分けて紹介します。">
+<meta property="og:title" content="文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと｜labfond">
+<meta property="og:description" content="入力欄の文字数上限をテストするときに試したい30のケースを、境界値、文字の種類（絵文字・𠮷・半角カナ）、空白と改行、入力のしかた、保存したあとの表示の5つに分けて紹介します。">
+<meta property="og:url" content="https://labfond.com/articles/char-limit-tests.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと", "description": "入力欄の文字数上限をテストするときに試したい30のケースを、境界値、文字の種類（絵文字・𠮷・半角カナ）、空白と改行、入力のしかた、保存したあとの表示の5つに分けて紹介します。", "datePublished": "2026-12-14", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/char-limit-tests.html", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about.html"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
+<style>
+  :root {
+    --bg: #f4f4f1; --panel: #fbfbf9; --border: #d9d9d3; --text: #1d1f22;
+    --text-sub: #5d6168; --accent: #1e4e8c; --accent-soft: #e6ecf4; --radius: 4px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
+      --text-sub: #a3a6ab; --accent: #8fb3e6; --accent-soft: #24303f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
+    --text-sub: #a3a6ab; --accent: #8fb3e6; --accent-soft: #24303f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Segoe UI", sans-serif;
+    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+  }
+  .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 20px 0 40px; }
+  .wrap.wide { max-width: 1080px; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
+  .site-brand { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: 0.04em; }
+  .site-nav { display: flex; gap: 18px; font-size: 0.85rem; }
+  .site-nav a { color: var(--text-sub); text-decoration: none; }
+  .site-nav a:hover { color: var(--accent); }
+  .site-footer {
+    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    font-size: 0.75rem; color: var(--text-sub);
+  }
+  .site-footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
+  .site-footer a { color: var(--text-sub); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  h1 { font-size: 1.25rem; font-weight: 700; margin: 0 0 4px; }
+  .lead { color: var(--text-sub); font-size: 0.85rem; margin: 0 0 24px; line-height: 1.7; }
+  .doc-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .doc-panel h2 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+  .doc-panel h2:first-child { margin-top: 0; }
+  .doc-panel p, .doc-panel li { font-size: 0.9rem; line-height: 1.85; }
+  .doc-panel ul { margin: 8px 0; padding-left: 1.4em; }
+  .doc-panel a { color: var(--accent); }
+  .profile-row { display: flex; gap: 16px; margin-bottom: 8px; font-size: 0.9rem; }
+  .profile-row .k { width: 96px; flex-shrink: 0; color: var(--text-sub); }
+  .updated { color: var(--text-sub); font-size: 0.8rem !important; margin-top: 24px; }
+  .form-btn {
+    display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 10px;
+    background: var(--accent); color: #fff !important; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+  }
+  .form-btn:hover { opacity: 0.9; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 0 14px; }
+  .section-head h2 { font-size: 1.2rem; font-weight: 800; margin: 0; }
+  .section-head a { font-size: 0.85rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
+  .article-list { list-style: none; padding: 0; margin: 0 0 12px; }
+  .article-list li { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; }
+  .article-list a { font-weight: 700; color: var(--text); text-decoration: none; }
+  .article-list a:hover { color: var(--accent); }
+  .article-list p { margin: 4px 0 0; font-size: 0.84rem; color: var(--text-sub); line-height: 1.7; }
+  .article { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 10px; }
+  .article h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 8px; }
+  .article h2:first-child { margin-top: 0; }
+  .article p, .article li { font-size: 0.92rem; line-height: 1.9; }
+  .article table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 8px 0 16px; }
+  .article th, .article td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
+  .article th { color: var(--text-sub); font-size: 0.8rem; }
+  .article a { color: var(--accent); }
+  .meta { color: var(--text-sub); font-size: 0.8rem; margin: -2px 0 18px; }
+  .note-box { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; font-size: 0.86rem !important; }
+  .tbl { overflow-x: auto; }
+  .more h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 10px; }
+
+  /* language toggle & clickable cards */
+  .header-right { display: flex; align-items: center; gap: 18px; }
+  .lang-toggle { background: var(--panel); border: 1.5px solid var(--border); color: var(--text-sub); font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+  .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  [data-lang][hidden] { display: none !important; }
+  .article-list li { position: relative; transition: border-color .15s; }
+  .article-list li:hover { border-color: var(--accent); }
+  .article-list li > a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="site-brand" href="/">labfond</a>
+    <div class="header-right">
+      <nav class="site-nav">
+        <a href="/#sites" data-en="Sites">サイト一覧</a>
+        <a href="/articles/" data-en="Columns">コラム</a>
+        <a href="/about.html" data-en="About">運営者情報</a>
+      </nav>
+      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+    </div>
+  </header>
+
+  <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
+  <h1>文字数上限のテストケース30選<br>― 境界・文字の種類・空白・入力方法・保存のあと</h1>
+  <p class="meta">公開日：2026年12月14日｜運営者：FD</p>
+  <div class="article">
+    <h2>「上限ちょうど」だけでは足りない</h2>
+    <p>「名前は20文字まで」のような文字数の上限は、ほとんどのフォームにあります。テストでは上限ちょうどと1文字超えを試すのが基本ですが、それだけでは見つからないバグもたくさんあります。<a href="/articles/char-count-methods.html">同じ文字列でも数え方によって文字数が変わる</a>からです。</p>
+    <p>ここでは、筆者がQAとして文字数上限のある欄をテストするときに使っている30のケースを、5つのグループに分けて紹介します。上限を N 文字とします。</p>
+
+    <h2>1. 境界の長さ（5ケース）</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>No.</th><th>入力</th><th>確かめること</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>N−1 文字</td><td>保存できる</td></tr>
+        <tr><td>2</td><td>N 文字ちょうど</td><td>保存できる（いちばん大事なケース）</td></tr>
+        <tr><td>3</td><td>N+1 文字</td><td>入力できない、またはエラーになる</td></tr>
+        <tr><td>4</td><td>0 文字（未入力）</td><td>必須なら正しくエラーになる</td></tr>
+        <tr><td>5</td><td>1 文字</td><td>下限がある場合はその境界も同じように試す</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>2. 文字の種類（9ケース）</h2>
+    <p>上限ちょうど（N文字）を、次の文字だけで作って試します。</p>
+    <div class="tbl"><table style="min-width:560px">
+      <thead><tr><th>No.</th><th>文字の種類</th><th>例</th><th>起きやすい問題</th></tr></thead>
+      <tbody>
+        <tr><td>6</td><td>全角（ひらがな・漢字）</td><td>あいう</td><td>バイト数で数える保存先であふれる</td></tr>
+        <tr><td>7</td><td>半角英数字</td><td>abc</td><td>基準のケースとして</td></tr>
+        <tr><td>8</td><td>半角カナ（濁点つき）</td><td>ｶﾞｷﾞ</td><td>見た目より文字数が多く数えられる</td></tr>
+        <tr><td>9</td><td>絵文字</td><td>😀</td><td>1文字が2と数えられる</td></tr>
+        <tr><td>10</td><td>つないだ絵文字</td><td>👨‍👩‍👧</td><td>1つに見えて中身は5文字以上</td></tr>
+        <tr><td>11</td><td>サロゲートペアの漢字</td><td>𠮷野家</td><td>2文字と数えられる、保存できない</td></tr>
+        <tr><td>12</td><td>濁点を別の文字で付けた形</td><td>か＋゛（見た目は「が」）</td><td>コピーした文字で起きる、変換できない</td></tr>
+        <tr><td>13</td><td>機種依存文字</td><td>①、㈱</td><td>古いシステムやCSVで文字化けする</td></tr>
+        <tr><td>14</td><td>記号（HTMLで特別な意味を持つ文字）</td><td>&lt; &gt; &amp; &quot;</td><td>表示のときに別の文字に置き換わって長さが変わる、表示が崩れる</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>3. 空白と改行（6ケース）</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>No.</th><th>入力</th><th>確かめること</th></tr></thead>
+      <tbody>
+        <tr><td>15</td><td>前後に半角スペース</td><td>スペースも文字数に入るのか、自動で削るのか。仕様どおりか</td></tr>
+        <tr><td>16</td><td>全角スペースだけ</td><td>未入力と同じ扱いになるか</td></tr>
+        <tr><td>17</td><td>改行を含めて N 文字（複数行の欄）</td><td>送信時に改行が2文字（CRLF）になって上限を超えないか</td></tr>
+        <tr><td>18</td><td>改行だけ</td><td>空の入力として扱われるか</td></tr>
+        <tr><td>19</td><td>タブ文字</td><td>入力・保存・表示で崩れないか</td></tr>
+        <tr><td>20</td><td>ゼロ幅スペース（目に見えない文字）</td><td>見た目は空なのに入力済みになっていないか</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>4. 入力のしかた（5ケース）</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>No.</th><th>操作</th><th>確かめること</th></tr></thead>
+      <tbody>
+        <tr><td>21</td><td>N+1 文字以上を貼り付ける</td><td>途中で切られるのか、エラーになるのか。切られるならどこで切れるか（絵文字の途中で切れていないか）</td></tr>
+        <tr><td>22</td><td>日本語入力の変換中に上限に達する</td><td>確定前の文字が消えたり、確定後に超えたりしないか</td></tr>
+        <tr><td>23</td><td>ブラウザの自動入力</td><td>上限を超える値が自動で入らないか</td></tr>
+        <tr><td>24</td><td>スマホの音声入力・予測変換</td><td>長い候補を選んだときの動き</td></tr>
+        <tr><td>25</td><td>画面を通さずに送る（APIなど）</td><td>画面だけでなく、サーバー側でも上限をチェックしているか</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>5. 保存したあと（5ケース）</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>No.</th><th>場所</th><th>確かめること</th></tr></thead>
+      <tbody>
+        <tr><td>26</td><td>データベース</td><td>N文字ちょうどが欠けずに保存されているか（文字数とバイト数の数え方のずれ）</td></tr>
+        <tr><td>27</td><td>確認画面・完了画面</td><td>入力したとおりに表示されるか</td></tr>
+        <tr><td>28</td><td>一覧画面</td><td>長い文字列が「…」で省略されるとき、絵文字の途中で切れて文字化けしないか</td></tr>
+        <tr><td>29</td><td>通知メール</td><td>件名や本文で文字化けや欠けがないか</td></tr>
+        <tr><td>30</td><td>CSV出力・編集画面</td><td>出力したファイルや、もう一度開いた編集画面で値が変わっていないか</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>全部やる時間がないときは</h2>
+    <p>すべてのケースを毎回試す必要はありません。優先したいのは、<b>No.2（N文字ちょうど）・No.3（N+1文字）・No.9〜11（絵文字と𠮷）・No.17（改行）・No.25（サーバー側のチェック）</b>です。この6つで、文字数まわりのよくあるバグの多くを確かめられます。</p>
+
+    <h2>テストデータを作るなら</h2>
+    <ul>
+      <li><a href="https://moji.labfond.com/">モジツール</a>：指定した文字数ちょうどのテスト用文字列を作れます。<a href="https://moji.labfond.com/chars-255.html">255文字</a>や<a href="https://moji.labfond.com/chars-256.html">256文字</a>など、よく使う長さのページもあります。</li>
+      <li><a href="https://moji.labfond.com/guide-test-chars.html">サロゲートペア・機種依存文字とは</a>：No.11〜13の文字について詳しく解説しています。</li>
+      <li><a href="https://otesuto.labfond.com/reserve.html">テスプラの予約フォーム</a>：練習用のフォームで、実際にこのケースを試せます。</li>
+    </ul>
+    <p class="note-box">ここで紹介したのは一般的なケースです。どの動きを正しいとするかはサービスの仕様によって違うので、仕様が決まっていないケースを見つけたら、テストの前に確認してください。</p>
+  </div>
+
+  <div class="more">
+    <h2 data-en="More columns">ほかのコラム</h2>
+    <ul class="article-list">
+      <li><a href="/articles/test-viewpoint.html">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a><p>テストケースをいきなり書くと、漏れや重複が起きやすくなります。テスト観点の考え方と洗い出し方、観点表の作り方を、予約フォームの例で解説します。</p></li>
+      <li><a href="/articles/flaky-bug.html">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報</a><p>「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。</p></li>
+      <li><a href="/articles/form-bugs.html">入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと</a><p>前後の空白、全角数字、上限ちょうどの文字数、二重送信、ブラウザの「戻る」…。入力フォームのテストで、筆者が最初に試すことにしている10のパターンを紹介します。</p></li>
+      <li><a href="/articles/boundary-value.html">境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで</a><p>境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。</p></li>
+      <li><a href="/articles/char-count-methods.html">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a><p>「𠮷野家」は3文字？4文字？絵文字や半角カナ、濁点を使った文字列を、JavaScript・Python・UTF-8・Shift_JIS・Xの数え方で実際に数えた比較表と、データベースごとの上限の数え方を解説します。</p></li>
+    </ul>
+  </div>
+  <footer class="site-footer">
+    <span>© 2026 labfond</span>
+    <nav>
+      <a href="/" data-en="Home">トップ</a>
+      <a href="/articles/" data-en="Columns">コラム</a>
+      <a href="/about.html" data-en="About">運営者情報</a>
+      <a href="/privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
+      <a href="/contact.html" data-en="Contact">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+<script>
+(function () {
+  var KEY = "labfond-lang", lang = "ja";
+  try { if (localStorage.getItem(KEY) === "en") lang = "en"; } catch (e) {}
+  var btn = document.getElementById("lang-toggle");
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-lang]").forEach(function (el) { el.hidden = el.getAttribute("data-lang") !== lang; });
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      if (!el.hasAttribute("data-ja")) el.setAttribute("data-ja", el.innerHTML);
+      el.innerHTML = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-ja");
+    });
+    if (btn) btn.textContent = lang === "en" ? "日本語" : "EN";
+  }
+  if (btn) btn.addEventListener("click", function () {
+    lang = lang === "en" ? "ja" : "en";
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
