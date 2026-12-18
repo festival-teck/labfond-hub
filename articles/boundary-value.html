@@ -17,105 +17,23 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title data-en="境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで｜labfond">境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで｜labfond</title>
+<title>境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで｜labfond</title>
 <meta name="description" content="境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。">
 <meta property="og:title" content="境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで｜labfond">
 <meta property="og:description" content="境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。">
 <meta property="og:url" content="https://labfond.com/articles/boundary-value">
 <meta property="og:type" content="article">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで", "description": "境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。", "datePublished": "2026-12-12", "dateModified": "2026-12-18", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/boundary-value", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
-<style>
-  :root {
-    --bg: #f4f4f1; --panel: #fbfbf9; --border: #d9d9d3; --text: #1d1f22;
-    --text-sub: #5d6168; --accent: #1e4e8c; --accent-soft: #e6ecf4; --radius: 4px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
-      --text-sub: #a3a6ab; --accent: #8fb3e6; --accent-soft: #24303f;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
-    --text-sub: #a3a6ab; --accent: #8fb3e6; --accent-soft: #24303f;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Segoe UI", sans-serif;
-    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
-  }
-  .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 20px 0 40px; }
-  .wrap.wide { max-width: 1080px; }
-  .site-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
-  .site-brand { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: 0.04em; }
-  .site-nav { display: flex; gap: 18px; font-size: 0.85rem; }
-  .site-nav a { color: var(--text-sub); text-decoration: none; }
-  .site-nav a:hover { color: var(--accent); }
-  .site-footer {
-    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
-    font-size: 0.75rem; color: var(--text-sub);
-  }
-  .site-footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
-  .site-footer a { color: var(--text-sub); text-decoration: none; }
-  .site-footer a:hover { color: var(--accent); }
-  h1 { font-size: 1.25rem; font-weight: 700; margin: 0 0 4px; }
-  .lead { color: var(--text-sub); font-size: 0.85rem; margin: 0 0 24px; line-height: 1.7; }
-  .doc-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-  .doc-panel h2 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
-  .doc-panel h2:first-child { margin-top: 0; }
-  .doc-panel p, .doc-panel li { font-size: 0.9rem; line-height: 1.85; }
-  .doc-panel ul { margin: 8px 0; padding-left: 1.4em; }
-  .doc-panel a { color: var(--accent); }
-  .profile-row { display: flex; gap: 16px; margin-bottom: 8px; font-size: 0.9rem; }
-  .profile-row .k { width: 96px; flex-shrink: 0; color: var(--text-sub); }
-  .updated { color: var(--text-sub); font-size: 0.8rem !important; margin-top: 24px; }
-  .form-btn {
-    display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 10px;
-    background: var(--accent); color: var(--bg) !important; text-decoration: none; font-weight: 700; font-size: 0.9rem;
-  }
-  .form-btn:hover { opacity: 0.9; }
-  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 0 14px; }
-  .section-head h2 { font-size: 1.2rem; font-weight: 800; margin: 0; }
-  .section-head a { font-size: 0.85rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
-  .article-list { list-style: none; padding: 0; margin: 0 0 12px; }
-  .article-list li { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; }
-  .article-list a { font-weight: 700; color: var(--text); text-decoration: none; }
-  .article-list a:hover { color: var(--accent); }
-  .article-list p { margin: 4px 0 0; font-size: 0.84rem; color: var(--text-sub); line-height: 1.7; }
-  .article { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 10px; }
-  .article h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 8px; }
-  .article h2:first-child { margin-top: 0; }
-  .article p, .article li { font-size: 0.92rem; line-height: 1.9; }
-  .article table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 8px 0 16px; }
-  .article th, .article td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
-  .article th { color: var(--text-sub); font-size: 0.8rem; }
-  .article a { color: var(--accent); }
-  .meta { color: var(--text-sub); font-size: 0.8rem; margin: -2px 0 18px; }
-  .note-box { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; font-size: 0.86rem !important; }
-  .tbl { overflow-x: auto; }
-  .more h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 10px; }
-
-  /* language toggle & clickable cards */
-  .header-right { display: flex; align-items: center; gap: 18px; }
-  .lang-toggle { background: var(--panel); border: 1.5px solid var(--border); color: var(--text-sub); font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; }
-  .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
-  [data-lang][hidden] { display: none !important; }
-  .article-list li { position: relative; transition: border-color .15s; }
-  .article-list li:hover { border-color: var(--accent); }
-  .article-list li > a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
-</style>
+<link rel="stylesheet" href="/assets/lab.css?v=20261218">
 </head>
 <body>
 <div class="wrap">
   <header class="site-header">
-    <a class="site-brand" href="/">labfond</a>
+    <a class="site-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="var(--ink)"/><path d="M8 5v14M14.2 19V9.2C14.2 6.6 15.6 5.4 18 5.6M11.4 11h6" fill="none" stroke="var(--bg)" stroke-width="2.6"/></svg><span>labfond</span></a>
     <div class="header-right">
-      <nav class="site-nav">
-        <a href="/#sites" data-en="Sites">サイト一覧</a>
-        <a href="/articles/" data-en="Columns">コラム</a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="/#sites" data-en="Catalog">サイト目録</a>
+        <a href="/articles/" data-en="Notes">コラム</a>
         <a href="/about" data-en="About">運営者情報</a>
       </nav>
       <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
@@ -123,8 +41,14 @@
   </header>
 
   <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
-  <h1>境界値テストで見落としやすい5つのポイント<br>― 仕様書の「以上・未満」から入力欄の上限まで</h1>
-  <p class="meta">公開日：2026年12月12日｜更新日：2026年12月18日｜運営者：FD</p>
+  <p class="sheet-no"><span>NOTE-04</span><a href="/articles/#testing">テストの実務</a></p>
+  <h1>境界値テストで見落としやすい5つのポイント<span class="sub-t">仕様書の「以上・未満」から入力欄の上限まで</span></h1>
+  <dl class="sheet-meta">
+    <div><dt>公開</dt><dd><time datetime="2026-12-12">2026年12月12日</time></dd></div>
+    <div><dt>更新</dt><dd><time datetime="2026-12-18">2026年12月18日</time></dd></div>
+    <div><dt>書いた人</dt><dd><a href="/about">FD</a>（QAエンジニア）</dd></div>
+    <div><dt>確かめ方</dt><dd>3値の答えをプログラムで計算し、ISTQBの解説文書の例と照合</dd></div>
+  </dl>
   <div class="article">
     <h2>バグは「範囲の端」に集まりやすい</h2>
     <p>「18歳以上なら登録できる」「3,000円以上で送料無料」――仕様には、こうした<b>範囲の決まり</b>がたくさん出てきます。そして実装のミスは、範囲の真ん中よりも<b>端（境目）</b>で起きやすいことが知られています。<code>&gt;=</code> と書くべきところを <code>&gt;</code> と書いてしまう、といった1文字の違いで、境目の1つの値だけがおかしくなるからです。</p>
@@ -132,7 +56,7 @@
 
     <h2>基本：2値と3値の境界値分析</h2>
     <p>まず入力を、同じ扱いになる値のまとまり（<b>同値パーティション</b>）に分けます。例として「18歳以上65歳未満が対象」という年齢欄（整数のみ）を考えます。</p>
-    <div class="tbl"><table>
+    <div class="tbl" tabindex="0" role="region" aria-label="表"><table>
       <thead><tr><th>パーティション</th><th>範囲</th><th>扱い</th></tr></thead>
       <tbody>
         <tr><td>対象より若い</td><td>17歳以下</td><td>対象外</td></tr>
@@ -146,6 +70,12 @@
       <li><b>3値境界値分析</b>：境界の値と、その両隣の値を試す → 16・17・18・19・63・64・65・66</li>
     </ul>
     <p>3値の答えは8個です。境界値は18と64だけでなく、外側のパーティションの端である17と65も含むので、17の隣の16、65の隣の66まで入ります。有効な範囲の端（18と64）だけに3値を当てはめると 17・18・19・63・64・65 の6個になり、数え間違えやすいところです。</p>
+    <div class="calc" id="bva" hidden>
+      <h3>境界値を計算する</h3>
+      <p>対象になる範囲を整数で入れると、2値と3値の値が出ます。範囲の外側にも値があるものとして数えます。</p>
+      <p class="calc-in"><label>下限（含む）<input type="number" id="bva-min" value="18" step="1" inputmode="numeric"></label> <label>上限（含む）<input type="number" id="bva-max" value="64" step="1" inputmode="numeric"></label></p>
+      <dl class="sheet-meta" aria-live="polite"><div><dt>境界値</dt><dd id="bva-b"></dd></div><div><dt>2値で試す値</dt><dd id="bva-2"></dd></div><div><dt>3値で試す値</dt><dd id="bva-3"></dd></div></dl>
+    </div>
     <p>3値のほうがテストは増えますが、2値では見つからないミスも見つけられます。たとえば「20以上なら割引」を <code>x &gt;= 20</code> ではなく <code>x == 20</code> と書いてしまった場合、2値の19と20では仕様どおりに動いて見え、21を試してはじめて間違いだと分かります。</p>
 
     <h2>ポイント1：「以上・以下・未満・超」を読み違えない</h2>
@@ -204,50 +134,51 @@
     </ul>
     <p class="note-box"><b>訂正（2026年12月18日）</b>：3値境界値分析の値を6個としていましたが、正しくは16と66を加えた8個です。あわせて、3値でしか見つからないミスの例を差し替えました。</p>
     <p class="note-box">この記事は、筆者（QAエンジニア）の実務経験と、ISTQB／JSTQB Foundation Level シラバスの内容をもとに書いています。用語の正確な定義は、公式のシラバスで確認してください。</p>
-  </div>
-
-  <div class="more">
-    <h2 data-en="More columns">ほかのコラム</h2>
-    <ul class="article-list">
-      <li><a href="/articles/char-limit-tests">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと</a><p>入力欄の文字数上限をテストするときに試したい30のケースを、境界値、文字の種類（絵文字・𠮷・半角カナ）、空白と改行、入力のしかた、保存したあとの表示の5つに分けて紹介します。</p></li>
-      <li><a href="/articles/test-viewpoint">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a><p>テストケースをいきなり書くと、漏れや重複が起きやすくなります。テスト観点の考え方と洗い出し方、観点表の作り方を、予約フォームの例で解説します。</p></li>
-      <li><a href="/articles/flaky-bug">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報</a><p>「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。</p></li>
-      <li><a href="/articles/form-bugs">入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと</a><p>前後の空白、全角数字、上限ちょうどの文字数、二重送信、ブラウザの「戻る」…。入力フォームのテストで、筆者が最初に試すことにしている10のパターンを紹介します。</p></li>
-      <li><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a><p>「𠮷野家」は3文字？4文字？絵文字や半角カナ、濁点を使った文字列を、JavaScript・Python・UTF-8・Shift_JIS・Xの数え方で実際に数えた比較表と、データベースごとの上限の数え方を解説します。</p></li>
+    <h2 id="sources">出典と確認</h2>
+    <p>次の資料を2026年12月18日に確認しました。</p>
+    <ul class="src">
+      <li><a href="https://istqb.org/wp-content/uploads/2025/10/Boundary-Value-Analysis-white-paper.pdf" rel="noopener">ISTQB「Boundary Value Analysis According to the ISTQB Foundation Level Syllabus」</a>：2値と3値の数え方の例（英語）</li>
+      <li><a href="https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf" rel="noopener">ISTQB Foundation Level シラバス v4.0.1</a>：4.2.2 境界値分析（英語）</li>
     </ul>
   </div>
+<script>
+  (function () {
+    var box = document.getElementById("bva"), lo = document.getElementById("bva-min"), hi = document.getElementById("bva-max");
+    function show(id, list) { document.getElementById(id).textContent = typeof list === "string" ? list : list.join("・") + "（" + list.length + "個）"; }
+    function uniq(list) { return list.filter(function (v, i) { return list.indexOf(v) === i; }).sort(function (x, y) { return x - y; }); }
+    function run() {
+      var a = Number(lo.value), b = Number(hi.value);
+      if (lo.value === "" || hi.value === "" || !Number.isSafeInteger(a - 2) || !Number.isSafeInteger(b + 2)) { show("bva-b", "整数を入れてください"); show("bva-2", "—"); show("bva-3", "—"); return; }
+      if (a > b) { show("bva-b", "下限を上限以下にしてください"); show("bva-2", "—"); show("bva-3", "—"); return; }
+      var e = uniq([a - 1, a, b, b + 1]);
+      show("bva-b", e); show("bva-2", e);
+      show("bva-3", uniq([].concat.apply([], e.map(function (v) { return [v - 1, v, v + 1]; }))));
+    }
+    lo.addEventListener("input", run); hi.addEventListener("input", run); box.hidden = false; run();
+  })();
+  </script>
+
+  <section class="more" aria-labelledby="more-h">
+    <div class="sec-h"><h2 id="more-h" data-en="Related notes">つづけて読む</h2><a href="/articles/" data-en="All notes →">すべてのコラム →</a></div>
+    <ol class="note-list">
+      <li><span class="no">NOTE-14</span><a href="/articles/jstqb-ta-v4">JSTQB テストアナリスト v4.0で何が変わった？ ― 旧版との対応表と、予約フォームで試す新しい技法</a></li>
+      <li><span class="no">NOTE-13</span><a href="/articles/char-limit-tests">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと</a></li>
+      <li><span class="no">NOTE-06</span><a href="/articles/test-viewpoint">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a></li>
+    </ol>
+  </section>
+
   <footer class="site-footer">
-    <span>© 2026 labfond</span>
-    <nav>
+    <p>© 2026 labfond</p>
+    <nav aria-label="フッター">
       <a href="/" data-en="Home">トップ</a>
-      <a href="/articles/" data-en="Columns">コラム</a>
+      <a href="/#sites" data-en="All labfond sites">labfondのほかのサイト</a>
+      <a href="/articles/" data-en="Notes">コラム</a>
       <a href="/about" data-en="About">運営者情報</a>
       <a href="/privacy" data-en="Privacy Policy">プライバシーポリシー</a>
       <a href="/contact" data-en="Contact">お問い合わせ</a>
     </nav>
   </footer>
 </div>
-<script>
-(function () {
-  var KEY = "labfond-lang", lang = "ja";
-  try { if (localStorage.getItem(KEY) === "en") lang = "en"; } catch (e) {}
-  var btn = document.getElementById("lang-toggle");
-  function apply() {
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-lang]").forEach(function (el) { el.hidden = el.getAttribute("data-lang") !== lang; });
-    document.querySelectorAll("[data-en]").forEach(function (el) {
-      if (!el.hasAttribute("data-ja")) el.setAttribute("data-ja", el.innerHTML);
-      el.innerHTML = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-ja");
-    });
-    if (btn) btn.textContent = lang === "en" ? "日本語" : "EN";
-  }
-  if (btn) btn.addEventListener("click", function () {
-    lang = lang === "en" ? "ja" : "en";
-    try { localStorage.setItem(KEY, lang); } catch (e) {}
-    apply();
-  });
-  apply();
-})();
-</script>
+<script src="/assets/lab.js?v=20261218"></script>
 </body>
 </html>

@@ -23,88 +23,16 @@
 <meta property="og:description" content="文字数カウントのモジツールや多言語単語辞典などのツール、ソフトウェアテストの学習サイト、色の名前や漢字の読み方のクイズ、多言語クロスワードのゲームなど、ブラウザだけで使える無料のサイトを、使い方の解説やコラムとあわせて公開しています。">
 <meta property="og:url" content="https://labfond.com/">
 <meta property="og:type" content="website">
-<style>
-  :root {
-    --bg: #f4f4f1; --paper: #fbfbf9; --ink: #1d1f22; --sub: #5d6168; --line: #d9d9d3; --rule: #1d1f22;
-    --c-tool: #1e4e8c; --c-learn: #2f6b4f; --c-quiz: #a4492f; --c-game: #6b5a2e; --accent: #1e4e8c; --text: var(--ink); --text-sub: var(--sub); --border: var(--line); --panel: var(--paper); --accent-soft: #e6ecf4; --radius: 4px;
-    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg: #161718; --paper: #1d1e20; --ink: #ececea; --sub: #a3a6ab; --line: #34363a; --rule: #ececea; --accent: #8fb3e6; --accent-soft: #24303f; --c-tool: #8fb3e6; --c-learn: #86c4a4; --c-quiz: #e59a80; --c-game: #cdb87f; }
-  }
-  :root[data-theme="dark"] { --bg: #161718; --paper: #1d1e20; --ink: #ececea; --sub: #a3a6ab; --line: #34363a; --rule: #ececea; --accent: #8fb3e6; --accent-soft: #24303f; --c-tool: #8fb3e6; --c-learn: #86c4a4; --c-quiz: #e59a80; --c-game: #cdb87f; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body { background: var(--bg); color: var(--ink); font-family: "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", sans-serif; line-height: 1.75;
-    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px); }
-  a { color: var(--accent); }
-  .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 18px 0 40px; }
-  .wrap.wide { max-width: 980px; }
-  .site-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 2px solid var(--rule); }
-  .site-brand { font-family: var(--mono); font-weight: 700; font-size: 1rem; color: var(--ink); text-decoration: none; letter-spacing: .02em; }
-  .header-right { display: flex; align-items: center; gap: 18px; }
-  .site-nav { display: flex; gap: 18px; font-size: .85rem; }
-  .site-nav a { color: var(--sub); text-decoration: none; }
-  .site-nav a:hover { color: var(--ink); text-decoration: underline; }
-  .lang-toggle { background: none; border: 1px solid var(--line); color: var(--sub); font: 700 .75rem var(--mono); padding: 4px 10px; border-radius: 2px; cursor: pointer; }
-  .lang-toggle:hover { border-color: var(--ink); color: var(--ink); }
-  [data-lang][hidden] { display: none !important; }
-
-  .intro { padding: 34px 0 26px; border-bottom: 1px solid var(--line); }
-  .kicker { font-family: var(--mono); font-size: .78rem; color: var(--sub); margin: 0 0 6px; letter-spacing: .08em; }
-  .intro h1 { font-size: clamp(1.6rem, 4.2vw, 2.3rem); line-height: 1.35; margin: 0 0 10px; font-weight: 800; letter-spacing: .01em; }
-  .intro-text { margin: 0; max-width: 40em; color: var(--sub); font-size: .95rem; }
-
-  .sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 38px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--rule); }
-  .sec-h h2 { margin: 0; font-size: 1.1rem; font-weight: 800; }
-  .sec-h > a, .jump a { font-size: .85rem; text-decoration: none; }
-  .jump { display: flex; gap: 14px; flex-wrap: wrap; }
-
-  .note-list { list-style: none; margin: 0; padding: 0; }
-  .note-list li { display: grid; grid-template-columns: 6.5em 7.5em 1fr; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .note-list time { font-family: var(--mono); font-size: .8rem; color: var(--sub); }
-  .n-cat { font-size: .78rem; color: var(--sub); }
-  .note-list a { color: var(--ink); text-decoration: none; font-weight: 600; }
-  .note-list a:hover { color: var(--accent); text-decoration: underline; }
-
-  .cat { margin-top: 22px; }
-  .cat-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: .95rem; margin: 0 0 4px; }
-  .cat-h .sq { width: 10px; height: 10px; background: var(--c); display: inline-block; transform: translateY(-1px); }
-  .cat-sub { font-size: .8rem; font-weight: 400; color: var(--sub); }
-  .entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .entry { position: relative; display: grid; grid-template-columns: 5.2em 1fr; gap: 16px; padding: 16px 4px; border-bottom: 1px solid var(--line); }
-  .entry:hover { background: var(--paper); }
-  .no { font-family: var(--mono); font-size: .78rem; color: var(--c); font-weight: 700; padding-top: 4px; }
-  .entry h3 { margin: 0; font-size: 1.08rem; }
-  .ent-link { color: var(--ink); text-decoration: none; }
-  .ent-link::after { content: ""; position: absolute; inset: 0; }
-  .entry:hover .ent-link { text-decoration: underline; }
-  .ent-tag { margin: 0 0 6px; font-size: .8rem; color: var(--sub); }
-  .ent-desc { margin: 0; font-size: .9rem; }
-  .ent-links { margin: 6px 0 0; display: flex; gap: 14px; flex-wrap: wrap; font-size: .82rem; }
-  .ent-links a { position: relative; z-index: 1; }
-
-  .about p { font-size: .92rem; margin: 10px 0 0; max-width: 44em; }
-  .site-footer { margin-top: 44px; padding-top: 14px; border-top: 2px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: .75rem; color: var(--sub); }
-  .site-footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
-  .site-footer a { color: var(--sub); text-decoration: none; }
-  .site-footer a:hover { color: var(--ink); text-decoration: underline; }
-  @media (max-width: 640px) {
-    .note-list li { grid-template-columns: 6em 1fr; }
-    .n-cat { display: none; }
-    .entry { grid-template-columns: 1fr; gap: 4px; }
-    .site-nav { gap: 12px; }
-  }
-</style>
+<link rel="stylesheet" href="/assets/lab.css?v=20261218">
 </head>
 <body>
 <div class="wrap wide">
   <header class="site-header">
-    <a class="site-brand" href="/">labfond</a>
+    <a class="site-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="var(--ink)"/><path d="M8 5v14M14.2 19V9.2C14.2 6.6 15.6 5.4 18 5.6M11.4 11h6" fill="none" stroke="var(--bg)" stroke-width="2.6"/></svg><span>labfond</span></a>
     <div class="header-right">
-      <nav class="site-nav">
-        <a href="/#sites" data-en="Sites">サイト一覧</a>
-        <a href="/articles/" data-en="Columns">コラム</a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="/#sites" data-en="Catalog">サイト目録</a>
+        <a href="/articles/" data-en="Notes">コラム</a>
         <a href="/about" data-en="About">運営者情報</a>
       </nav>
       <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
@@ -112,21 +40,25 @@
   </header>
 
   <section class="intro">
-    <p class="kicker">labfond</p>
     <h1 data-en="A small lab for words and learning">ことばと学びの、小さな実験室</h1>
     <p class="intro-text" data-en="Tools, learning sites, quizzes and games made one at a time by FD, a QA engineer. Everything runs in your browser and is free to use.">QAエンジニアのFDが、ひとつずつ作って公開している道具と学習サイトの置き場です。どれもブラウザだけで動き、無料で使えます。</p>
   </section>
 
   <section class="notes" aria-labelledby="notes-h">
-    <div class="sec-h"><h2 id="notes-h" data-en="Lab notes (columns, Japanese)">実験ノート（コラム）</h2><a href="/articles/" data-en="All columns →">すべてのコラム →</a></div>
+    <div class="sec-h"><h2 id="notes-h" data-en="Lab notes (in Japanese)">実験ノート（コラム）</h2><a href="/articles/" data-en="All notes →">すべてのコラム →</a></div>
     <ol class="note-list">
-      <li><time>2026.12.14</time><span class="n-cat">テストの実務</span><a href="/articles/char-limit-tests">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと</a></li>
-      <li><time>2026.12.14</time><span class="n-cat">文字とテキスト</span><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a></li>
-      <li><time>2026.12.14</time><span class="n-cat">テストの実務</span><a href="/articles/test-viewpoint">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a></li>
-      <li><time>2026.12.14</time><span class="n-cat">語学</span><a href="/articles/numbers-languages">70は「60と10」、80は「4つの20」 ― 言語によって違う数字の数え方</a></li>
-      <li><time>2026.12.14</time><span class="n-cat">語学</span><a href="/articles/korean-numbers">韓国語の数字はなぜ2種類？ ― 漢数詞と固有数詞の使い分け</a></li>
-      <li><time>2026.12.14</time><span class="n-cat">資格</span><a href="/articles/jstqb-fl-study">JSTQB Foundation Level の勉強の進め方 ― 章ごとの出題数から考える</a></li>
+      <li><span class="no">NOTE-15</span><time datetime="2026-12-18">2026.12.18</time><span class="n-cat">文字とテキスト</span><a href="/articles/shortest-language">いちばん短い言語はどれか ― 291語を8言語で数えると、日本語は文字数で3位、バイト数で最下位</a></li>
+      <li><span class="no">NOTE-14</span><time datetime="2026-12-18">2026.12.18</time><span class="n-cat">資格</span><a href="/articles/jstqb-ta-v4">JSTQB テストアナリスト v4.0で何が変わった？ ― 旧版との対応表と、予約フォームで試す新しい技法</a></li>
+      <li><span class="no">NOTE-13</span><time datetime="2026-12-14">2026.12.14</time><span class="n-cat">テストの実務</span><a href="/articles/char-limit-tests">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと</a></li>
+      <li><span class="no">NOTE-12</span><time datetime="2026-12-14">2026.12.14</time><span class="n-cat">文字とテキスト</span><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a></li>
+      <li><span class="no">NOTE-11</span><time datetime="2026-12-14">2026.12.14</time><span class="n-cat">語学</span><a href="/articles/numbers-languages">70は「60と10」、80は「4つの20」 ― 言語によって違う数字の数え方</a></li>
+      <li><span class="no">NOTE-10</span><time datetime="2026-12-14">2026.12.14</time><span class="n-cat">語学</span><a href="/articles/korean-numbers">韓国語の数字はなぜ2種類？ ― 漢数詞と固有数詞の使い分け</a></li>
     </ol>
+  </section>
+
+  <section class="path" aria-labelledby="path-h">
+    <div class="sec-h"><h2 id="path-h" data-en="Start here: learning software testing (Japanese)">はじめての人へ：ソフトウェアテストを学ぶ道順</h2><a href="/learn-testing" data-en="Open the guide →">道順を見る →</a></div>
+    <p class="lead" style="margin:12px 0 0" data-en="A guide to using these sites in order, for complete beginners, for people preparing for the JSTQB Foundation Level exam, and for working testers.">未経験の人、JSTQBのFoundation Levelを受ける人、実務1年以上の人の3通りに分けて、labfondのサイトとコラムを使う順番をまとめました。</p>
   </section>
 
   <section class="catalog" id="sites" aria-labelledby="cat-h">
@@ -135,7 +67,12 @@
       <h3 class="cat-h"><span class="sq" aria-hidden="true"></span><span data-en="Tools">ツール</span><span class="cat-sub" data-en="Handy utilities — count characters or look up a word in many languages">作業にすぐ使える、文字数カウントや多言語の調べもの</span></h3>
       <ol class="entries">
       <li class="entry">
-        <span class="no">LAB-01</span>
+        <dl class="call">
+          <div><dt data-en="No.">番号</dt><dd class="no">LAB-01</dd></div>
+          <div><dt data-en="Class">分類</dt><dd data-en="Tool">ツール</dd></div>
+          <div><dt data-en="Language">言語</dt><dd data-en="Japanese, English">日本語・英語</dd></div>
+          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-09">2026-09 公開</dd></div>
+        </dl>
         <div class="ent-main">
           <h3><a class="ent-link" href="https://moji.labfond.com/" data-en="MojiTool">モジツール</a></h3>
           <p class="ent-tag" data-en="Character counter &amp; text tools">文字数カウント・テキスト整形</p>
@@ -144,7 +81,12 @@
         </div>
       </li>
       <li class="entry">
-        <span class="no">LAB-04</span>
+        <dl class="call">
+          <div><dt data-en="No.">番号</dt><dd class="no">LAB-04</dd></div>
+          <div><dt data-en="Class">分類</dt><dd data-en="Tool">ツール</dd></div>
+          <div><dt data-en="Language">言語</dt><dd data-en="Japanese, English, Korean, Chinese">日本語・英語・韓国語・中国語</dd></div>
+          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-10">2026-10 公開</dd></div>
+        </dl>
         <div class="ent-main">
           <h3><a class="ent-link" href="https://kotoba.labfond.com/" data-en="How to Say It in World Languages">世界の言葉でなんて言う？</a></h3>
           <p class="ent-tag" data-en="Multilingual word dictionary">多言語単語辞典</p>
@@ -158,7 +100,12 @@
       <h3 class="cat-h"><span class="sq" aria-hidden="true"></span><span data-en="Learning">学習サイト</span><span class="cat-sub" data-en="Learn software testing and engineering roles, hands-on">ソフトウェアテストやエンジニアの仕事を、手を動かしながら学ぶ</span></h3>
       <ol class="entries">
       <li class="entry">
-        <span class="no">LAB-05</span>
+        <dl class="call">
+          <div><dt data-en="No.">番号</dt><dd class="no">LAB-05</dd></div>
+          <div><dt data-en="Class">分類</dt><dd data-en="Learning">学習サイト</dd></div>
+          <div><dt data-en="Language">言語</dt><dd data-en="Japanese">日本語</dd></div>
+          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-10">2026-10 公開</dd></div>
+        </dl>
         <div class="ent-main">
           <h3><a class="ent-link" href="https://tesdori.labfond.com/" data-en="Tesdori">テスドリ</a></h3>
           <p class="ent-tag" data-en="JSTQB practice questions (unofficial, Japanese)">JSTQB 練習問題（非公式）</p>
@@ -167,7 +114,12 @@
         </div>
       </li>
       <li class="entry">
-        <span class="no">LAB-07</span>
+        <dl class="call">
+          <div><dt data-en="No.">番号</dt><dd class="no">LAB-07</dd></div>
+          <div><dt data-en="Class">分類</dt><dd data-en="Learning">学習サイト</dd></div>
+          <div><dt data-en="Language">言語</dt><dd data-en="Japanese">日本語</dd></div>
+          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-11">2026-11 公開</dd></div>
+        </dl>
         <div class="ent-main">
           <h3><a class="ent-link" href="https://otesuto.labfond.com/" data-en="Tespra">テスプラ</a></h3>
           <p class="ent-tag" data-en="Software testing practice site (Japanese)">ソフトウェアテストの練習サイト</p>
@@ -176,7 +128,12 @@
         </div>
       </li>
       <li class="entry">
-        <span class="no">LAB-08</span>
+        <dl class="call">
+          <div><dt data-en="No.">番号</dt><dd class="no">LAB-08</dd></div>
+          <div><dt data-en="Class">分類</dt><dd data-en="Learning">学習サイト</dd></div>
+          <div><dt data-en="Language">言語</dt><dd data-en="Japanese">日本語</dd></div>
+          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-11">2026-11 公開</dd></div>
+        </dl>
         <div class="ent-main">
           <h3><a class="ent-link" href="https://engineer-map.labfond.com/" data-en="Engineer Role Map">エンジニア職種マップ</a></h3>
           <p class="ent-tag" data-en="A role guide for agents and recruiters (Japanese)">エージェント・営業向けの職種ガイド</p>
@@ -190,7 +147,12 @@
       <h3 class="cat-h"><span class="sq" aria-hidden="true"></span><span data-en="Quizzes">クイズ</span><span class="cat-sub" data-en="Learn color names and kanji readings through quizzes">色の名前や漢字の読み方を、クイズで楽しく覚える</span></h3>
       <ol class="entries">
       <li class="entry">
-        <span class="no">LAB-02</span>
+        <dl class="call">
+          <div><dt data-en="No.">番号</dt><dd class="no">LAB-02</dd></div>
+          <div><dt data-en="Class">分類</dt><dd data-en="Quiz">クイズ</dd></div>
+          <div><dt data-en="Language">言語</dt><dd data-en="Japanese, English">日本語・英語</dd></div>
+          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-09">2026-09 公開</dd></div>
+        </dl>
         <div class="ent-main">
           <h3><a class="ent-link" href="https://colorquiz.labfond.com/" data-en="What Color Is This?">これは何色？</a></h3>
           <p class="ent-tag" data-en="Color name quiz and color games">色の名前当てクイズと色の遊び</p>
@@ -199,7 +161,12 @@
         </div>
       </li>
       <li class="entry">
-        <span class="no">LAB-06</span>
+        <dl class="call">
+          <div><dt data-en="No.">番号</dt><dd class="no">LAB-06</dd></div>
+          <div><dt data-en="Class">分類</dt><dd data-en="Quiz">クイズ</dd></div>
+          <div><dt data-en="Language">言語</dt><dd data-en="English">英語</dd></div>
+          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-11">2026-11 公開</dd></div>
+        </dl>
         <div class="ent-main">
           <h3><a class="ent-link" href="https://kanjireadings.labfond.com/" data-en="Kanji Readings Quiz">漢字の読み分けクイズ</a></h3>
           <p class="ent-tag" data-en="Kanji reading quiz (for learners of Japanese, in English)">漢字の読み方クイズ（英語・日本語学習者向け）</p>
@@ -213,7 +180,12 @@
       <h3 class="cat-h"><span class="sq" aria-hidden="true"></span><span data-en="Games">ゲーム</span><span class="cat-sub" data-en="Puzzles that double as language practice">遊びながら語学の練習にもなるパズル</span></h3>
       <ol class="entries">
       <li class="entry">
-        <span class="no">LAB-03</span>
+        <dl class="call">
+          <div><dt data-en="No.">番号</dt><dd class="no">LAB-03</dd></div>
+          <div><dt data-en="Class">分類</dt><dd data-en="Game">ゲーム</dd></div>
+          <div><dt data-en="Language">言語</dt><dd data-en="Japanese, Korean, English">日本語・韓国語・英語</dd></div>
+          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-10">2026-10 公開</dd></div>
+        </dl>
         <div class="ent-main">
           <h3><a class="ent-link" href="https://crossword.labfond.com/" data-en="Multilingual Crossword">多言語クロスワード</a></h3>
           <p class="ent-tag" data-en="Japanese · Korean · English">日本語・한국어・English</p>
@@ -238,37 +210,17 @@
   </section>
 
   <footer class="site-footer">
-    <span>© 2026 labfond</span>
-    <nav>
+    <p>© 2026 labfond</p>
+    <nav aria-label="フッター">
       <a href="/" data-en="Home">トップ</a>
-      <a href="/articles/" data-en="Columns">コラム</a>
+      <a href="/#sites" data-en="All labfond sites">labfondのほかのサイト</a>
+      <a href="/articles/" data-en="Notes">コラム</a>
       <a href="/about" data-en="About">運営者情報</a>
       <a href="/privacy" data-en="Privacy Policy">プライバシーポリシー</a>
       <a href="/contact" data-en="Contact">お問い合わせ</a>
     </nav>
   </footer>
 </div>
-<script>
-(function () {
-  var KEY = "labfond-lang", lang = "ja";
-  try { if (localStorage.getItem(KEY) === "en") lang = "en"; } catch (e) {}
-  var btn = document.getElementById("lang-toggle");
-  function apply() {
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-lang]").forEach(function (el) { el.hidden = el.getAttribute("data-lang") !== lang; });
-    document.querySelectorAll("[data-en]").forEach(function (el) {
-      if (!el.hasAttribute("data-ja")) el.setAttribute("data-ja", el.innerHTML);
-      el.innerHTML = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-ja");
-    });
-    if (btn) btn.textContent = lang === "en" ? "日本語" : "EN";
-  }
-  if (btn) btn.addEventListener("click", function () {
-    lang = lang === "en" ? "ja" : "en";
-    try { localStorage.setItem(KEY, lang); } catch (e) {}
-    apply();
-  });
-  apply();
-})();
-</script>
+<script src="/assets/lab.js?v=20261218"></script>
 </body>
 </html>

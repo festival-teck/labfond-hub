@@ -23,98 +23,16 @@
 <meta property="og:description" content="labfond（labfond.comおよびサブドメインの各サイト）のプライバシーポリシーです。">
 <meta property="og:url" content="https://labfond.com/privacy">
 <meta property="og:type" content="website">
-<style>
-  :root {
-    --bg: #f4f4f1; --panel: #fbfbf9; --border: #d9d9d3; --text: #1d1f22;
-    --text-sub: #5d6168; --accent: #1e4e8c; --accent-soft: #e6ecf4; --radius: 4px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
-      --text-sub: #a3a6ab; --accent: #8fb3e6; --accent-soft: #24303f;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
-    --text-sub: #a3a6ab; --accent: #8fb3e6; --accent-soft: #24303f;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Segoe UI", sans-serif;
-    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
-  }
-  .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 20px 0 40px; }
-  .wrap.wide { max-width: 1080px; }
-  .site-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
-  .site-brand { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: 0.04em; }
-  .site-nav { display: flex; gap: 18px; font-size: 0.85rem; }
-  .site-nav a { color: var(--text-sub); text-decoration: none; }
-  .site-nav a:hover { color: var(--accent); }
-  .site-footer {
-    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
-    font-size: 0.75rem; color: var(--text-sub);
-  }
-  .site-footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
-  .site-footer a { color: var(--text-sub); text-decoration: none; }
-  .site-footer a:hover { color: var(--accent); }
-  h1 { font-size: 1.25rem; font-weight: 700; margin: 0 0 4px; }
-  .lead { color: var(--text-sub); font-size: 0.85rem; margin: 0 0 24px; line-height: 1.7; }
-  .doc-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-  .doc-panel h2 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
-  .doc-panel h2:first-child { margin-top: 0; }
-  .doc-panel p, .doc-panel li { font-size: 0.9rem; line-height: 1.85; }
-  .doc-panel ul { margin: 8px 0; padding-left: 1.4em; }
-  .doc-panel a { color: var(--accent); }
-  .profile-row { display: flex; gap: 16px; margin-bottom: 8px; font-size: 0.9rem; }
-  .profile-row .k { width: 96px; flex-shrink: 0; color: var(--text-sub); }
-  .updated { color: var(--text-sub); font-size: 0.8rem !important; margin-top: 24px; }
-  .form-btn {
-    display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 10px;
-    background: var(--accent); color: var(--bg) !important; text-decoration: none; font-weight: 700; font-size: 0.9rem;
-  }
-  .form-btn:hover { opacity: 0.9; }
-  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 0 14px; }
-  .section-head h2 { font-size: 1.2rem; font-weight: 800; margin: 0; }
-  .section-head a { font-size: 0.85rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
-  .article-list { list-style: none; padding: 0; margin: 0 0 12px; }
-  .article-list li { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; }
-  .article-list a { font-weight: 700; color: var(--text); text-decoration: none; }
-  .article-list a:hover { color: var(--accent); }
-  .article-list p { margin: 4px 0 0; font-size: 0.84rem; color: var(--text-sub); line-height: 1.7; }
-  .article { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 10px; }
-  .article h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 8px; }
-  .article h2:first-child { margin-top: 0; }
-  .article p, .article li { font-size: 0.92rem; line-height: 1.9; }
-  .article table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 8px 0 16px; }
-  .article th, .article td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
-  .article th { color: var(--text-sub); font-size: 0.8rem; }
-  .article a { color: var(--accent); }
-  .meta { color: var(--text-sub); font-size: 0.8rem; margin: -2px 0 18px; }
-  .note-box { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; font-size: 0.86rem !important; }
-  .tbl { overflow-x: auto; }
-  .more h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 10px; }
-
-  /* language toggle & clickable cards */
-  .header-right { display: flex; align-items: center; gap: 18px; }
-  .lang-toggle { background: var(--panel); border: 1.5px solid var(--border); color: var(--text-sub); font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; }
-  .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
-  [data-lang][hidden] { display: none !important; }
-  .article-list li { position: relative; transition: border-color .15s; }
-  .article-list li:hover { border-color: var(--accent); }
-  .article-list li > a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
-</style>
+<link rel="stylesheet" href="/assets/lab.css?v=20261218">
 </head>
 <body>
 <div class="wrap">
   <header class="site-header">
-    <a class="site-brand" href="/">labfond</a>
+    <a class="site-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="var(--ink)"/><path d="M8 5v14M14.2 19V9.2C14.2 6.6 15.6 5.4 18 5.6M11.4 11h6" fill="none" stroke="var(--bg)" stroke-width="2.6"/></svg><span>labfond</span></a>
     <div class="header-right">
-      <nav class="site-nav">
-        <a href="/#sites" data-en="Sites">サイト一覧</a>
-        <a href="/articles/" data-en="Columns">コラム</a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="/#sites" data-en="Catalog">サイト目録</a>
+        <a href="/articles/" data-en="Notes">コラム</a>
         <a href="/about" data-en="About">運営者情報</a>
       </nav>
       <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
@@ -146,6 +64,7 @@
       <li>世界の言葉でなんて言う？（kotoba.labfond.com）の単語リクエスト：リクエストした単語</li>
       <li>エンジニア職種マップ（engineer-map.labfond.com）の質問例の追加依頼：入力したキーワード（貼り付けた募集要項は送信しません）</li>
     </ul>
+    <p>また、「世界の言葉でなんて言う？」の検索欄で検索した語は、収録する単語を決める参考にするため、アクセス解析（Googleアナリティクス）に記録します。個人を特定する情報と結びつけることはありません。</p>
     <p>送信された言葉は、収録する単語や質問例を決めるためにのみ利用します。氏名やメールアドレスなど、個人を特定する情報は取得しません。個人情報や社外秘の情報を含む言葉は送信しないでください。</p>
 
     <h2>アクセス解析ツールについて</h2>
@@ -178,7 +97,7 @@
     <h2>お問い合わせ</h2>
     <p>本ポリシーに関するお問い合わせは、<a href="/contact">お問い合わせページ</a>からお願いいたします。</p>
 
-    <p class="updated">制定日：2026年10月7日<br>改定日：2026年11月24日<br>運営者：FD</p>
+    <p class="updated">制定日：2026年10月7日<br>改定日：2026年12月18日（「世界の言葉でなんて言う？」の検索語の記録について追記）<br>運営者：FD</p>
   </div>
   </div>
   <div data-lang="en" hidden>
@@ -204,6 +123,7 @@
       <li>Word requests on How to Say It in World Languages (kotoba.labfond.com): the word you request</li>
       <li>Question requests on Engineer Role Map (engineer-map.labfond.com): the keyword you entered (the job posting you pasted is not sent)</li>
     </ul>
+    <p>On How to Say It in World Languages, the words you look up in the search box are also recorded in web analytics (Google Analytics) to help decide which words to add. They are not linked to information that identifies you.</p>
     <p>The words sent are used only to decide which words or questions to add. No information that identifies you, such as your name or email address, is collected. Please do not send words that contain personal or confidential information.</p>
     <h2>Analytics</h2>
     <p>This Site uses analytics tools such as Google Analytics. These tools use cookies to collect traffic data. The data is collected anonymously and does not identify you personally. You can refuse this collection by disabling cookies. For details, see Google's policy page.</p>
@@ -228,42 +148,22 @@
     <p>The Site complies with the laws that apply to personal information and will review and improve this policy as needed. The latest version is always published on this page.</p>
     <h2>Contact</h2>
     <p>For questions about this policy, please use the <a href="/contact">contact page</a>.</p>
-    <p class="updated">Established: October 7, 2026<br>Last revised: November 24, 2026<br>Operator: FD</p>
+    <p class="updated">Established: October 7, 2026<br>Last revised: December 18, 2026 (added how search terms are recorded on How to Say It in World Languages)<br>Operator: FD</p>
   </div>
   </div>
 
   <footer class="site-footer">
-    <span>© 2026 labfond</span>
-    <nav>
+    <p>© 2026 labfond</p>
+    <nav aria-label="フッター">
       <a href="/" data-en="Home">トップ</a>
-      <a href="/articles/" data-en="Columns">コラム</a>
+      <a href="/#sites" data-en="All labfond sites">labfondのほかのサイト</a>
+      <a href="/articles/" data-en="Notes">コラム</a>
       <a href="/about" data-en="About">運営者情報</a>
       <a href="/privacy" data-en="Privacy Policy">プライバシーポリシー</a>
       <a href="/contact" data-en="Contact">お問い合わせ</a>
     </nav>
   </footer>
 </div>
-<script>
-(function () {
-  var KEY = "labfond-lang", lang = "ja";
-  try { if (localStorage.getItem(KEY) === "en") lang = "en"; } catch (e) {}
-  var btn = document.getElementById("lang-toggle");
-  function apply() {
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-lang]").forEach(function (el) { el.hidden = el.getAttribute("data-lang") !== lang; });
-    document.querySelectorAll("[data-en]").forEach(function (el) {
-      if (!el.hasAttribute("data-ja")) el.setAttribute("data-ja", el.innerHTML);
-      el.innerHTML = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-ja");
-    });
-    if (btn) btn.textContent = lang === "en" ? "日本語" : "EN";
-  }
-  if (btn) btn.addEventListener("click", function () {
-    lang = lang === "en" ? "ja" : "en";
-    try { localStorage.setItem(KEY, lang); } catch (e) {}
-    apply();
-  });
-  apply();
-})();
-</script>
+<script src="/assets/lab.js?v=20261218"></script>
 </body>
 </html>

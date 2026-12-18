@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://labfond.com/articles/shortest-language">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK0SS0BLJ9');
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>いちばん短い言語はどれか ― 291語を8言語で数えると、日本語は文字数で3位、バイト数で最下位｜labfond</title>
+<meta name="description" content="同じ意味の291語を、日本語、英語、フランス語、イタリア語、スペイン語、ドイツ語、韓国語、中国語で数えました。文字数では短い日本語が、UTF-8のバイト数では8言語で最長になります。">
+<meta property="og:title" content="いちばん短い言語はどれか ― 291語を8言語で数えると、日本語は文字数で3位、バイト数で最下位｜labfond">
+<meta property="og:description" content="同じ意味の291語を、日本語、英語、フランス語、イタリア語、スペイン語、ドイツ語、韓国語、中国語で数えました。文字数では短い日本語が、UTF-8のバイト数では8言語で最長になります。">
+<meta property="og:url" content="https://labfond.com/articles/shortest-language">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "いちばん短い言語はどれか ― 291語を8言語で数えると、日本語は文字数で3位、バイト数で最下位", "description": "同じ意味の291語を、日本語、英語、フランス語、イタリア語、スペイン語、ドイツ語、韓国語、中国語で数えました。文字数では短い日本語が、UTF-8のバイト数では8言語で最長になります。", "datePublished": "2026-12-18", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/shortest-language", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
+<link rel="stylesheet" href="/assets/lab.css?v=20261218">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="site-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="var(--ink)"/><path d="M8 5v14M14.2 19V9.2C14.2 6.6 15.6 5.4 18 5.6M11.4 11h6" fill="none" stroke="var(--bg)" stroke-width="2.6"/></svg><span>labfond</span></a>
+    <div class="header-right">
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="/#sites" data-en="Catalog">サイト目録</a>
+        <a href="/articles/" data-en="Notes">コラム</a>
+        <a href="/about" data-en="About">運営者情報</a>
+      </nav>
+      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+    </div>
+  </header>
+
+  <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
+  <p class="sheet-no"><span>NOTE-15</span><a href="/articles/#text">文字とテキスト</a></p>
+  <h1>いちばん短い言語はどれか<span class="sub-t">291語を8言語で数えると、日本語は文字数で3位、バイト数で最下位</span></h1>
+  <dl class="sheet-meta">
+    <div><dt>公開</dt><dd><time datetime="2026-12-18">2026年12月18日</time></dd></div>
+    <div><dt>書いた人</dt><dd><a href="/about">FD</a>（QAエンジニア）</dd></div>
+    <div><dt>確かめ方</dt><dd>「世界の言葉でなんて言う？」の392語（2026年12月14日版）を Node.js で集計（2026年12月18日）</dd></div>
+  </dl>
+  <div class="article">
+    <h2>結論：何を数えるかで順位が入れ替わる</h2>
+    <p>「日本語は短く書ける」と言われます。たしかに「図書館」は3文字、英語の library は7文字です。では、たくさんの単語で平均するとどうなるのか。自分で作っている多言語辞典「世界の言葉でなんて言う？」のデータで数えてみました。</p>
+    <p>文字数でいちばん短いのは中国語で、平均1.93文字。日本語は2.26文字で3番目でした。ところが、コンピューターに保存するときの大きさ（UTF-8のバイト数）で数えると、<b>日本語は平均6.78バイトで、8言語のうち最も長く</b>なります。</p>
+    <h2>結果の表</h2>
+    <p class="scroll-hint">表は横に動かせます →</p>
+    <div class="tbl wide-table" tabindex="0" role="region" aria-label="表"><table>
+      <thead><tr><th>言語</th><th class="num">平均の文字数</th><th class="num">順位</th><th class="num">平均のバイト数</th><th class="num">順位</th></tr></thead>
+      <tbody>
+        <tr><td>中国語</td><td class="num">1.93</td><td class="num">1</td><td class="num">5.79</td><td class="num">1</td></tr>
+        <tr><td>韓国語</td><td class="num">2.19</td><td class="num">2</td><td class="num">6.57</td><td class="num">6</td></tr>
+        <tr><td>日本語</td><td class="num">2.26</td><td class="num">3</td><td class="num">6.78</td><td class="num">8</td></tr>
+        <tr><td>英語</td><td class="num">5.92</td><td class="num">4</td><td class="num">5.92</td><td class="num">2</td></tr>
+        <tr><td>ドイツ語</td><td class="num">6.29</td><td class="num">5</td><td class="num">6.39</td><td class="num">3</td></tr>
+        <tr><td>フランス語</td><td class="num">6.35</td><td class="num">6</td><td class="num">6.56</td><td class="num">5</td></tr>
+        <tr><td>スペイン語</td><td class="num">6.38</td><td class="num">7</td><td class="num">6.58</td><td class="num">7</td></tr>
+        <tr><td>イタリア語</td><td class="num">6.48</td><td class="num">8</td><td class="num">6.51</td><td class="num">4</td></tr>
+      </tbody>
+    </table></div>
+    <p>文字数では、最短の中国語と最長のイタリア語に3.4倍の差があります。バイト数では、最短の中国語と最長の日本語の差は1.2倍に縮みます。8言語の差は、平均でわずか1バイトほどです。</p>
+    <h2>なぜ差が消えるのか</h2>
+    <p>UTF-8では、英語のアルファベットは1文字1バイト、ひらがな・ハングルとほとんどの漢字は1文字3バイトで保存します。é や ü のような記号つきの文字は2バイトです。</p>
+    <p>漢字やハングルは、1文字に多くの情報が入っている代わりに、保存する場所も3倍使います。アルファベットは1文字が軽い代わりに、文字をたくさん並べます。意味をひとつ書くための大きさは、結局よく似たところに落ち着きました。</p>
+    <h2>単語ごとに見ると</h2>
+    <p class="scroll-hint">表は横に動かせます →</p>
+    <div class="tbl wide-table" tabindex="0" role="region" aria-label="表"><table>
+      <thead><tr><th>意味</th><th>日本語</th><th>英語</th><th>ドイツ語</th><th>韓国語</th><th>中国語</th></tr></thead>
+      <tbody>
+        <tr><td>猫</td><td>猫（1字・3B）</td><td>cat（3字・3B）</td><td>Katze（5字・5B）</td><td>고양이（3字・9B）</td><td>猫（1字・3B）</td></tr>
+        <tr><td>蝶</td><td>蝶（1字・3B）</td><td>butterfly（9字・9B）</td><td>Schmetterling（13字・13B）</td><td>나비（2字・6B）</td><td>蝴蝶（2字・6B）</td></tr>
+        <tr><td>ありがとう</td><td>ありがとう（5字・15B）</td><td>thank you（8字・8B）</td><td>danke（5字・5B）</td><td>감사합니다（5字・15B）</td><td>谢谢（2字・6B）</td></tr>
+        <tr><td>スマートフォン</td><td>スマートフォン（7字・21B）</td><td>smartphone（10字・10B）</td><td>Smartphone（10字・10B）</td><td>스마트폰（4字・12B）</td><td>智能手机（4字・12B）</td></tr>
+      </tbody>
+    </table></div>
+    <p>「B」はバイトです。日本語の平均を引き上げているのは、ひらがなとカタカナの言葉です。「猫」は3バイトで済みますが、「スマートフォン」は21バイトになり、英語の2倍を超えます。</p>
+    <p>日本語をすべてひらがなで書くと、平均は3.18文字・9.53バイトになりました。漢字を使うことで、文字数は約3割短くなっています。</p>
+    <h2>画面や入力欄を作るときの注意</h2>
+    <ul>
+      <li><b>英語に合わせた「20文字まで」は、言語によって厳しさが違う</b>：同じ20文字でも、日本語なら平均的な単語が8〜9個、英語なら3個ほど入る計算です。</li>
+      <li><b>文字数が短くても、バイト数の上限には先に当たる</b>：30バイトの欄に入る漢字やかなは10文字です。くわしくは<a href="/articles/char-count-methods">文字数の数え方の比較表</a>にまとめました。</li>
+      <li><b>ボタンの幅は、平均ではなくいちばん長い言葉で確かめる</b>：「携帯電話」は4文字ですが、フランス語の téléphone portable は空白を除いて17文字あります。</li>
+    </ul>
+    <h2>数え方の条件</h2>
+    <ul>
+      <li>対象：「世界の言葉でなんて言う？」の392語から、0〜100の数字にあたる101語を除いた291語。</li>
+      <li>文字数：見た目の1文字を1と数えました（JavaScript の Intl.Segmenter を使用）。</li>
+      <li>空白、ハイフン、アポストロフィ、（内臓）のような意味の補足は数えていません。</li>
+      <li>数字を除いたのは、「二十一」「twenty-one」のような規則的な言葉が全体の4分の1を占め、平均が数字の書き方に引っぱられるためです。数字だけで数えると、日本語は2.59文字、ドイツ語は11.86文字でした。</li>
+    </ul>
+    <p class="note-box">比べたのは単語の長さで、文章の長さではありません。選んだ単語が変われば平均も変わります。別の辞典で数えれば、順位が入れ替わることもありえます。</p>
+    <h2 id="sources">出典と確認</h2>
+    <p>次の資料を2026年12月18日に確認しました。</p>
+    <ul class="src">
+      <li><a href="https://kotoba.labfond.com/words/">世界の言葉でなんて言う？ 収録語一覧</a>：集計に使った単語</li>
+      <li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter" rel="noopener">MDN「Intl.Segmenter」</a>：見た目の1文字ずつに区切る機能</li>
+    </ul>
+  </div>
+
+  <section class="more" aria-labelledby="more-h">
+    <div class="sec-h"><h2 id="more-h" data-en="Related notes">つづけて読む</h2><a href="/articles/" data-en="All notes →">すべてのコラム →</a></div>
+    <ol class="note-list">
+      <li><span class="no">NOTE-12</span><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a></li>
+      <li><span class="no">NOTE-11</span><a href="/articles/numbers-languages">70は「60と10」、80は「4つの20」 ― 言語によって違う数字の数え方</a></li>
+      <li><span class="no">NOTE-10</span><a href="/articles/korean-numbers">韓国語の数字はなぜ2種類？ ― 漢数詞と固有数詞の使い分け</a></li>
+    </ol>
+  </section>
+
+  <footer class="site-footer">
+    <p>© 2026 labfond</p>
+    <nav aria-label="フッター">
+      <a href="/" data-en="Home">トップ</a>
+      <a href="/#sites" data-en="All labfond sites">labfondのほかのサイト</a>
+      <a href="/articles/" data-en="Notes">コラム</a>
+      <a href="/about" data-en="About">運営者情報</a>
+      <a href="/privacy" data-en="Privacy Policy">プライバシーポリシー</a>
+      <a href="/contact" data-en="Contact">お問い合わせ</a>
+    </nav>
+  </footer>
+</div>
+<script src="/assets/lab.js?v=20261218"></script>
+</body>
+</html>

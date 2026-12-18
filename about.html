@@ -18,103 +18,21 @@
 <link rel="icon" href="/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title data-en="About｜labfond">運営者情報｜labfond</title>
-<meta name="description" content="labfondの運営者情報です。">
+<meta name="description" content="labfondを運営するFD（QAエンジニア）の紹介と、8つのサイトの役割、記事を公開する前の確認方法、誤りを見つけたときの直し方、更新履歴をまとめています。">
 <meta property="og:title" content="運営者情報｜labfond">
-<meta property="og:description" content="labfondの運営者情報です。">
+<meta property="og:description" content="labfondを運営するFD（QAエンジニア）の紹介と、8つのサイトの役割、記事を公開する前の確認方法、誤りを見つけたときの直し方、更新履歴をまとめています。">
 <meta property="og:url" content="https://labfond.com/about">
 <meta property="og:type" content="website">
-<style>
-  :root {
-    --bg: #f4f4f1; --panel: #fbfbf9; --border: #d9d9d3; --text: #1d1f22;
-    --text-sub: #5d6168; --accent: #1e4e8c; --accent-soft: #e6ecf4; --radius: 4px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
-      --text-sub: #a3a6ab; --accent: #8fb3e6; --accent-soft: #24303f;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #17171a; --panel: #201f23; --border: #34333a; --text: #f0f0f2;
-    --text-sub: #a3a6ab; --accent: #8fb3e6; --accent-soft: #24303f;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Segoe UI", sans-serif;
-    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
-  }
-  .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 20px 0 40px; }
-  .wrap.wide { max-width: 1080px; }
-  .site-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
-  .site-brand { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: 0.04em; }
-  .site-nav { display: flex; gap: 18px; font-size: 0.85rem; }
-  .site-nav a { color: var(--text-sub); text-decoration: none; }
-  .site-nav a:hover { color: var(--accent); }
-  .site-footer {
-    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
-    font-size: 0.75rem; color: var(--text-sub);
-  }
-  .site-footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
-  .site-footer a { color: var(--text-sub); text-decoration: none; }
-  .site-footer a:hover { color: var(--accent); }
-  h1 { font-size: 1.25rem; font-weight: 700; margin: 0 0 4px; }
-  .lead { color: var(--text-sub); font-size: 0.85rem; margin: 0 0 24px; line-height: 1.7; }
-  .doc-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-  .doc-panel h2 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
-  .doc-panel h2:first-child { margin-top: 0; }
-  .doc-panel p, .doc-panel li { font-size: 0.9rem; line-height: 1.85; }
-  .doc-panel ul { margin: 8px 0; padding-left: 1.4em; }
-  .doc-panel a { color: var(--accent); }
-  .profile-row { display: flex; gap: 16px; margin-bottom: 8px; font-size: 0.9rem; }
-  .profile-row .k { width: 96px; flex-shrink: 0; color: var(--text-sub); }
-  .updated { color: var(--text-sub); font-size: 0.8rem !important; margin-top: 24px; }
-  .form-btn {
-    display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 10px;
-    background: var(--accent); color: var(--bg) !important; text-decoration: none; font-weight: 700; font-size: 0.9rem;
-  }
-  .form-btn:hover { opacity: 0.9; }
-  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 0 14px; }
-  .section-head h2 { font-size: 1.2rem; font-weight: 800; margin: 0; }
-  .section-head a { font-size: 0.85rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
-  .article-list { list-style: none; padding: 0; margin: 0 0 12px; }
-  .article-list li { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; }
-  .article-list a { font-weight: 700; color: var(--text); text-decoration: none; }
-  .article-list a:hover { color: var(--accent); }
-  .article-list p { margin: 4px 0 0; font-size: 0.84rem; color: var(--text-sub); line-height: 1.7; }
-  .article { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 10px; }
-  .article h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 8px; }
-  .article h2:first-child { margin-top: 0; }
-  .article p, .article li { font-size: 0.92rem; line-height: 1.9; }
-  .article table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 8px 0 16px; }
-  .article th, .article td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
-  .article th { color: var(--text-sub); font-size: 0.8rem; }
-  .article a { color: var(--accent); }
-  .meta { color: var(--text-sub); font-size: 0.8rem; margin: -2px 0 18px; }
-  .note-box { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; font-size: 0.86rem !important; }
-  .tbl { overflow-x: auto; }
-  .more h2 { font-size: 1.05rem; font-weight: 700; margin: 30px 0 10px; }
-
-  /* language toggle & clickable cards */
-  .header-right { display: flex; align-items: center; gap: 18px; }
-  .lang-toggle { background: var(--panel); border: 1.5px solid var(--border); color: var(--text-sub); font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; }
-  .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
-  [data-lang][hidden] { display: none !important; }
-  .article-list li { position: relative; transition: border-color .15s; }
-  .article-list li:hover { border-color: var(--accent); }
-  .article-list li > a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
-</style>
+<link rel="stylesheet" href="/assets/lab.css?v=20261218">
 </head>
 <body>
 <div class="wrap">
   <header class="site-header">
-    <a class="site-brand" href="/">labfond</a>
+    <a class="site-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="var(--ink)"/><path d="M8 5v14M14.2 19V9.2C14.2 6.6 15.6 5.4 18 5.6M11.4 11h6" fill="none" stroke="var(--bg)" stroke-width="2.6"/></svg><span>labfond</span></a>
     <div class="header-right">
-      <nav class="site-nav">
-        <a href="/#sites" data-en="Sites">サイト一覧</a>
-        <a href="/articles/" data-en="Columns">コラム</a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="/#sites" data-en="Catalog">サイト目録</a>
+        <a href="/articles/" data-en="Notes">コラム</a>
         <a href="/about" data-en="About">運営者情報</a>
       </nav>
       <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
@@ -123,119 +41,123 @@
 
   <div data-lang="ja">
   <h1>運営者情報</h1>
-  <p class="lead">labfond について</p>
+  <p class="lead">labfond（ラボフォンド）は、QAエンジニアのFDが個人で運営しているサイトです。</p>
 
   <div class="doc-panel">
     <h2>運営者</h2>
-    <div class="profile-row"><span class="k">サイト名</span><span>labfond</span></div>
     <div class="profile-row"><span class="k">運営者名</span><span>FD</span></div>
-    <div class="profile-row"><span class="k">URL</span><span>https://labfond.com/</span></div>
-    <div class="profile-row"><span class="k">連絡先</span><span><a href="/contact">お問い合わせフォーム</a>よりご連絡ください</span></div>
+    <div class="profile-row"><span class="k">仕事</span><span>QAエンジニア（ソフトウェアの品質を確かめる仕事）</span></div>
+    <div class="profile-row"><span class="k">サイト名</span><span>labfond（https://labfond.com/）</span></div>
+    <div class="profile-row"><span class="k">連絡先</span><span><a href="/contact">お問い合わせフォーム</a></span></div>
 
-    <h2>サイトについて</h2>
-    <p>labfondは、ブラウザだけで使える無料のウェブツールやクイズを公開している個人運営のサイトです。会員登録やインストールは不要で、多くのツールはブラウザ内の処理のみで完結します。</p>
-    <p>QAエンジニアとしての実務経験をもとに、正確に動くこと・使いやすいことを大切にしながら、少しずつツールを増やしていく予定です。</p>
+    <h2>labfondでやっていること</h2>
+    <p>ことばと学びに関わる道具、学習サイト、クイズを、ひとつずつ作って公開しています。作ったものには番号（LAB-01〜08）を付け、コラムにも番号（NOTE）を付けて、あとから見返せる実験ノートのように残しています。</p>
+    <p>QAの仕事では、「動くはず」ではなく「どう確かめたか」を書き残します。このサイトでも同じように、数えられるものは実際に数え、調べたことには出典を付けます。</p>
 
-    <h2>運営方針</h2>
+    <h2>8つのサイトの役割</h2>
+    <div class="tbl"><table>
+      <thead><tr><th class="lab-no">番号</th><th>サイト</th><th>だれの、何のために</th></tr></thead>
+      <tbody>
+        <tr><td class="lab-no">LAB-01</td><td><a href="https://moji.labfond.com/">モジツール</a></td><td>文章を決まった文字数に収めたい人と、テスト用の文字列がほしい人のための道具</td></tr>
+        <tr><td class="lab-no">LAB-02</td><td><a href="https://colorquiz.labfond.com/">これは何色？</a></td><td>色の名前を、見くらべながら覚えるクイズと辞典</td></tr>
+        <tr><td class="lab-no">LAB-03</td><td><a href="https://crossword.labfond.com/">多言語クロスワード</a></td><td>日本語、韓国語、英語の単語を、ヒントから思い出す練習</td></tr>
+        <tr><td class="lab-no">LAB-04</td><td><a href="https://kotoba.labfond.com/">世界の言葉でなんて言う？</a></td><td>名前や作品に外国語を使う前に、読み方と避けたい意味を確かめる辞典</td></tr>
+        <tr><td class="lab-no">LAB-05</td><td><a href="https://tesdori.labfond.com/">テスドリ</a></td><td>JSTQBの受験者が、シラバスの理解を問題で確かめる練習問題集（非公式）</td></tr>
+        <tr><td class="lab-no">LAB-06</td><td><a href="https://kanjireadings.labfond.com/">漢字の読み分けクイズ</a></td><td>日本語を学ぶ人が、読みの多い漢字を例文で見分ける練習（英語）</td></tr>
+        <tr><td class="lab-no">LAB-07</td><td><a href="https://otesuto.labfond.com/">テスプラ</a></td><td>仕様書を読み、バグ入りのフォームを自分でテストする練習</td></tr>
+        <tr><td class="lab-no">LAB-08</td><td><a href="https://engineer-map.labfond.com/">エンジニア職種マップ</a></td><td>エンジニアの職種の違いを知りたい、エージェントや営業の人のための案内</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>公開する前に確かめること</h2>
     <ul>
-      <li><b>入力内容はできるだけ外に出さない</b>：文字数カウントなどのツールは、ブラウザの中だけで処理が完結する作りにしています。</li>
-      <li><b>正しさを確かめてから公開する</b>：文字数の数え方や色・言葉の由来などは、公式の仕様や資料で確認したうえで掲載し、誤りが見つかった場合は修正します。</li>
-      <li><b>無料で、登録なしで使える</b>：すべてのツールを会員登録なし・無料で公開しています。運営費は広告収入でまかなう予定です。</li>
+      <li><b>数値</b>：文字数、平均、回数などは、プログラムで計算した値を載せます。いつの値か、どう数えたかも書きます。</li>
+      <li><b>事実</b>：規格、法令、公式文書、論文などの一次資料を優先します。確認できなかったことは、確認できていないと書きます。</li>
+      <li><b>試験の内容</b>：シラバスの節番号と照らし合わせます。問題はすべてオリジナルで、実際の試験問題は使いません。</li>
+      <li><b>画面</b>：パソコンとスマートフォンの幅、明るい表示と暗い表示で開き、リンクと動きを確かめます。</li>
     </ul>
 
-    <h2>運営しているサイト</h2>
-    <ul>
-      <li><a href="https://moji.labfond.com/">モジツール</a>（文字数カウント・テキスト整形ツール）</li>
-      <li><a href="https://colorquiz.labfond.com/">これは何色？</a>（色名当てクイズ）</li>
-      <li><a href="https://crossword.labfond.com/">多言語クロスワード</a>（日本語・韓国語・英語のクロスワードパズル）</li>
-      <li><a href="https://kotoba.labfond.com/">世界の言葉でなんて言う？</a>（多言語単語辞典）</li>
-      <li><a href="https://tesdori.labfond.com/">テスドリ</a>（JSTQB練習問題・非公式）</li>
-      <li><a href="https://otesuto.labfond.com/">テスプラ</a>（ソフトウェアテストの練習サイト）</li>
-      <li><a href="https://engineer-map.labfond.com/">エンジニア職種マップ</a>（エージェント・営業向けの職種ガイド）</li>
-      <li><a href="https://kanjireadings.labfond.com/">漢字の読み分けクイズ</a>（英語・日本語学習者向け）</li>
-    </ul>
+    <h2>誤りを見つけたら</h2>
+    <p>本文を直し、更新日を書きます。答えや結論が変わる誤りは、どこをどう直したかも記事の中に残します。たとえば<a href="/articles/boundary-value">境界値テストの記事</a>は、2026年12月18日に3値の答えを6個から8個へ訂正しました。気づいた点があれば、<a href="/contact">お問い合わせ</a>から教えてください。</p>
 
-    <h2>掲載情報について</h2>
-    <p>当サイトの各ツール・コンテンツは、できる限り正確に動作・記載するよう努めていますが、内容の正確性・完全性を保証するものではありません。重要な用途でご利用の際は、必ずご自身でのご確認をお願いいたします。</p>
+    <h2>入力内容と費用</h2>
+    <p>文字数カウントなど、文章を入れるツールはブラウザの中だけで処理します。例外は<a href="/privacy">プライバシーポリシー</a>に書いています。すべて無料で、会員登録はありません。運営費は広告収入でまかなう予定で、Google AdSenseなどの第三者配信の広告サービスを利用する場合があります。</p>
+    <p>内容の正確さには気をつけていますが、完全であることは保証できません。重要な用途では、ご自身でも確認してください。</p>
 
-    <h2>広告について</h2>
-    <p>当サイトは、Google AdSenseなど第三者配信の広告サービスを利用する場合があります。詳細は<a href="/privacy">プライバシーポリシー</a>をご確認ください。</p>
+    <h2>更新履歴</h2>
+    <div class="profile-row"><span class="k">2026.12.18</span><span>コラムに出典と確かめ方を追加。境界値の記事を訂正。学習の道順とコラム2本を追加</span></div>
+    <div class="profile-row"><span class="k">2026.12.14</span><span>トップを番号つきの目録に変更。コラムを8本追加</span></div>
+    <div class="profile-row"><span class="k">2026.12.12</span><span>コラムを2本追加</span></div>
+    <div class="profile-row"><span class="k">2026.11</span><span>コラムを開始。漢字の読み分けクイズ、テスプラ、エンジニア職種マップを追加</span></div>
+    <div class="profile-row"><span class="k">2026.10</span><span>labfond.com を公開</span></div>
   </div>
   </div>
   <div data-lang="en" hidden>
   <h1>About</h1>
-  <p class="lead">About labfond</p>
+  <p class="lead">labfond is run by one person: FD, a QA engineer.</p>
 
   <div class="doc-panel">
     <h2>Operator</h2>
-    <div class="profile-row"><span class="k">Site name</span><span>labfond</span></div>
-    <div class="profile-row"><span class="k">Operator</span><span>FD</span></div>
-    <div class="profile-row"><span class="k">URL</span><span>https://labfond.com/</span></div>
-    <div class="profile-row"><span class="k">Contact</span><span>Please use the <a href="/contact">contact form</a>.</span></div>
+    <div class="profile-row"><span class="k">Name</span><span>FD</span></div>
+    <div class="profile-row"><span class="k">Work</span><span>QA engineer (checking the quality of software)</span></div>
+    <div class="profile-row"><span class="k">Site</span><span>labfond (https://labfond.com/)</span></div>
+    <div class="profile-row"><span class="k">Contact</span><span><a href="/contact">Contact form</a></span></div>
 
-    <h2>About this site</h2>
-    <p>labfond is an independently run site that offers free web tools and quizzes you can use right in your browser. No sign-up or installation is needed, and most tools run entirely inside your browser.</p>
-    <p>Drawing on hands-on experience as a QA engineer, I plan to keep adding tools little by little, with a focus on accuracy and ease of use.</p>
+    <h2>What labfond does</h2>
+    <p>I make tools, learning sites and quizzes about words and learning, one at a time. Each site has a number (LAB-01 to 08) and each column has a NOTE number, so the whole thing can be read back like a lab notebook.</p>
+    <p>In QA work you write down how something was checked, not that it should work. I do the same here: what can be counted is counted, and what was looked up has its source.</p>
 
-    <h2>Policies</h2>
+    <h2>What the eight sites are for</h2>
+    <div class="tbl"><table>
+      <thead><tr><th class="lab-no">No.</th><th>Site</th><th>For whom, and why</th></tr></thead>
+      <tbody>
+        <tr><td class="lab-no">LAB-01</td><td><a href="https://moji.labfond.com/">MojiTool</a></td><td>A tool for fitting text into a set length, and for making test strings</td></tr>
+        <tr><td class="lab-no">LAB-02</td><td><a href="https://colorquiz.labfond.com/">What Color Is This?</a></td><td>A quiz and dictionary for learning color names by comparing colors</td></tr>
+        <tr><td class="lab-no">LAB-03</td><td><a href="https://crossword.labfond.com/">Multilingual Crossword</a></td><td>Practice recalling Japanese, Korean and English words from clues</td></tr>
+        <tr><td class="lab-no">LAB-04</td><td><a href="https://kotoba.labfond.com/">How to Say It in World Languages</a></td><td>A dictionary for checking readings and unwanted meanings before using a foreign word in a name or title</td></tr>
+        <tr><td class="lab-no">LAB-05</td><td><a href="https://tesdori.labfond.com/">Tesdori</a></td><td>Unofficial practice questions for checking your grasp of the JSTQB syllabus (Japanese)</td></tr>
+        <tr><td class="lab-no">LAB-06</td><td><a href="https://kanjireadings.labfond.com/">Kanji Readings Quiz</a></td><td>Practice for learners of Japanese: telling apart the readings of a kanji in real sentences</td></tr>
+        <tr><td class="lab-no">LAB-07</td><td><a href="https://otesuto.labfond.com/">Tespra</a></td><td>Practice reading a spec and testing a form with planted bugs (Japanese)</td></tr>
+        <tr><td class="lab-no">LAB-08</td><td><a href="https://engineer-map.labfond.com/">Engineer Role Map</a></td><td>A guide to engineering roles for agents and recruiters (Japanese)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>What I check before publishing</h2>
     <ul>
-      <li><b>Keep your input on your device</b>: tools such as the character counter are built so that processing finishes inside your browser.</li>
-      <li><b>Check before publishing</b>: counting rules and the origins of colors and words are checked against official specifications and sources before publishing, and any errors found are corrected.</li>
-      <li><b>Free, with no sign-up</b>: every tool is free to use without an account. Running costs are planned to be covered by advertising.</li>
+      <li><b>Numbers</b>: character counts, averages and the like are calculated by a program. I also write when and how they were counted.</li>
+      <li><b>Facts</b>: standards, laws, official documents and papers come first. If I could not confirm something, I say so.</li>
+      <li><b>Exam content</b>: checked against the section numbers of the syllabus. Every question is original; no real exam questions are used.</li>
+      <li><b>Screens</b>: opened at desktop and phone widths, in light and dark, to check links and behavior.</li>
     </ul>
 
-    <h2>Our sites</h2>
-    <ul>
-      <li><a href="https://moji.labfond.com/">MojiTool</a> (character counter and text tools)</li>
-      <li><a href="https://colorquiz.labfond.com/">What Color Is This?</a> (color name quiz)</li>
-      <li><a href="https://crossword.labfond.com/">Multilingual Crossword</a> (crosswords in Japanese, Korean and English)</li>
-      <li><a href="https://kotoba.labfond.com/">How to Say It in World Languages</a> (multilingual word dictionary)</li>
-      <li><a href="https://tesdori.labfond.com/">Tesdori</a> (unofficial JSTQB practice questions, Japanese)</li>
-      <li><a href="https://otesuto.labfond.com/">Tespra</a> (software testing practice site, Japanese)</li>
-      <li><a href="https://engineer-map.labfond.com/">Engineer Role Map</a> (a guide to engineering roles for recruiters, Japanese)</li>
-      <li><a href="https://kanjireadings.labfond.com/">Kanji Readings Quiz</a> (for learners of Japanese)</li>
-    </ul>
+    <h2>When there is a mistake</h2>
+    <p>I fix the text and add the date. If an answer or conclusion changes, the article also says what was changed. For example, the <a href="/articles/boundary-value">boundary value article</a> was corrected on December 18, 2026: the 3-value answer is 8 values, not 6. If you notice anything, please use the <a href="/contact">contact form</a>.</p>
 
-    <h2>Accuracy of information</h2>
-    <p>I do my best to make every tool and piece of content work and read correctly, but I cannot guarantee that it is accurate or complete. If you use it for anything important, please check the results yourself.</p>
+    <h2>Your input, and costs</h2>
+    <p>Tools that take text, such as the character counter, work entirely in your browser. Exceptions are listed in the <a href="/privacy">Privacy Policy</a>. Everything is free, with no sign-up. Running costs are planned to be covered by advertising, and the site may use third-party advertising services such as Google AdSense.</p>
+    <p>I take care to be accurate, but I cannot guarantee completeness. For anything important, please check for yourself as well.</p>
 
-    <h2>Advertising</h2>
-    <p>This site may use third-party advertising services such as Google AdSense. See the <a href="/privacy">Privacy Policy</a> for details.</p>
+    <h2>Change log</h2>
+    <div class="profile-row"><span class="k">2026.12.18</span><span>Added sources and checking methods to the columns. Corrected the boundary value article. Added a learning guide and two columns</span></div>
+    <div class="profile-row"><span class="k">2026.12.14</span><span>Changed the top page to a numbered catalog. Added eight columns</span></div>
+    <div class="profile-row"><span class="k">2026.12.12</span><span>Added two columns</span></div>
+    <div class="profile-row"><span class="k">2026.11</span><span>Started the columns. Added Kanji Readings Quiz, Tespra and Engineer Role Map</span></div>
+    <div class="profile-row"><span class="k">2026.10</span><span>Opened labfond.com</span></div>
   </div>
   </div>
 
   <footer class="site-footer">
-    <span>© 2026 labfond</span>
-    <nav>
+    <p>© 2026 labfond</p>
+    <nav aria-label="フッター">
       <a href="/" data-en="Home">トップ</a>
-      <a href="/articles/" data-en="Columns">コラム</a>
+      <a href="/#sites" data-en="All labfond sites">labfondのほかのサイト</a>
+      <a href="/articles/" data-en="Notes">コラム</a>
       <a href="/about" data-en="About">運営者情報</a>
       <a href="/privacy" data-en="Privacy Policy">プライバシーポリシー</a>
       <a href="/contact" data-en="Contact">お問い合わせ</a>
     </nav>
   </footer>
 </div>
-<script>
-(function () {
-  var KEY = "labfond-lang", lang = "ja";
-  try { if (localStorage.getItem(KEY) === "en") lang = "en"; } catch (e) {}
-  var btn = document.getElementById("lang-toggle");
-  function apply() {
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-lang]").forEach(function (el) { el.hidden = el.getAttribute("data-lang") !== lang; });
-    document.querySelectorAll("[data-en]").forEach(function (el) {
-      if (!el.hasAttribute("data-ja")) el.setAttribute("data-ja", el.innerHTML);
-      el.innerHTML = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-ja");
-    });
-    if (btn) btn.textContent = lang === "en" ? "日本語" : "EN";
-  }
-  if (btn) btn.addEventListener("click", function () {
-    lang = lang === "en" ? "ja" : "en";
-    try { localStorage.setItem(KEY, lang); } catch (e) {}
-    apply();
-  });
-  apply();
-})();
-</script>
+<script src="/assets/lab.js?v=20261218"></script>
 </body>
 </html>
