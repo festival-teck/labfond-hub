@@ -24,10 +24,12 @@
 <meta property="og:url" content="https://labfond.com/articles/char-limit-tests">
 <meta property="og:type" content="article">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと", "description": "入力欄の文字数上限をテストするときに試したい30のケースを、境界値、文字の種類（絵文字・𠮷・半角カナ）、空白と改行、入力のしかた、保存したあとの表示の5つに分けて紹介します。", "datePublished": "2026-12-14", "dateModified": "2026-12-18", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/char-limit-tests", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
-<link rel="stylesheet" href="/assets/lab.css?v=20261218">
+<meta name="theme-color" content="#eef1f4">
+<script>(function(){var t;try{t=localStorage.getItem("labfond-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="/assets/lab.css?v=20261219">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap k-testing">
   <header class="site-header">
     <a class="site-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="var(--ink)"/><path d="M8 5v14M14.2 19V9.2C14.2 6.6 15.6 5.4 18 5.6M11.4 11h6" fill="none" stroke="var(--bg)" stroke-width="2.6"/></svg><span>labfond</span></a>
     <div class="header-right">
@@ -36,25 +38,28 @@
         <a href="/articles/" data-en="Notes">コラム</a>
         <a href="/about" data-en="About">運営者情報</a>
       </nav>
-      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      <div class="controls">
+        <div class="theme" role="group" aria-label="画面の明るさ"><button type="button" data-set="light" data-en="Light">ライト</button><button type="button" data-set="dark" data-en="Dark">ダーク</button></div>
+        <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      </div>
     </div>
   </header>
 
   <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
-  <p class="sheet-no"><span>NOTE-13</span><a href="/articles/#testing">テストの実務</a></p>
-  <h1>文字数上限のテストケース30選<span class="sub-t">境界・文字の種類・空白・入力方法・保存のあと</span></h1>
+  <div class="art-head"><span class="tile" aria-hidden="true"><span class="lg">30</span><small>ケース</small></span><div class="art-t"><div class="note-k"><a href="/articles/#testing">テストの実務</a></div><h1>文字数上限のテストケース30選<span class="sub-t">境界・文字の種類・空白・入力方法・保存のあと</span></h1></div></div>
   <dl class="sheet-meta">
     <div><dt>公開</dt><dd><time datetime="2026-12-14">2026年12月14日</time></dd></div>
     <div><dt>更新</dt><dd><time datetime="2026-12-18">2026年12月18日</time></dd></div>
     <div><dt>書いた人</dt><dd><a href="/about">FD</a>（QAエンジニア）</dd></div>
     <div><dt>確かめ方</dt><dd>文字の数え方は数え方比較表の計測にもとづく。改行の扱いはHTMLの仕様の解説と照合</dd></div>
   </dl>
+  <nav class="toc" aria-labelledby="toc-h"><b id="toc-h">目次</b><ol><li><a href="#s1">「上限ちょうど」だけでは足りない</a></li><li><a href="#s2">1. 境界の長さ（5ケース）</a></li><li><a href="#s3">2. 文字の種類（9ケース）</a></li><li><a href="#s4">3. 空白と改行（6ケース）</a></li><li><a href="#s5">4. 入力のしかた（5ケース）</a></li><li><a href="#s6">5. 保存したあと（5ケース）</a></li><li><a href="#s7">全部やる時間がないときは</a></li><li><a href="#s8">テストデータを作るなら</a></li><li><a href="#sources">出典と確認</a></li></ol></nav>
   <div class="article">
-    <h2>「上限ちょうど」だけでは足りない</h2>
+    <h2 id="s1">「上限ちょうど」だけでは足りない</h2>
     <p>「名前は20文字まで」のような文字数の上限は、ほとんどのフォームにあります。テストでは上限ちょうどと1文字超えを試すのが基本ですが、それだけでは見つからないバグもたくさんあります。<a href="/articles/char-count-methods">同じ文字列でも数え方によって文字数が変わる</a>からです。</p>
     <p>ここでは、筆者がQAとして文字数上限のある欄をテストするときに使っている30のケースを、5つのグループに分けて紹介します。上限を N 文字とします。</p>
 
-    <h2>1. 境界の長さ（5ケース）</h2>
+    <h2 id="s2">1. 境界の長さ（5ケース）</h2>
     <div class="tbl" tabindex="0" role="region" aria-label="表"><table>
       <thead><tr><th>No.</th><th>入力</th><th>確かめること</th></tr></thead>
       <tbody>
@@ -66,7 +71,7 @@
       </tbody>
     </table></div>
 
-    <h2>2. 文字の種類（9ケース）</h2>
+    <h2 id="s3">2. 文字の種類（9ケース）</h2>
     <p>上限ちょうど（N文字）を、次の文字だけで作って試します。</p>
     <p class="scroll-hint">表は横に動かせます →</p>
     <div class="tbl wide-table" tabindex="0" role="region" aria-label="表"><table style="min-width:560px">
@@ -84,7 +89,7 @@
       </tbody>
     </table></div>
 
-    <h2>3. 空白と改行（6ケース）</h2>
+    <h2 id="s4">3. 空白と改行（6ケース）</h2>
     <div class="tbl" tabindex="0" role="region" aria-label="表"><table>
       <thead><tr><th>No.</th><th>入力</th><th>確かめること</th></tr></thead>
       <tbody>
@@ -97,7 +102,7 @@
       </tbody>
     </table></div>
 
-    <h2>4. 入力のしかた（5ケース）</h2>
+    <h2 id="s5">4. 入力のしかた（5ケース）</h2>
     <div class="tbl" tabindex="0" role="region" aria-label="表"><table>
       <thead><tr><th>No.</th><th>操作</th><th>確かめること</th></tr></thead>
       <tbody>
@@ -109,7 +114,7 @@
       </tbody>
     </table></div>
 
-    <h2>5. 保存したあと（5ケース）</h2>
+    <h2 id="s6">5. 保存したあと（5ケース）</h2>
     <div class="tbl" tabindex="0" role="region" aria-label="表"><table>
       <thead><tr><th>No.</th><th>場所</th><th>確かめること</th></tr></thead>
       <tbody>
@@ -121,10 +126,10 @@
       </tbody>
     </table></div>
 
-    <h2>全部やる時間がないときは</h2>
+    <h2 id="s7">全部やる時間がないときは</h2>
     <p>すべてのケースを毎回試す必要はありません。優先したいのは、<b>No.2（N文字ちょうど）・No.3（N+1文字）・No.9〜11（絵文字と𠮷）・No.17（改行）・No.25（サーバー側のチェック）</b>です。この7つで、文字数まわりのよくあるバグの多くを確かめられます。</p>
 
-    <h2>テストデータを作るなら</h2>
+    <h2 id="s8">テストデータを作るなら</h2>
     <ul>
       <li><a href="https://moji.labfond.com/">モジツール</a>：指定した文字数ちょうどのテスト用文字列を作れます。<a href="https://moji.labfond.com/chars-255.html">255文字</a>や<a href="https://moji.labfond.com/chars-256.html">256文字</a>など、よく使う長さのページもあります。</li>
       <li><a href="https://moji.labfond.com/guide-test-chars.html">サロゲートペア・機種依存文字とは</a>：No.11〜13の文字について詳しく解説しています。</li>
@@ -140,11 +145,11 @@
   </div>
 
   <section class="more" aria-labelledby="more-h">
-    <div class="sec-h"><h2 id="more-h" data-en="Related notes">つづけて読む</h2><a href="/articles/" data-en="All notes →">すべてのコラム →</a></div>
+    <div class="sec-h"><h2 id="more-h" data-en="Related notes">つづけて読む</h2><a href="/articles/" data-en="All notes">すべてのコラム</a></div>
     <ol class="note-list">
-      <li><span class="no">NOTE-12</span><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a></li>
-      <li><span class="no">NOTE-09</span><a href="/articles/form-bugs">入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと</a></li>
-      <li><span class="no">NOTE-04</span><a href="/articles/boundary-value">境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで</a></li>
+      <li class="note k-text"><span class="tile" aria-hidden="true"><span class="lg">𠮷</span></span><div class="note-b"><div class="note-k"><b>文字とテキスト</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う<span>JavaScript・Python・UTF-8・データベース・Xの数え方比較表</span></a></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true">␣山田</span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/form-bugs">入力フォームでよく見つかるバグ10パターン<span>QAエンジニアが最初に試すこと</span></a></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true"><span>17 | 18</span></span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-12">2026年12月12日</time></div><a href="/articles/boundary-value">境界値テストで見落としやすい5つのポイント<span>仕様書の「以上・未満」から入力欄の上限まで</span></a></div></li>
     </ol>
   </section>
 
@@ -160,6 +165,6 @@
     </nav>
   </footer>
 </div>
-<script src="/assets/lab.js?v=20261218"></script>
+<script src="/assets/lab.js?v=20261219"></script>
 </body>
 </html>

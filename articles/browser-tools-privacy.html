@@ -24,10 +24,12 @@
 <meta property="og:url" content="https://labfond.com/articles/browser-tools-privacy">
 <meta property="og:type" content="article">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "入力した文章はどこへ行く？ブラウザだけで動くツールの仕組みと確かめ方", "description": "文字数カウントなどの無料ツールに文章を貼り付けても大丈夫？ブラウザ内で処理が完結する仕組みと、データが外部に送られていないかを自分で確かめる方法を解説します。", "datePublished": "2026-11-02", "dateModified": "2026-12-18", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/browser-tools-privacy", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
-<link rel="stylesheet" href="/assets/lab.css?v=20261218">
+<meta name="theme-color" content="#eef1f4">
+<script>(function(){var t;try{t=localStorage.getItem("labfond-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="/assets/lab.css?v=20261219">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap k-text">
   <header class="site-header">
     <a class="site-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="var(--ink)"/><path d="M8 5v14M14.2 19V9.2C14.2 6.6 15.6 5.4 18 5.6M11.4 11h6" fill="none" stroke="var(--bg)" stroke-width="2.6"/></svg><span>labfond</span></a>
     <div class="header-right">
@@ -36,25 +38,28 @@
         <a href="/articles/" data-en="Notes">コラム</a>
         <a href="/about" data-en="About">運営者情報</a>
       </nav>
-      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      <div class="controls">
+        <div class="theme" role="group" aria-label="画面の明るさ"><button type="button" data-set="light" data-en="Light">ライト</button><button type="button" data-set="dark" data-en="Dark">ダーク</button></div>
+        <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      </div>
     </div>
   </header>
 
   <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
-  <p class="sheet-no"><span>NOTE-01</span><a href="/articles/#text">文字とテキスト</a></p>
-  <h1>入力した文章はどこへ行く？ブラウザだけで動くツールの仕組みと確かめ方</h1>
+  <div class="art-head"><span class="tile" aria-hidden="true"><span class="lg">F12</span></span><div class="art-t"><div class="note-k"><a href="/articles/#text">文字とテキスト</a></div><h1>入力した文章はどこへ行く？ブラウザだけで動くツールの仕組みと確かめ方</h1></div></div>
   <dl class="sheet-meta">
     <div><dt>公開</dt><dd><time datetime="2026-11-02">2026年11月2日</time></dd></div>
     <div><dt>更新</dt><dd><time datetime="2026-12-18">2026年12月18日</time></dd></div>
     <div><dt>書いた人</dt><dd><a href="/about">FD</a>（QAエンジニア）</dd></div>
     <div><dt>確かめ方</dt><dd>モジツールに文字を入力し、新しい通信が出ないことをブラウザの通信記録で確認（2026年12月18日、Chromium）</dd></div>
   </dl>
+  <nav class="toc" aria-labelledby="toc-h"><b id="toc-h">目次</b><ol><li><a href="#s1">「貼り付けても大丈夫？」という不安</a></li><li><a href="#s2">ツールの処理方式は大きく2種類</a></li><li><a href="#s3">自分で確かめる方法：開発者ツールの「ネットワーク」タブ</a></li><li><a href="#s4">「送られない」と「保存されない」は別の話</a></li><li><a href="#s5">モジツールで試した結果</a></li><li><a href="#s6">アクセス解析で送られるもの</a></li><li><a href="#s7">まとめ</a></li><li><a href="#s8">関連するツール</a></li><li><a href="#sources">出典と確認</a></li></ol></nav>
   <div class="article">
-    <h2>「貼り付けても大丈夫？」という不安</h2>
+    <h2 id="s1">「貼り付けても大丈夫？」という不安</h2>
     <p>文字数を数えたい、全角を半角に直したい――そんなとき、検索して見つけた無料ツールに文章を貼り付けることはよくあります。ただ、エントリーシートの下書きや社内の文書など、人に見せたくない文章を入れるときは「この内容はどこかに送られていないだろうか」と気になるものです。</p>
     <p>この記事では、ウェブのツールが入力内容を扱う2つの方式と、データが外部に送られていないかを自分で確かめる方法を紹介します。</p>
 
-    <h2>ツールの処理方式は大きく2種類</h2>
+    <h2 id="s2">ツールの処理方式は大きく2種類</h2>
     <div class="tbl" tabindex="0" role="region" aria-label="表"><table>
       <thead><tr><th>方式</th><th>処理する場所</th><th>入力内容の行き先</th></tr></thead>
       <tbody>
@@ -65,7 +70,7 @@
     <p>文字数を数える、全角と半角を変換する、2つの文章を比べる、といった処理は、ブラウザの中だけで十分に実行できます。labfond のツールは、このブラウザ処理型で作っています。</p>
     <p class="note-box">サーバー処理型が悪いわけではありません。翻訳や画像の高度な加工など、大きな計算が必要な処理はサーバーで行うのが一般的です。大切なのは、使うツールがどちらの方式なのかを知っておくことです。</p>
 
-    <h2>自分で確かめる方法：開発者ツールの「ネットワーク」タブ</h2>
+    <h2 id="s3">自分で確かめる方法：開発者ツールの「ネットワーク」タブ</h2>
     <p>パソコンのブラウザ（Chrome・Edge・Firefox・Safari など）には、ページがどんな通信をしているかを見られる「開発者ツール」が備わっています。</p>
     <ol>
       <li>ツールのページを開き、キーボードの <b>F12</b> を押します（Mac の場合は <b>Command＋Option＋I</b>）。Safari では、先に設定で開発者向けの機能を有効にしておく必要があります。</li>
@@ -75,11 +80,11 @@
     </ol>
     <p>通信が増えた場合は、その行をクリックすると、送られた内容（「ペイロード」や「リクエスト」）を確認できます。入力した文章がそこに含まれていれば、サーバーに送られています。</p>
 
-    <h2>「送られない」と「保存されない」は別の話</h2>
+    <h2 id="s4">「送られない」と「保存されない」は別の話</h2>
     <p>ブラウザ処理型のツールでも、入力内容を<b>あなたのブラウザの中に保存</b>することがあります。たとえばモジツールは、書きかけの文章が消えないように、ブラウザ内の保存領域（ローカルストレージ）に下書きを自動保存しています。これらはあなたの端末の中だけにあり、ほかの人やサーバーからは見えません。</p>
     <p>共用のパソコンで使ったあとに内容を残したくない場合は、ツールの「クリア」ボタンで消すか、ブラウザの「閲覧データの削除」でサイトのデータを削除してください。</p>
 
-    <h2>モジツールで試した結果</h2>
+    <h2 id="s5">モジツールで試した結果</h2>
     <p>同じ手順を、自分のツールでも試しました。モジツールを開いて通信の記録を取り、入力欄に文章を入れて3秒待った結果です（2026年12月18日）。</p>
     <div class="tbl"><table>
       <thead><tr><th>場面</th><th>外部への新しい通信</th></tr></thead>
@@ -90,17 +95,17 @@
     </table></div>
     <p>ページを開いた時点の通信と、入力したあとの通信は分けて見るのがコツです。解析や広告の通信があること自体は、文章が送られている証拠にはなりません。反対に、入力した直後に通信が増えたら、その中身を確かめます。</p>
 
-    <h2>アクセス解析で送られるもの</h2>
+    <h2 id="s6">アクセス解析で送られるもの</h2>
     <p>多くのサイトと同じく、labfond でも、どのページがどれくらい見られているかを知るために Google アナリティクスを使っています。ここで送られるのは、開いたページのアドレスや、おおまかな利用環境（ブラウザの種類など）です。<b>入力欄に書いた文章の中身は送られません。</b>詳しくは<a href="/privacy">プライバシーポリシー</a>をご覧ください。</p>
 
-    <h2>まとめ</h2>
+    <h2 id="s7">まとめ</h2>
     <ul>
       <li>ウェブのツールには「サーバー処理型」と「ブラウザ処理型」がある</li>
       <li>開発者ツールの「ネットワーク」タブで、入力時に通信が発生するかを自分で確かめられる</li>
       <li>ブラウザ内に保存されるデータは、クリアやブラウザの設定で削除できる</li>
     </ul>
     <p>大事な文章を扱うときほど、ツールの仕組みを一度確かめておくと安心です。</p>
-    <h2>関連するツール</h2>
+    <h2 id="s8">関連するツール</h2>
     <ul>
       <li><a href="https://moji.labfond.com/">モジツール</a>（文字数カウント・テキスト整形）</li>
       <li><a href="https://moji.labfond.com/guide-test-chars.html">サロゲートペア・機種依存文字とは</a>（入力フォームのテストで試したい文字）</li>
@@ -113,11 +118,11 @@
   </div>
 
   <section class="more" aria-labelledby="more-h">
-    <div class="sec-h"><h2 id="more-h" data-en="Related notes">つづけて読む</h2><a href="/articles/" data-en="All notes →">すべてのコラム →</a></div>
+    <div class="sec-h"><h2 id="more-h" data-en="Related notes">つづけて読む</h2><a href="/articles/" data-en="All notes">すべてのコラム</a></div>
     <ol class="note-list">
-      <li><span class="no">NOTE-12</span><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a></li>
-      <li><span class="no">NOTE-07</span><a href="/articles/flaky-bug">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報</a></li>
-      <li><span class="no">NOTE-09</span><a href="/articles/form-bugs">入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと</a></li>
+      <li class="note k-text"><span class="tile" aria-hidden="true"><span class="lg">𠮷</span></span><div class="note-b"><div class="note-k"><b>文字とテキスト</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う<span>JavaScript・Python・UTF-8・データベース・Xの数え方比較表</span></a></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true">1 / 10<small>回だけ起きる</small></span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/flaky-bug">再現しないバグに出会ったら<span>QAエンジニアがまず集める5つの情報</span></a></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true">␣山田</span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/form-bugs">入力フォームでよく見つかるバグ10パターン<span>QAエンジニアが最初に試すこと</span></a></div></li>
     </ol>
   </section>
 
@@ -133,6 +138,6 @@
     </nav>
   </footer>
 </div>
-<script src="/assets/lab.js?v=20261218"></script>
+<script src="/assets/lab.js?v=20261219"></script>
 </body>
 </html>

@@ -23,10 +23,12 @@
 <meta property="og:description" content="labfondのコラム一覧。ブラウザで動くツールの仕組み、単語を忘れにくくする学習のコツ、色の名前の言語による違いなど、言葉と学びにまつわる記事を掲載しています。">
 <meta property="og:url" content="https://labfond.com/articles/">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/assets/lab.css?v=20261218">
+<meta name="theme-color" content="#eef1f4">
+<script>(function(){var t;try{t=localStorage.getItem("labfond-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="/assets/lab.css?v=20261219">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" style="max-width:860px">
   <header class="site-header">
     <a class="site-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="var(--ink)"/><path d="M8 5v14M14.2 19V9.2C14.2 6.6 15.6 5.4 18 5.6M11.4 11h6" fill="none" stroke="var(--bg)" stroke-width="2.6"/></svg><span>labfond</span></a>
     <div class="header-right">
@@ -35,65 +37,67 @@
         <a href="/articles/" data-en="Notes">コラム</a>
         <a href="/about" data-en="About">運営者情報</a>
       </nav>
-      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      <div class="controls">
+        <div class="theme" role="group" aria-label="画面の明るさ"><button type="button" data-set="light" data-en="Light">ライト</button><button type="button" data-set="dark" data-en="Dark">ダーク</button></div>
+        <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      </div>
     </div>
   </header>
 
-  <p class="sheet-no"><span>NOTE-01〜15</span></p>
   <h1 data-en="Lab notes">実験ノート（コラム）</h1>
   <p class="lead" data-en="Notes on software testing, text, languages and colors. They are in Japanese only.">ソフトウェアテスト、文字、語学、色について、調べたことと数えたことの記録です。どの記事にも、確かめ方と出典を載せています。</p>
-  <nav class="jump" aria-label="分類"><a href="#testing">テストの実務（5）</a> <a href="#exam">資格（2）</a> <a href="#text">文字とテキスト（3）</a> <a href="#language">語学（4）</a> <a href="#color">色（1）</a></nav>
-  <section class="by-cat" id="testing" aria-labelledby="testing-h">
+  <nav class="jump" aria-label="分類"><a class="k-testing" href="#testing">テストの実務（5）</a> <a class="k-exam" href="#exam">資格（2）</a> <a class="k-text" href="#text">文字とテキスト（3）</a> <a class="k-language" href="#language">語学（4）</a> <a class="k-color" href="#color">色（1）</a></nav>
+  <section class="by-cat k-testing" id="testing" aria-labelledby="testing-h">
     <div class="sec-h"><h2 id="testing-h">テストの実務</h2></div>
-    <p class="lead" style="margin:10px 0 0">テストケースの作り方、フォームの確かめ方、再現しないバグの追い方。はじめて読むなら「テスト観点とは？」からどうぞ。</p>
+    <p class="lead">テストケースの作り方、フォームの確かめ方、再現しないバグの追い方。はじめて読むなら「テスト観点とは？」からどうぞ。</p>
     <ol class="note-list">
-      <li><span class="no">NOTE-13<time datetime="2026-12-14">2026.12.14</time></span><div><a href="/articles/char-limit-tests">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと</a><p>入力欄の文字数上限をテストするときに試したい30のケースを、境界値、文字の種類（絵文字・𠮷・半角カナ）、空白と改行、入力のしかた、保存したあとの表示の5つに分けて紹介します。</p></div></li>
-      <li><span class="no">NOTE-09<time datetime="2026-12-14">2026.12.14</time></span><div><a href="/articles/form-bugs">入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと</a><p>前後の空白、全角数字、上限ちょうどの文字数、二重送信、ブラウザの「戻る」…。入力フォームのテストで、筆者が最初に試すことにしている10のパターンを紹介します。</p></div></li>
-      <li><span class="no">NOTE-07<time datetime="2026-12-14">2026.12.14</time></span><div><a href="/articles/flaky-bug">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報</a><p>「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。</p></div></li>
-      <li><span class="no">NOTE-06<time datetime="2026-12-14">2026.12.14</time></span><div><a href="/articles/test-viewpoint">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a><p>テストケースをいきなり書くと、漏れや重複が起きやすくなります。テスト観点の考え方と洗い出し方、観点表の作り方を、予約フォームの例で解説します。</p></div></li>
-      <li><span class="no">NOTE-04<time datetime="2026-12-12">2026.12.12</time></span><div><a href="/articles/boundary-value">境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで</a><p>境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。</p></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true"><span class="lg">30</span><small>ケース</small></span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/char-limit-tests">文字数上限のテストケース30選<span>境界・文字の種類・空白・入力方法・保存のあと</span></a><p>入力欄の文字数上限をテストするときに試したい30のケースを、境界値、文字の種類（絵文字・𠮷・半角カナ）、空白と改行、入力のしかた、保存したあとの表示の5つに分けて紹介します。</p></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true">␣山田</span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/form-bugs">入力フォームでよく見つかるバグ10パターン<span>QAエンジニアが最初に試すこと</span></a><p>前後の空白、全角数字、上限ちょうどの文字数、二重送信、ブラウザの「戻る」…。入力フォームのテストで、筆者が最初に試すことにしている10のパターンを紹介します。</p></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true">1 / 10<small>回だけ起きる</small></span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/flaky-bug">再現しないバグに出会ったら<span>QAエンジニアがまず集める5つの情報</span></a><p>「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。</p></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true">観点<small>何を見る？</small></span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/test-viewpoint">テスト観点とは？<span>テストケースを書く前に「何を確かめるか」を整理する</span></a><p>テストケースをいきなり書くと、漏れや重複が起きやすくなります。テスト観点の考え方と洗い出し方、観点表の作り方を、予約フォームの例で解説します。</p></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true"><span>17 | 18</span></span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-12">2026年12月12日</time></div><a href="/articles/boundary-value">境界値テストで見落としやすい5つのポイント<span>仕様書の「以上・未満」から入力欄の上限まで</span></a><p>境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。</p></div></li>
     </ol>
   </section>
-  <section class="by-cat" id="exam" aria-labelledby="exam-h">
+  <section class="by-cat k-exam" id="exam" aria-labelledby="exam-h">
     <div class="sec-h"><h2 id="exam-h">資格</h2></div>
-    <p class="lead" style="margin:10px 0 0">JSTQBの試験の範囲と勉強の進め方を、シラバスと試験の公開資料をもとに整理しています。</p>
+    <p class="lead">JSTQBの試験の範囲と勉強の進め方を、シラバスと試験の公開資料をもとに整理しています。</p>
     <ol class="note-list">
-      <li><span class="no">NOTE-14<time datetime="2026-12-18">2026.12.18</time></span><div><a href="/articles/jstqb-ta-v4">JSTQB テストアナリスト v4.0で何が変わった？ ― 旧版との対応表と、予約フォームで試す新しい技法</a><p>2026年11月25日に始まった、JSTQB Advanced Level テストアナリスト Version 4.0 の試験。旧版からの変更点を対応表にまとめ、ドメインテストとメタモルフィックテストを練習用の予約フォームで試します。</p></div></li>
-      <li><span class="no">NOTE-08<time datetime="2026-12-14">2026.12.14</time></span><div><a href="/articles/jstqb-fl-study">JSTQB Foundation Level の勉強の進め方 ― 章ごとの出題数から考える</a><p>JSTQB Foundation Level（シラバス4.0）は40問・60分、26問で合格です。章ごとの出題数から優先順位を考え、シラバスの読み方から模擬試験までの進め方を紹介します。</p></div></li>
+      <li class="note k-exam"><span class="tile" aria-hidden="true">v4.0<small>31 → 36</small></span><div class="note-b"><div class="note-k"><b>資格</b><time datetime="2026-12-18">2026年12月18日</time></div><a href="/articles/jstqb-ta-v4">JSTQB テストアナリスト v4.0で何が変わった？<span>旧版との対応表と、予約フォームで試す新しい技法</span></a><p>2026年11月25日に始まった、JSTQB Advanced Level テストアナリスト Version 4.0 の試験。旧版からの変更点を対応表にまとめ、ドメインテストとメタモルフィックテストを練習用の予約フォームで試します。</p></div></li>
+      <li class="note k-exam"><span class="tile" aria-hidden="true"><span class="lg">40</span><small>問・60分</small></span><div class="note-b"><div class="note-k"><b>資格</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/jstqb-fl-study">JSTQB Foundation Level の勉強の進め方<span>章ごとの出題数から考える</span></a><p>JSTQB Foundation Level（シラバス4.0）は40問・60分、26問で合格です。章ごとの出題数から優先順位を考え、シラバスの読み方から模擬試験までの進め方を紹介します。</p></div></li>
     </ol>
   </section>
-  <section class="by-cat" id="text" aria-labelledby="text-h">
+  <section class="by-cat k-text" id="text" aria-labelledby="text-h">
     <div class="sec-h"><h2 id="text-h">文字とテキスト</h2></div>
-    <p class="lead" style="margin:10px 0 0">文字数とバイト数を実際に数えた記録と、ブラウザのツールの仕組み。</p>
+    <p class="lead">文字数とバイト数を実際に数えた記録と、ブラウザのツールの仕組み。</p>
     <ol class="note-list">
-      <li><span class="no">NOTE-15<time datetime="2026-12-18">2026.12.18</time></span><div><a href="/articles/shortest-language">いちばん短い言語はどれか ― 291語を8言語で数えると、日本語は文字数で3位、バイト数で最下位</a><p>同じ意味の291語を、日本語、英語、フランス語、イタリア語、スペイン語、ドイツ語、韓国語、中国語で数えました。文字数では短い日本語が、UTF-8のバイト数では8言語で最長になります。</p></div></li>
-      <li><span class="no">NOTE-12<time datetime="2026-12-14">2026.12.14</time></span><div><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a><p>「𠮷野家」は3文字？4文字？絵文字や半角カナ、濁点を使った文字列を、JavaScript・Python・UTF-8・Shift_JIS・Xの数え方で実際に数えた比較表と、データベースごとの上限の数え方を解説します。</p></div></li>
-      <li><span class="no">NOTE-01<time datetime="2026-11-02">2026.11.02</time></span><div><a href="/articles/browser-tools-privacy">入力した文章はどこへ行く？ブラウザだけで動くツールの仕組みと確かめ方</a><p>文字数カウントなどの無料ツールに文章を貼り付けても大丈夫？ブラウザ内で処理が完結する仕組みと、データが外部に送られていないかを自分で確かめる方法を解説します。</p></div></li>
+      <li class="note k-text"><span class="tile" aria-hidden="true">3位<small>バイトは8位</small></span><div class="note-b"><div class="note-k"><b>文字とテキスト</b><time datetime="2026-12-18">2026年12月18日</time></div><a href="/articles/shortest-language">いちばん短い言語はどれか<span>291語を8言語で数えると、日本語は文字数で3位、バイト数で最下位</span></a><p>同じ意味の291語を、日本語、英語、フランス語、イタリア語、スペイン語、ドイツ語、韓国語、中国語で数えました。文字数では短い日本語が、UTF-8のバイト数では8言語で最長になります。</p></div></li>
+      <li class="note k-text"><span class="tile" aria-hidden="true"><span class="lg">𠮷</span></span><div class="note-b"><div class="note-k"><b>文字とテキスト</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う<span>JavaScript・Python・UTF-8・データベース・Xの数え方比較表</span></a><p>「𠮷野家」は3文字？4文字？絵文字や半角カナ、濁点を使った文字列を、JavaScript・Python・UTF-8・Shift_JIS・Xの数え方で実際に数えた比較表と、データベースごとの上限の数え方を解説します。</p></div></li>
+      <li class="note k-text"><span class="tile" aria-hidden="true"><span class="lg">F12</span></span><div class="note-b"><div class="note-k"><b>文字とテキスト</b><time datetime="2026-11-02">2026年11月2日</time></div><a href="/articles/browser-tools-privacy">入力した文章はどこへ行く？ブラウザだけで動くツールの仕組みと確かめ方</a><p>文字数カウントなどの無料ツールに文章を貼り付けても大丈夫？ブラウザ内で処理が完結する仕組みと、データが外部に送られていないかを自分で確かめる方法を解説します。</p></div></li>
     </ol>
   </section>
-  <section class="by-cat" id="language" aria-labelledby="language-h">
+  <section class="by-cat k-language" id="language" aria-labelledby="language-h">
     <div class="sec-h"><h2 id="language-h">語学</h2></div>
-    <p class="lead" style="margin:10px 0 0">数字、漢字、単語の覚え方。日本語とほかの言語をくらべます。</p>
+    <p class="lead">数字、漢字、単語の覚え方。日本語とほかの言語をくらべます。</p>
     <ol class="note-list">
-      <li><span class="no">NOTE-11<time datetime="2026-12-14">2026.12.14</time></span><div><a href="/articles/numbers-languages">70は「60と10」、80は「4つの20」 ― 言語によって違う数字の数え方</a><p>フランス語の70・80・90、一の位から言うドイツ語、「二」と「两」を使い分ける中国語、4桁で区切る日本語と3桁で区切る英語。言語ごとの数字の数え方のちがいを紹介します。</p></div></li>
-      <li><span class="no">NOTE-10<time datetime="2026-12-14">2026.12.14</time></span><div><a href="/articles/korean-numbers">韓国語の数字はなぜ2種類？ ― 漢数詞と固有数詞の使い分け</a><p>韓国語には「일, 이, 삼」と「하나, 둘, 셋」の2種類の数字があります。それぞれを使う場面、数える言葉の前で形が変わるルール、時刻や年齢の言い方を整理します。</p></div></li>
-      <li><span class="no">NOTE-05<time datetime="2026-12-12">2026.12.12</time></span><div><a href="/articles/kanji-readings">漢字の読み方はなぜこんなに多い？ ― 音読み・訓読みが重なった理由と、読み分けのコツ</a><p>「生」には常用漢字表で12通りの読みがあります。音読みが複数ある理由（呉音・漢音・唐音）、訓読みと熟字訓の成り立ち、読み分けのコツを、例を挙げて紹介します。</p></div></li>
-      <li><span class="no">NOTE-02<time datetime="2026-11-02">2026.11.02</time></span><div><a href="/articles/word-memory">覚えた単語を忘れにくくする3つのコツ ― 思い出す・間隔を空ける・使ってみる</a><p>外国語の単語をなかなか覚えられない人へ。学習の研究で知られる「思い出す練習」と「間隔を空けた復習」を、クイズやクロスワードで無理なく続ける方法を紹介します。</p></div></li>
+      <li class="note k-language"><span class="tile" aria-hidden="true">4×20<small>＝ 80</small></span><div class="note-b"><div class="note-k"><b>語学</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/numbers-languages">70は「60と10」、80は「4つの20」<span>言語によって違う数字の数え方</span></a><p>フランス語の70・80・90、一の位から言うドイツ語、「二」と「两」を使い分ける中国語、4桁で区切る日本語と3桁で区切る英語。言語ごとの数字の数え方のちがいを紹介します。</p></div></li>
+      <li class="note k-language"><span class="tile" aria-hidden="true">하나<small>일</small></span><div class="note-b"><div class="note-k"><b>語学</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/korean-numbers">韓国語の数字はなぜ2種類？<span>漢数詞と固有数詞の使い分け</span></a><p>韓国語には「일, 이, 삼」と「하나, 둘, 셋」の2種類の数字があります。それぞれを使う場面、数える言葉の前で形が変わるルール、時刻や年齢の言い方を整理します。</p></div></li>
+      <li class="note k-language"><span class="tile" aria-hidden="true"><span class="lg">生</span></span><div class="note-b"><div class="note-k"><b>語学</b><time datetime="2026-12-12">2026年12月12日</time></div><a href="/articles/kanji-readings">漢字の読み方はなぜこんなに多い？<span>音読み・訓読みが重なった理由と、読み分けのコツ</span></a><p>「生」には常用漢字表で12通りの読みがあります。音読みが複数ある理由（呉音・漢音・唐音）、訓読みと熟字訓の成り立ち、読み分けのコツを、例を挙げて紹介します。</p></div></li>
+      <li class="note k-language"><span class="tile" aria-hidden="true">間隔<small>を空ける</small></span><div class="note-b"><div class="note-k"><b>語学</b><time datetime="2026-11-02">2026年11月2日</time></div><a href="/articles/word-memory">覚えた単語を忘れにくくする3つのコツ<span>思い出す・間隔を空ける・使ってみる</span></a><p>外国語の単語をなかなか覚えられない人へ。学習の研究で知られる「思い出す練習」と「間隔を空けた復習」を、クイズやクロスワードで無理なく続ける方法を紹介します。</p></div></li>
     </ol>
   </section>
-  <section class="by-cat" id="color" aria-labelledby="color-h">
+  <section class="by-cat k-color" id="color" aria-labelledby="color-h">
     <div class="sec-h"><h2 id="color-h">色</h2></div>
-    <p class="lead" style="margin:10px 0 0">色の呼び名と、その背景。</p>
+    <p class="lead">色の呼び名と、その背景。</p>
     <ol class="note-list">
-      <li><span class="no">NOTE-03<time datetime="2026-11-02">2026.11.02</time></span><div><a href="/articles/aoshingou">青信号はなぜ「青」？日本語・英語・韓国語の色の名前をくらべてみる</a><p>緑色に見える信号を、なぜ日本語では「青信号」と呼ぶのか。呼び名の歴史と、日本語・英語・韓国語の色の名前の違いをくらべながら紹介します。</p></div></li>
+      <li class="note k-color"><span class="tile" aria-hidden="true"><span class="signal">青</span></span><div class="note-b"><div class="note-k"><b>色</b><time datetime="2026-11-02">2026年11月2日</time></div><a href="/articles/aoshingou">青信号はなぜ「青」？日本語・英語・韓国語の色の名前をくらべてみる</a><p>緑色に見える信号を、なぜ日本語では「青信号」と呼ぶのか。呼び名の歴史と、日本語・英語・韓国語の色の名前の違いをくらべながら紹介します。</p></div></li>
     </ol>
   </section>
-  <section class="by-cat" aria-labelledby="g-h">
+  <section class="by-cat k-tool" aria-labelledby="g-h">
     <div class="sec-h"><h2 id="g-h" data-en="Guides on each site">各サイトの解説ページ</h2></div>
     <ol class="note-list">
-      <li><span class="no">LAB-01</span><div><a href="https://moji.labfond.com/guide.html">モジツールの解説記事</a><p>用途別の文字数の目安、全角・半角とバイト数の違い、テストで試したい文字など。</p></div></li>
-      <li><span class="no">LAB-02</span><div><a href="https://colorquiz.labfond.com/guide">色の解説記事</a><p>和色（日本の伝統色）図鑑、カラーコードの読み方、間違えやすい色名の違いなど。</p></div></li>
-      <li><span class="no">LAB-05</span><div><a href="https://tesdori.labfond.com/explain.html">テスドリの問題解説</a><p>JSTQBシラバスの章ごとの解説と、テスト技術者向けの用語集。</p></div></li>
+      <li class="note k-tool"><span class="tile" aria-hidden="true">𠮷 字</span><div class="note-b"><a href="https://moji.labfond.com/guide.html">モジツールの解説記事</a><p>用途別の文字数の目安、全角・半角とバイト数の違い、テストで試したい文字など。</p></div></li>
+      <li class="note k-quiz"><span class="tile" aria-hidden="true">藍色</span><div class="note-b"><a href="https://colorquiz.labfond.com/guide">色の解説記事</a><p>和色（日本の伝統色）図鑑、カラーコードの読み方、間違えやすい色名の違いなど。</p></div></li>
+      <li class="note k-learn"><span class="tile" aria-hidden="true">JSTQB</span><div class="note-b"><a href="https://tesdori.labfond.com/explain.html">テスドリの問題解説</a><p>JSTQBシラバスの章ごとの解説と、テスト技術者向けの用語集。</p></div></li>
     </ol>
   </section>
 
@@ -109,6 +113,6 @@
     </nav>
   </footer>
 </div>
-<script src="/assets/lab.js?v=20261218"></script>
+<script src="/assets/lab.js?v=20261219"></script>
 </body>
 </html>

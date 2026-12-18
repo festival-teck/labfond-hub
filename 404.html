@@ -16,7 +16,9 @@
 <link rel="icon" href="/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title data-en="Page not found｜labfond">ページが見つかりません｜labfond</title>
-<link rel="stylesheet" href="/assets/lab.css?v=20261218">
+<meta name="theme-color" content="#eef1f4">
+<script>(function(){var t;try{t=localStorage.getItem("labfond-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="/assets/lab.css?v=20261219">
 </head>
 <body>
 <div class="wrap">
@@ -28,7 +30,10 @@
         <a href="/articles/" data-en="Notes">コラム</a>
         <a href="/about" data-en="About">運営者情報</a>
       </nav>
-      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      <div class="controls">
+        <div class="theme" role="group" aria-label="画面の明るさ"><button type="button" data-set="light" data-en="Light">ライト</button><button type="button" data-set="dark" data-en="Dark">ダーク</button></div>
+        <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      </div>
     </div>
   </header>
 
@@ -67,6 +72,6 @@
     </nav>
   </footer>
 </div>
-<script src="/assets/lab.js?v=20261218"></script>
+<script src="/assets/lab.js?v=20261219"></script>
 </body>
 </html>

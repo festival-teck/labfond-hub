@@ -24,10 +24,12 @@
 <meta property="og:url" content="https://labfond.com/articles/char-count-methods">
 <meta property="og:type" content="article">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表", "description": "「𠮷野家」は3文字？4文字？絵文字や半角カナ、濁点を使った文字列を、JavaScript・Python・UTF-8・Shift_JIS・Xの数え方で実際に数えた比較表と、データベースごとの上限の数え方を解説します。", "datePublished": "2026-12-14", "dateModified": "2026-12-18", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/char-count-methods", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
-<link rel="stylesheet" href="/assets/lab.css?v=20261218">
+<meta name="theme-color" content="#eef1f4">
+<script>(function(){var t;try{t=localStorage.getItem("labfond-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="/assets/lab.css?v=20261219">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap k-text">
   <header class="site-header">
     <a class="site-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="var(--ink)"/><path d="M8 5v14M14.2 19V9.2C14.2 6.6 15.6 5.4 18 5.6M11.4 11h6" fill="none" stroke="var(--bg)" stroke-width="2.6"/></svg><span>labfond</span></a>
     <div class="header-right">
@@ -36,25 +38,28 @@
         <a href="/articles/" data-en="Notes">コラム</a>
         <a href="/about" data-en="About">運営者情報</a>
       </nav>
-      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      <div class="controls">
+        <div class="theme" role="group" aria-label="画面の明るさ"><button type="button" data-set="light" data-en="Light">ライト</button><button type="button" data-set="dark" data-en="Dark">ダーク</button></div>
+        <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      </div>
     </div>
   </header>
 
   <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
-  <p class="sheet-no"><span>NOTE-12</span><a href="/articles/#text">文字とテキスト</a></p>
-  <h1>同じ文字列なのに文字数が違う<span class="sub-t">JavaScript・Python・UTF-8・データベース・Xの数え方比較表</span></h1>
+  <div class="art-head"><span class="tile" aria-hidden="true"><span class="lg">𠮷</span></span><div class="art-t"><div class="note-k"><a href="/articles/#text">文字とテキスト</a></div><h1>同じ文字列なのに文字数が違う<span class="sub-t">JavaScript・Python・UTF-8・データベース・Xの数え方比較表</span></h1></div></div>
   <dl class="sheet-meta">
     <div><dt>公開</dt><dd><time datetime="2026-12-14">2026年12月14日</time></dd></div>
     <div><dt>更新</dt><dd><time datetime="2026-12-18">2026年12月18日</time></dd></div>
     <div><dt>書いた人</dt><dd><a href="/about">FD</a>（QAエンジニア）</dd></div>
     <div><dt>確かめ方</dt><dd>Node.js と Python で数え直し、表と一致することを確認（2026年12月18日）</dd></div>
   </dl>
+  <nav class="toc" aria-labelledby="toc-h"><b id="toc-h">目次</b><ol><li><a href="#s1">「文字数」は、数え方によって変わる</a></li><li><a href="#s2">比較表：同じ文字列を6つの方法で数える</a></li><li><a href="#s3">表から分かる、ずれやすい文字</a></li><li><a href="#s4">データベースの上限は「文字」か「バイト」か</a></li><li><a href="#s5">仕様を決めるとき・テストするときのチェックポイント</a></li><li><a href="#sources">出典と確認</a></li></ol></nav>
   <div class="article">
-    <h2>「文字数」は、数え方によって変わる</h2>
+    <h2 id="s1">「文字数」は、数え方によって変わる</h2>
     <p>入力欄の上限が「20文字」と決まっていても、その「1文字」をどう数えるかは、プログラミング言語やデータベース、サービスによって違います。画面では20文字に収まったのに、保存するときにエラーになる――そんなバグの多くは、この<b>数え方のずれ</b>から起きます。</p>
     <p>この記事では、ずれが起きやすい文字列を実際にいくつかの方法で数えた結果を表にまとめ、仕様を決めるときやテストをするときに確認したいポイントを整理します。</p>
 
-    <h2>比較表：同じ文字列を6つの方法で数える</h2>
+    <h2 id="s2">比較表：同じ文字列を6つの方法で数える</h2>
     <p>表の数字は、筆者がこの記事のために実際にプログラムで数えた結果です（2026年12月）。</p>
     <p class="scroll-hint">表は横に動かせます →</p>
     <div class="tbl wide-table" tabindex="0" role="region" aria-label="表"><table style="min-width:640px">
@@ -79,7 +84,7 @@
       <li><b>X（換算）</b>：Xが公開している数え方（日本語などは1文字を2、絵文字は1つを2として数える）に合わせた<a href="https://moji.labfond.com/">モジツール</a>の計算です。</li>
     </ul>
 
-    <h2>表から分かる、ずれやすい文字</h2>
+    <h2 id="s3">表から分かる、ずれやすい文字</h2>
     <ul>
       <li><b>𠮷（つちよし）などの一部の漢字</b>：JavaScriptでは2文字と数えられ、Shift_JISでは保存できません。名前の入力欄で起きやすい問題です。</li>
       <li><b>絵文字</b>：1つの絵文字でも、JavaScriptで2〜8以上、UTF-8では4〜18バイト以上になります。肌の色や家族の絵文字は、複数の文字をつないで1つに見せているためです。</li>
@@ -88,7 +93,7 @@
       <li><b>改行</b>：表では1文字ですが、フォームで送信するときは改行が2文字（CRLF）に変わります。画面のカウントとサーバーのカウントがずれる典型です。</li>
     </ul>
 
-    <h2>データベースの上限は「文字」か「バイト」か</h2>
+    <h2 id="s4">データベースの上限は「文字」か「バイト」か</h2>
     <p>保存先のデータベースが上限を何で数えるかも、確認しておきたいポイントです。</p>
     <div class="tbl"><table>
       <thead><tr><th>データベース・型</th><th>上限の数え方</th></tr></thead>
@@ -101,7 +106,7 @@
     </table></div>
     <p>たとえば Oracle で VARCHAR2(30) とした欄は、UTF-8 の日本語なら10文字ほどで上限に達します。画面の「30文字まで」とデータベースの「30バイトまで」が食い違っていないか、仕様の段階で確認しておくと安心です。</p>
 
-    <h2>仕様を決めるとき・テストするときのチェックポイント</h2>
+    <h2 id="s5">仕様を決めるとき・テストするときのチェックポイント</h2>
     <ol>
       <li><b>「1文字」の定義を決める</b>：見た目の文字数か、コードポイントか、バイト数か。画面・API・データベースで同じ定義になっているか。</li>
       <li><b>入力できる文字の範囲を決める</b>：絵文字や𠮷を受け付けるのか、エラーにするのか。</li>
@@ -123,11 +128,11 @@
   </div>
 
   <section class="more" aria-labelledby="more-h">
-    <div class="sec-h"><h2 id="more-h" data-en="Related notes">つづけて読む</h2><a href="/articles/" data-en="All notes →">すべてのコラム →</a></div>
+    <div class="sec-h"><h2 id="more-h" data-en="Related notes">つづけて読む</h2><a href="/articles/" data-en="All notes">すべてのコラム</a></div>
     <ol class="note-list">
-      <li><span class="no">NOTE-13</span><a href="/articles/char-limit-tests">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと</a></li>
-      <li><span class="no">NOTE-15</span><a href="/articles/shortest-language">いちばん短い言語はどれか ― 291語を8言語で数えると、日本語は文字数で3位、バイト数で最下位</a></li>
-      <li><span class="no">NOTE-01</span><a href="/articles/browser-tools-privacy">入力した文章はどこへ行く？ブラウザだけで動くツールの仕組みと確かめ方</a></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true"><span class="lg">30</span><small>ケース</small></span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/char-limit-tests">文字数上限のテストケース30選<span>境界・文字の種類・空白・入力方法・保存のあと</span></a></div></li>
+      <li class="note k-text"><span class="tile" aria-hidden="true">3位<small>バイトは8位</small></span><div class="note-b"><div class="note-k"><b>文字とテキスト</b><time datetime="2026-12-18">2026年12月18日</time></div><a href="/articles/shortest-language">いちばん短い言語はどれか<span>291語を8言語で数えると、日本語は文字数で3位、バイト数で最下位</span></a></div></li>
+      <li class="note k-text"><span class="tile" aria-hidden="true"><span class="lg">F12</span></span><div class="note-b"><div class="note-k"><b>文字とテキスト</b><time datetime="2026-11-02">2026年11月2日</time></div><a href="/articles/browser-tools-privacy">入力した文章はどこへ行く？ブラウザだけで動くツールの仕組みと確かめ方</a></div></li>
     </ol>
   </section>
 
@@ -143,6 +148,6 @@
     </nav>
   </footer>
 </div>
-<script src="/assets/lab.js?v=20261218"></script>
+<script src="/assets/lab.js?v=20261219"></script>
 </body>
 </html>

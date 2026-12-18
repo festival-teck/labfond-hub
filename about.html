@@ -23,7 +23,9 @@
 <meta property="og:description" content="labfondを運営するFD（QAエンジニア）の紹介と、8つのサイトの役割、記事を公開する前の確認方法、誤りを見つけたときの直し方、更新履歴をまとめています。">
 <meta property="og:url" content="https://labfond.com/about">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/assets/lab.css?v=20261218">
+<meta name="theme-color" content="#eef1f4">
+<script>(function(){var t;try{t=localStorage.getItem("labfond-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="/assets/lab.css?v=20261219">
 </head>
 <body>
 <div class="wrap">
@@ -35,7 +37,10 @@
         <a href="/articles/" data-en="Notes">コラム</a>
         <a href="/about" data-en="About">運営者情報</a>
       </nav>
-      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      <div class="controls">
+        <div class="theme" role="group" aria-label="画面の明るさ"><button type="button" data-set="light" data-en="Light">ライト</button><button type="button" data-set="dark" data-en="Dark">ダーク</button></div>
+        <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      </div>
     </div>
   </header>
 
@@ -51,21 +56,21 @@
     <div class="profile-row"><span class="k">連絡先</span><span><a href="/contact">お問い合わせフォーム</a></span></div>
 
     <h2>labfondでやっていること</h2>
-    <p>ことばと学びに関わる道具、学習サイト、クイズを、ひとつずつ作って公開しています。作ったものには番号（LAB-01〜08）を付け、コラムにも番号（NOTE）を付けて、あとから見返せる実験ノートのように残しています。</p>
+    <p>ことばと学びに関わる道具、学習サイト、クイズを、ひとつずつ作って公開しています。コラムには確かめ方と出典を付け、あとから見返せる実験ノートのように残しています。</p>
     <p>QAの仕事では、「動くはず」ではなく「どう確かめたか」を書き残します。このサイトでも同じように、数えられるものは実際に数え、調べたことには出典を付けます。</p>
 
     <h2>8つのサイトの役割</h2>
     <div class="tbl"><table>
-      <thead><tr><th class="lab-no">番号</th><th>サイト</th><th>だれの、何のために</th></tr></thead>
+      <thead><tr><th>サイト</th><th>だれの、何のために</th></tr></thead>
       <tbody>
-        <tr><td class="lab-no">LAB-01</td><td><a href="https://moji.labfond.com/">モジツール</a></td><td>文章を決まった文字数に収めたい人と、テスト用の文字列がほしい人のための道具</td></tr>
-        <tr><td class="lab-no">LAB-02</td><td><a href="https://colorquiz.labfond.com/">これは何色？</a></td><td>色の名前を、見くらべながら覚えるクイズと辞典</td></tr>
-        <tr><td class="lab-no">LAB-03</td><td><a href="https://crossword.labfond.com/">多言語クロスワード</a></td><td>日本語、韓国語、英語の単語を、ヒントから思い出す練習</td></tr>
-        <tr><td class="lab-no">LAB-04</td><td><a href="https://kotoba.labfond.com/">世界の言葉でなんて言う？</a></td><td>名前や作品に外国語を使う前に、読み方と避けたい意味を確かめる辞典</td></tr>
-        <tr><td class="lab-no">LAB-05</td><td><a href="https://tesdori.labfond.com/">テスドリ</a></td><td>JSTQBの受験者が、シラバスの理解を問題で確かめる練習問題集（非公式）</td></tr>
-        <tr><td class="lab-no">LAB-06</td><td><a href="https://kanjireadings.labfond.com/">漢字の読み分けクイズ</a></td><td>日本語を学ぶ人が、読みの多い漢字を例文で見分ける練習（英語）</td></tr>
-        <tr><td class="lab-no">LAB-07</td><td><a href="https://otesuto.labfond.com/">テスプラ</a></td><td>仕様書を読み、バグ入りのフォームを自分でテストする練習</td></tr>
-        <tr><td class="lab-no">LAB-08</td><td><a href="https://engineer-map.labfond.com/">エンジニア職種マップ</a></td><td>エンジニアの職種の違いを知りたい、エージェントや営業の人のための案内</td></tr>
+        <tr><td><a href="https://moji.labfond.com/">モジツール</a></td><td>文章を決まった文字数に収めたい人と、テスト用の文字列がほしい人のための道具</td></tr>
+        <tr><td><a href="https://colorquiz.labfond.com/">これは何色？</a></td><td>色の名前を、見くらべながら覚えるクイズと辞典</td></tr>
+        <tr><td><a href="https://crossword.labfond.com/">多言語クロスワード</a></td><td>日本語、韓国語、英語の単語を、ヒントから思い出す練習</td></tr>
+        <tr><td><a href="https://kotoba.labfond.com/">世界の言葉でなんて言う？</a></td><td>名前や作品に外国語を使う前に、読み方と避けたい意味を確かめる辞典</td></tr>
+        <tr><td><a href="https://tesdori.labfond.com/">テスドリ</a></td><td>JSTQBの受験者が、シラバスの理解を問題で確かめる練習問題集（非公式）</td></tr>
+        <tr><td><a href="https://kanjireadings.labfond.com/">漢字の読み分けクイズ</a></td><td>日本語を学ぶ人が、読みの多い漢字を例文で見分ける練習（英語）</td></tr>
+        <tr><td><a href="https://otesuto.labfond.com/">テスプラ</a></td><td>仕様書を読み、バグ入りのフォームを自分でテストする練習</td></tr>
+        <tr><td><a href="https://engineer-map.labfond.com/">エンジニア職種マップ</a></td><td>エンジニアの職種の違いを知りたい、エージェントや営業の人のための案内</td></tr>
       </tbody>
     </table></div>
 
@@ -85,6 +90,7 @@
     <p>内容の正確さには気をつけていますが、完全であることは保証できません。重要な用途では、ご自身でも確認してください。</p>
 
     <h2>更新履歴</h2>
+    <div class="profile-row"><span class="k">2026.12.19</span><span>全ページの見た目を作り直し、ライトとダークの切り替えを追加</span></div>
     <div class="profile-row"><span class="k">2026.12.18</span><span>コラムに出典と確かめ方を追加。境界値の記事を訂正。学習の道順とコラム2本を追加</span></div>
     <div class="profile-row"><span class="k">2026.12.14</span><span>トップを番号つきの目録に変更。コラムを8本追加</span></div>
     <div class="profile-row"><span class="k">2026.12.12</span><span>コラムを2本追加</span></div>
@@ -104,21 +110,21 @@
     <div class="profile-row"><span class="k">Contact</span><span><a href="/contact">Contact form</a></span></div>
 
     <h2>What labfond does</h2>
-    <p>I make tools, learning sites and quizzes about words and learning, one at a time. Each site has a number (LAB-01 to 08) and each column has a NOTE number, so the whole thing can be read back like a lab notebook.</p>
+    <p>I make tools, learning sites and quizzes about words and learning, one at a time. Each column lists how I checked it and its sources, so it can be read back like a lab notebook.</p>
     <p>In QA work you write down how something was checked, not that it should work. I do the same here: what can be counted is counted, and what was looked up has its source.</p>
 
     <h2>What the eight sites are for</h2>
     <div class="tbl"><table>
-      <thead><tr><th class="lab-no">No.</th><th>Site</th><th>For whom, and why</th></tr></thead>
+      <thead><tr><th>Site</th><th>For whom, and why</th></tr></thead>
       <tbody>
-        <tr><td class="lab-no">LAB-01</td><td><a href="https://moji.labfond.com/">MojiTool</a></td><td>A tool for fitting text into a set length, and for making test strings</td></tr>
-        <tr><td class="lab-no">LAB-02</td><td><a href="https://colorquiz.labfond.com/">What Color Is This?</a></td><td>A quiz and dictionary for learning color names by comparing colors</td></tr>
-        <tr><td class="lab-no">LAB-03</td><td><a href="https://crossword.labfond.com/">Multilingual Crossword</a></td><td>Practice recalling Japanese, Korean and English words from clues</td></tr>
-        <tr><td class="lab-no">LAB-04</td><td><a href="https://kotoba.labfond.com/">How to Say It in World Languages</a></td><td>A dictionary for checking readings and unwanted meanings before using a foreign word in a name or title</td></tr>
-        <tr><td class="lab-no">LAB-05</td><td><a href="https://tesdori.labfond.com/">Tesdori</a></td><td>Unofficial practice questions for checking your grasp of the JSTQB syllabus (Japanese)</td></tr>
-        <tr><td class="lab-no">LAB-06</td><td><a href="https://kanjireadings.labfond.com/">Kanji Readings Quiz</a></td><td>Practice for learners of Japanese: telling apart the readings of a kanji in real sentences</td></tr>
-        <tr><td class="lab-no">LAB-07</td><td><a href="https://otesuto.labfond.com/">Tespra</a></td><td>Practice reading a spec and testing a form with planted bugs (Japanese)</td></tr>
-        <tr><td class="lab-no">LAB-08</td><td><a href="https://engineer-map.labfond.com/">Engineer Role Map</a></td><td>A guide to engineering roles for agents and recruiters (Japanese)</td></tr>
+        <tr><td><a href="https://moji.labfond.com/">MojiTool</a></td><td>A tool for fitting text into a set length, and for making test strings</td></tr>
+        <tr><td><a href="https://colorquiz.labfond.com/">What Color Is This?</a></td><td>A quiz and dictionary for learning color names by comparing colors</td></tr>
+        <tr><td><a href="https://crossword.labfond.com/">Multilingual Crossword</a></td><td>Practice recalling Japanese, Korean and English words from clues</td></tr>
+        <tr><td><a href="https://kotoba.labfond.com/">How to Say It in World Languages</a></td><td>A dictionary for checking readings and unwanted meanings before using a foreign word in a name or title</td></tr>
+        <tr><td><a href="https://tesdori.labfond.com/">Tesdori</a></td><td>Unofficial practice questions for checking your grasp of the JSTQB syllabus (Japanese)</td></tr>
+        <tr><td><a href="https://kanjireadings.labfond.com/">Kanji Readings Quiz</a></td><td>Practice for learners of Japanese: telling apart the readings of a kanji in real sentences</td></tr>
+        <tr><td><a href="https://otesuto.labfond.com/">Tespra</a></td><td>Practice reading a spec and testing a form with planted bugs (Japanese)</td></tr>
+        <tr><td><a href="https://engineer-map.labfond.com/">Engineer Role Map</a></td><td>A guide to engineering roles for agents and recruiters (Japanese)</td></tr>
       </tbody>
     </table></div>
 
@@ -138,6 +144,7 @@
     <p>I take care to be accurate, but I cannot guarantee completeness. For anything important, please check for yourself as well.</p>
 
     <h2>Change log</h2>
+    <div class="profile-row"><span class="k">2026.12.19</span><span>Redesigned every page and added a light and dark switch</span></div>
     <div class="profile-row"><span class="k">2026.12.18</span><span>Added sources and checking methods to the columns. Corrected the boundary value article. Added a learning guide and two columns</span></div>
     <div class="profile-row"><span class="k">2026.12.14</span><span>Changed the top page to a numbered catalog. Added eight columns</span></div>
     <div class="profile-row"><span class="k">2026.12.12</span><span>Added two columns</span></div>
@@ -158,6 +165,6 @@
     </nav>
   </footer>
 </div>
-<script src="/assets/lab.js?v=20261218"></script>
+<script src="/assets/lab.js?v=20261219"></script>
 </body>
 </html>

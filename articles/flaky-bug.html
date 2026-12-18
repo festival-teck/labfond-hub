@@ -24,10 +24,12 @@
 <meta property="og:url" content="https://labfond.com/articles/flaky-bug">
 <meta property="og:type" content="article">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報", "description": "「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。", "datePublished": "2026-12-14", "dateModified": "2026-12-18", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/flaky-bug", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
-<link rel="stylesheet" href="/assets/lab.css?v=20261218">
+<meta name="theme-color" content="#eef1f4">
+<script>(function(){var t;try{t=localStorage.getItem("labfond-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="/assets/lab.css?v=20261219">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap k-testing">
   <header class="site-header">
     <a class="site-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="var(--ink)"/><path d="M8 5v14M14.2 19V9.2C14.2 6.6 15.6 5.4 18 5.6M11.4 11h6" fill="none" stroke="var(--bg)" stroke-width="2.6"/></svg><span>labfond</span></a>
     <div class="header-right">
@@ -36,28 +38,31 @@
         <a href="/articles/" data-en="Notes">コラム</a>
         <a href="/about" data-en="About">運営者情報</a>
       </nav>
-      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      <div class="controls">
+        <div class="theme" role="group" aria-label="画面の明るさ"><button type="button" data-set="light" data-en="Light">ライト</button><button type="button" data-set="dark" data-en="Dark">ダーク</button></div>
+        <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      </div>
     </div>
   </header>
 
   <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
-  <p class="sheet-no"><span>NOTE-07</span><a href="/articles/#testing">テストの実務</a></p>
-  <h1>再現しないバグに出会ったら<span class="sub-t">QAエンジニアがまず集める5つの情報</span></h1>
+  <div class="art-head"><span class="tile" aria-hidden="true">1 / 10<small>回だけ起きる</small></span><div class="art-t"><div class="note-k"><a href="/articles/#testing">テストの実務</a></div><h1>再現しないバグに出会ったら<span class="sub-t">QAエンジニアがまず集める5つの情報</span></h1></div></div>
   <dl class="sheet-meta">
     <div><dt>公開</dt><dd><time datetime="2026-12-14">2026年12月14日</time></dd></div>
     <div><dt>更新</dt><dd><time datetime="2026-12-18">2026年12月18日</time></dd></div>
     <div><dt>書いた人</dt><dd><a href="/about">FD</a>（QAエンジニア）</dd></div>
     <div><dt>確かめ方</dt><dd>必要な試行回数は確率の式で計算（2026年12月18日）。手順は実務の経験にもとづく</dd></div>
   </dl>
+  <nav class="toc" aria-labelledby="toc-h"><b id="toc-h">目次</b><ol><li><a href="#s1">「さっきは起きたのに」は、よくあること</a></li><li><a href="#s2">1. 直前までの操作を、順番どおりに</a></li><li><a href="#s3">2. 環境</a></li><li><a href="#s4">3. 使ったデータ</a></li><li><a href="#s5">4. 発生した時刻と、目に見える証拠</a></li><li><a href="#s6">5. 再現率</a></li><li><a href="#s7">何回試せば「出ない」と言えるか</a></li><li><a href="#s8">再現しないバグのよくある原因</a></li><li><a href="#s9">報告するときのポイント</a></li><li><a href="#sources">出典と確認</a></li></ol></nav>
   <div class="article">
-    <h2>「さっきは起きたのに」は、よくあること</h2>
+    <h2 id="s1">「さっきは起きたのに」は、よくあること</h2>
     <p>テストをしていると、一度だけおかしな動きを見たのに、同じ操作をくり返しても二度と起きない、ということがあります。このまま「再現しませんでした」で終わらせると、そのバグはリリース後にユーザーのところで起きるかもしれません。</p>
     <p>再現しないバグを直してもらえるかどうかは、<b>起きた直後にどれだけ情報を残せたか</b>でほぼ決まります。ここでは、筆者がQAの現場でまず集めるようにしている5つの情報を紹介します。</p>
 
-    <h2>1. 直前までの操作を、順番どおりに</h2>
+    <h2 id="s2">1. 直前までの操作を、順番どおりに</h2>
     <p>バグが起きた操作だけでなく、<b>その前に何をしていたか</b>を書き出します。別の画面を開いていた、一度ログアウトした、入力を途中で消した、といった「関係なさそうな操作」が原因のことはよくあります。記憶が新しいうちに、メモ帳に箇条書きで残しておきましょう。</p>
 
-    <h2>2. 環境</h2>
+    <h2 id="s3">2. 環境</h2>
     <ul>
       <li>端末とOS、ブラウザの種類とバージョン</li>
       <li>画面の大きさ（スマホの縦向き・横向き、ブラウザの拡大率）</li>
@@ -66,20 +71,20 @@
       <li>ブラウザの拡張機能（広告ブロックなどが動作に影響することがあります）</li>
     </ul>
 
-    <h2>3. 使ったデータ</h2>
+    <h2 id="s4">3. 使ったデータ</h2>
     <p>入力した値や、操作した対象のデータを控えます。特定の名前や日付、データの状態（キャンセル済み、在庫ゼロなど）のときだけ起きるバグは少なくありません。個人情報を含む本番データの場合は、社内のルールに従って扱ってください。</p>
 
-    <h2>4. 発生した時刻と、目に見える証拠</h2>
+    <h2 id="s5">4. 発生した時刻と、目に見える証拠</h2>
     <ul>
       <li><b>発生した日時</b>：開発者がサーバーのログを探すときの手がかりになります。時刻は秒まで、できればタイムゾーンも書きます。</li>
       <li><b>スクリーンショットや画面録画</b>：普段から画面録画をしながらテストすると、一度きりのバグも証拠が残ります。</li>
       <li><b>ブラウザの開発者ツール</b>：Webアプリなら、Console（エラーメッセージ）とNetwork（通信の結果）のタブを見ておくと、原因の手がかりが残っていることがあります。</li>
     </ul>
 
-    <h2>5. 再現率</h2>
+    <h2 id="s6">5. 再現率</h2>
     <p>同じ手順を何回試して、何回起きたかを数えます。「10回中1回」のような書き方で十分です。「たまに起きる」と書くより、直す人が調査の手間を見積もりやすくなります。</p>
 
-    <h2>何回試せば「出ない」と言えるか</h2>
+    <h2 id="s7">何回試せば「出ない」と言えるか</h2>
     <p>修正のあとに1回試して出なくても、直ったとは言えません。再現率が10%のバグは、直っていなくても10回のうち9回は出ないからです。</p>
     <p>直っていない場合に95%以上の確率で1回は出る回数を、再現率ごとに計算しました。</p>
     <div class="tbl"><table>
@@ -95,7 +100,7 @@
     </table></div>
     <p>計算のしかたは、「再現率をpとして、n回続けて出ない確率 (1−p)<sup>n</sup> が5%以下になる最小のn」です。毎回の結果が互いに影響しないと仮定した目安なので、タイミングやデータの条件がそろわないと出ないバグでは、回数よりも条件をそろえるほうが先です。10%のバグを手で29回試すのは現実的でないことも多く、そのときは自動で繰り返すか、原因の説明とログで確かめます。</p>
 
-    <h2>再現しないバグのよくある原因</h2>
+    <h2 id="s8">再現しないバグのよくある原因</h2>
     <div class="tbl" tabindex="0" role="region" aria-label="表"><table>
       <thead><tr><th>原因の種類</th><th>例</th><th>試してみること</th></tr></thead>
       <tbody>
@@ -107,7 +112,7 @@
       </tbody>
     </table></div>
 
-    <h2>報告するときのポイント</h2>
+    <h2 id="s9">報告するときのポイント</h2>
     <ul>
       <li><b>再現しないことも、そのまま書く</b>：再現率と、試した条件の一覧を書いておけば、同じ確認をくり返さずに済みます。</li>
       <li><b>事実と推測を分ける</b>：「〜したら起きた」は事実、「たぶん通信のタイミングが原因」は推測です。推測は書いてかまいませんが、事実とは分けて書きます。</li>
@@ -123,11 +128,11 @@
   </div>
 
   <section class="more" aria-labelledby="more-h">
-    <div class="sec-h"><h2 id="more-h" data-en="Related notes">つづけて読む</h2><a href="/articles/" data-en="All notes →">すべてのコラム →</a></div>
+    <div class="sec-h"><h2 id="more-h" data-en="Related notes">つづけて読む</h2><a href="/articles/" data-en="All notes">すべてのコラム</a></div>
     <ol class="note-list">
-      <li><span class="no">NOTE-09</span><a href="/articles/form-bugs">入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと</a></li>
-      <li><span class="no">NOTE-06</span><a href="/articles/test-viewpoint">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a></li>
-      <li><span class="no">NOTE-01</span><a href="/articles/browser-tools-privacy">入力した文章はどこへ行く？ブラウザだけで動くツールの仕組みと確かめ方</a></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true">␣山田</span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/form-bugs">入力フォームでよく見つかるバグ10パターン<span>QAエンジニアが最初に試すこと</span></a></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true">観点<small>何を見る？</small></span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/test-viewpoint">テスト観点とは？<span>テストケースを書く前に「何を確かめるか」を整理する</span></a></div></li>
+      <li class="note k-text"><span class="tile" aria-hidden="true"><span class="lg">F12</span></span><div class="note-b"><div class="note-k"><b>文字とテキスト</b><time datetime="2026-11-02">2026年11月2日</time></div><a href="/articles/browser-tools-privacy">入力した文章はどこへ行く？ブラウザだけで動くツールの仕組みと確かめ方</a></div></li>
     </ol>
   </section>
 
@@ -143,6 +148,6 @@
     </nav>
   </footer>
 </div>
-<script src="/assets/lab.js?v=20261218"></script>
+<script src="/assets/lab.js?v=20261219"></script>
 </body>
 </html>

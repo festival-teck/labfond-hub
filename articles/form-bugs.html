@@ -24,10 +24,12 @@
 <meta property="og:url" content="https://labfond.com/articles/form-bugs">
 <meta property="og:type" content="article">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと", "description": "前後の空白、全角数字、上限ちょうどの文字数、二重送信、ブラウザの「戻る」…。入力フォームのテストで、筆者が最初に試すことにしている10のパターンを紹介します。", "datePublished": "2026-12-14", "dateModified": "2026-12-18", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/form-bugs", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
-<link rel="stylesheet" href="/assets/lab.css?v=20261218">
+<meta name="theme-color" content="#eef1f4">
+<script>(function(){var t;try{t=localStorage.getItem("labfond-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="/assets/lab.css?v=20261219">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap k-testing">
   <header class="site-header">
     <a class="site-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="var(--ink)"/><path d="M8 5v14M14.2 19V9.2C14.2 6.6 15.6 5.4 18 5.6M11.4 11h6" fill="none" stroke="var(--bg)" stroke-width="2.6"/></svg><span>labfond</span></a>
     <div class="header-right">
@@ -36,25 +38,28 @@
         <a href="/articles/" data-en="Notes">コラム</a>
         <a href="/about" data-en="About">運営者情報</a>
       </nav>
-      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      <div class="controls">
+        <div class="theme" role="group" aria-label="画面の明るさ"><button type="button" data-set="light" data-en="Light">ライト</button><button type="button" data-set="dark" data-en="Dark">ダーク</button></div>
+        <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      </div>
     </div>
   </header>
 
   <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
-  <p class="sheet-no"><span>NOTE-09</span><a href="/articles/#testing">テストの実務</a></p>
-  <h1>入力フォームでよく見つかるバグ10パターン<span class="sub-t">QAエンジニアが最初に試すこと</span></h1>
+  <div class="art-head"><span class="tile" aria-hidden="true">␣山田</span><div class="art-t"><div class="note-k"><a href="/articles/#testing">テストの実務</a></div><h1>入力フォームでよく見つかるバグ10パターン<span class="sub-t">QAエンジニアが最初に試すこと</span></h1></div></div>
   <dl class="sheet-meta">
     <div><dt>公開</dt><dd><time datetime="2026-12-14">2026年12月14日</time></dd></div>
     <div><dt>更新</dt><dd><time datetime="2026-12-18">2026年12月18日</time></dd></div>
     <div><dt>書いた人</dt><dd><a href="/about">FD</a>（QAエンジニア）</dd></div>
     <div><dt>確かめ方</dt><dd>メールアドレスの文字はインターネットの標準文書と照合。パターンは実務の経験にもとづく</dd></div>
   </dl>
+  <nav class="toc" aria-labelledby="toc-h"><b id="toc-h">目次</b><ol><li><a href="#s1">フォームは、バグが集まりやすい場所</a></li><li><a href="#s2">入力値のパターン</a></li><li><a href="#s3">操作のパターン</a></li><li><a href="#s4">表示のパターン</a></li><li><a href="#s5">チェックリストにまとめる</a></li><li><a href="#s6">テストデータを用意するなら</a></li><li><a href="#sources">出典と確認</a></li></ol></nav>
   <div class="article">
-    <h2>フォームは、バグが集まりやすい場所</h2>
+    <h2 id="s1">フォームは、バグが集まりやすい場所</h2>
     <p>会員登録、問い合わせ、予約、注文――Webサービスの大事な場面には、たいてい入力フォームがあります。ユーザーが自由に文字を入れられる場所なので、作る人が想定していなかった入力が入りやすく、バグが集まりやすい場所でもあります。</p>
     <p>ここでは、筆者がQAとしてフォームをテストするときに、仕様書のテストとは別に<b>まず試してみる10のパターン</b>を紹介します。</p>
 
-    <h2>入力値のパターン</h2>
+    <h2 id="s2">入力値のパターン</h2>
     <ol>
       <li><b>前後の空白</b>：「 山田 」のように前後にスペースを入れる。そのまま保存されて、検索やログインで一致しなくなることがあります。</li>
       <li><b>スペースだけの入力</b>：必須項目にスペースだけを入れる。「未入力」と判定されずに通ってしまうことがあります。</li>
@@ -64,19 +69,19 @@
       <li><b>メールアドレスの表記ゆれ</b>：大文字を含むアドレスや、「+」を含むアドレス（user+test@example.com のような形）を入れる。正しいアドレスなのにエラーになることがあります。メールの標準文書（RFC 5322）では、@より前に「+」を使えます。</li>
     </ol>
 
-    <h2>操作のパターン</h2>
+    <h2 id="s3">操作のパターン</h2>
     <ol start="7">
       <li><b>送信ボタンの連打</b>：送信ボタンを素早く何度も押す。注文や予約が2件登録されてしまうバグは、影響が大きい割に見落とされがちです。</li>
       <li><b>ブラウザの「戻る」と再読み込み</b>：確認画面から「戻る」で戻ったとき、入力内容が残っているか。完了画面で再読み込みしたとき、同じ内容がもう一度送信されないか。</li>
     </ol>
 
-    <h2>表示のパターン</h2>
+    <h2 id="s4">表示のパターン</h2>
     <ol start="9">
       <li><b>エラーメッセージの出方</b>：どの項目の、何が間違っているのかが分かるか。エラーのあとに、正しく入力していたほかの項目まで消えていないか。</li>
       <li><b>確認画面と登録内容の一致</b>：改行や記号（&lt; &gt; &amp; など）を含む文章を入れて、確認画面・完了メール・管理画面で同じように表示されるか。記号の扱いを間違えると、表示が崩れるだけでなくセキュリティの問題につながることもあります。</li>
     </ol>
 
-    <h2>チェックリストにまとめる</h2>
+    <h2 id="s5">チェックリストにまとめる</h2>
     <div class="tbl"><table>
       <thead><tr><th>分類</th><th>試すこと</th></tr></thead>
       <tbody>
@@ -87,7 +92,7 @@
     </table></div>
     <p>こうした「よくあるバグ」を手がかりにするやり方を、テストの世界では<b>エラー推測</b>と呼びます。仕様書から作るテストケースと組み合わせると、漏れを減らせます。</p>
 
-    <h2>テストデータを用意するなら</h2>
+    <h2 id="s6">テストデータを用意するなら</h2>
     <ul>
       <li><a href="https://moji.labfond.com/">モジツール</a>：指定した文字数のテスト用文字列を作れます（境界値用の長さや、全角・半角などを混ぜた文字列）。文字数とバイト数も確認できます。</li>
       <li><a href="https://otesuto.labfond.com/reserve">テスプラの予約フォーム</a>：バグが入った練習用のフォームで、この記事のパターンを実際に試せます。</li>
@@ -103,11 +108,11 @@
   </div>
 
   <section class="more" aria-labelledby="more-h">
-    <div class="sec-h"><h2 id="more-h" data-en="Related notes">つづけて読む</h2><a href="/articles/" data-en="All notes →">すべてのコラム →</a></div>
+    <div class="sec-h"><h2 id="more-h" data-en="Related notes">つづけて読む</h2><a href="/articles/" data-en="All notes">すべてのコラム</a></div>
     <ol class="note-list">
-      <li><span class="no">NOTE-13</span><a href="/articles/char-limit-tests">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと</a></li>
-      <li><span class="no">NOTE-04</span><a href="/articles/boundary-value">境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで</a></li>
-      <li><span class="no">NOTE-07</span><a href="/articles/flaky-bug">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報</a></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true"><span class="lg">30</span><small>ケース</small></span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/char-limit-tests">文字数上限のテストケース30選<span>境界・文字の種類・空白・入力方法・保存のあと</span></a></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true"><span>17 | 18</span></span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-12">2026年12月12日</time></div><a href="/articles/boundary-value">境界値テストで見落としやすい5つのポイント<span>仕様書の「以上・未満」から入力欄の上限まで</span></a></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true">1 / 10<small>回だけ起きる</small></span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/flaky-bug">再現しないバグに出会ったら<span>QAエンジニアがまず集める5つの情報</span></a></div></li>
     </ol>
   </section>
 
@@ -123,6 +128,6 @@
     </nav>
   </footer>
 </div>
-<script src="/assets/lab.js?v=20261218"></script>
+<script src="/assets/lab.js?v=20261219"></script>
 </body>
 </html>

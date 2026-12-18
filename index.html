@@ -23,7 +23,9 @@
 <meta property="og:description" content="文字数カウントのモジツールや多言語単語辞典などのツール、ソフトウェアテストの学習サイト、色の名前や漢字の読み方のクイズ、多言語クロスワードのゲームなど、ブラウザだけで使える無料のサイトを、使い方の解説やコラムとあわせて公開しています。">
 <meta property="og:url" content="https://labfond.com/">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/assets/lab.css?v=20261218">
+<meta name="theme-color" content="#eef1f4">
+<script>(function(){var t;try{t=localStorage.getItem("labfond-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="/assets/lab.css?v=20261219">
 </head>
 <body>
 <div class="wrap wide">
@@ -35,170 +37,162 @@
         <a href="/articles/" data-en="Notes">コラム</a>
         <a href="/about" data-en="About">運営者情報</a>
       </nav>
-      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      <div class="controls">
+        <div class="theme" role="group" aria-label="画面の明るさ"><button type="button" data-set="light" data-en="Light">ライト</button><button type="button" data-set="dark" data-en="Dark">ダーク</button></div>
+        <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      </div>
     </div>
   </header>
 
   <section class="intro">
-    <h1 data-en="A small lab for words and learning">ことばと学びの、小さな実験室</h1>
-    <p class="intro-text" data-en="Tools, learning sites, quizzes and games made one at a time by FD, a QA engineer. Everything runs in your browser and is free to use.">QAエンジニアのFDが、ひとつずつ作って公開している道具と学習サイトの置き場です。どれもブラウザだけで動き、無料で使えます。</p>
-  </section>
-
-  <section class="notes" aria-labelledby="notes-h">
-    <div class="sec-h"><h2 id="notes-h" data-en="Lab notes (in Japanese)">実験ノート（コラム）</h2><a href="/articles/" data-en="All notes →">すべてのコラム →</a></div>
-    <ol class="note-list">
-      <li><span class="no">NOTE-15</span><time datetime="2026-12-18">2026.12.18</time><span class="n-cat">文字とテキスト</span><a href="/articles/shortest-language">いちばん短い言語はどれか ― 291語を8言語で数えると、日本語は文字数で3位、バイト数で最下位</a></li>
-      <li><span class="no">NOTE-14</span><time datetime="2026-12-18">2026.12.18</time><span class="n-cat">資格</span><a href="/articles/jstqb-ta-v4">JSTQB テストアナリスト v4.0で何が変わった？ ― 旧版との対応表と、予約フォームで試す新しい技法</a></li>
-      <li><span class="no">NOTE-13</span><time datetime="2026-12-14">2026.12.14</time><span class="n-cat">テストの実務</span><a href="/articles/char-limit-tests">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと</a></li>
-      <li><span class="no">NOTE-12</span><time datetime="2026-12-14">2026.12.14</time><span class="n-cat">文字とテキスト</span><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a></li>
-      <li><span class="no">NOTE-11</span><time datetime="2026-12-14">2026.12.14</time><span class="n-cat">語学</span><a href="/articles/numbers-languages">70は「60と10」、80は「4つの20」 ― 言語によって違う数字の数え方</a></li>
-      <li><span class="no">NOTE-10</span><time datetime="2026-12-14">2026.12.14</time><span class="n-cat">語学</span><a href="/articles/korean-numbers">韓国語の数字はなぜ2種類？ ― 漢数詞と固有数詞の使い分け</a></li>
-    </ol>
-  </section>
-
-  <section class="path" aria-labelledby="path-h">
-    <div class="sec-h"><h2 id="path-h" data-en="Start here: learning software testing (Japanese)">はじめての人へ：ソフトウェアテストを学ぶ道順</h2><a href="/learn-testing" data-en="Open the guide →">道順を見る →</a></div>
-    <p class="lead" style="margin:12px 0 0" data-en="A guide to using these sites in order, for complete beginners, for people preparing for the JSTQB Foundation Level exam, and for working testers.">未経験の人、JSTQBのFoundation Levelを受ける人、実務1年以上の人の3通りに分けて、labfondのサイトとコラムを使う順番をまとめました。</p>
+    <div>
+      <h1 data-en="A small lab for words and learning"><span>ことばと学びの、</span><span>小さな実験室</span></h1>
+      <p class="intro-text" data-en="Tools, learning sites, quizzes and games made one at a time by FD, a QA engineer. Everything runs in your browser and is free to use.">QAエンジニアのFDが、ひとつずつ作って公開している道具と学習サイトの置き場です。どれもブラウザだけで動き、無料で使えます。</p>
+      <p class="intro-go"><a class="btn" href="#sites" data-en="See the 8 sites">8つのサイトを見る</a><a class="btn sub" href="/articles/" data-en="Read the notes">コラムを読む</a></p>
+    </div>
+    <figure class="plot">
+      <figcaption data-en="Japanese words are short to look at, but the longest to store">日本語は、見た目は短いのに<br>データにするといちばん長い</figcaption>
+      <svg viewBox="40 0 390 250" role="img" aria-label="291語の平均の長さの順位。日本語は文字数では短いほうから3位、UTF-8のバイト数では8位">
+        <text class="hd" x="154" y="18" text-anchor="end" data-en="Characters">文字数（短い順）</text><text class="hd" x="306" y="18" data-en="Bytes (UTF-8)">バイト数（短い順）</text>
+        <line x1="166" y1="46" x2="294" y2="46"/><circle cx="166" cy="46" r="3.5"/><circle cx="294" cy="46" r="3.5"/><line x1="166" y1="73" x2="294" y2="181"/><circle cx="166" cy="73" r="3.5"/><circle cx="294" cy="181" r="3.5"/><line x1="166" y1="127" x2="294" y2="73"/><circle cx="166" cy="127" r="3.5"/><circle cx="294" cy="73" r="3.5"/><line x1="166" y1="154" x2="294" y2="100"/><circle cx="166" cy="154" r="3.5"/><circle cx="294" cy="100" r="3.5"/><line x1="166" y1="181" x2="294" y2="154"/><circle cx="166" cy="181" r="3.5"/><circle cx="294" cy="154" r="3.5"/><line x1="166" y1="208" x2="294" y2="208"/><circle cx="166" cy="208" r="3.5"/><circle cx="294" cy="208" r="3.5"/><line x1="166" y1="235" x2="294" y2="127"/><circle cx="166" cy="235" r="3.5"/><circle cx="294" cy="127" r="3.5"/><line x1="166" y1="100" x2="294" y2="235" class="hotl"/><circle cx="166" cy="100" r="6" class="hotd"/><circle cx="294" cy="235" r="6" class="hotd"/><text x="154" y="51" text-anchor="end"><tspan data-en="Chinese">中国語</tspan> 1.93</text><text x="306" y="51">5.79 <tspan data-en="Chinese">中国語</tspan></text><text x="154" y="78" text-anchor="end"><tspan data-en="Korean">韓国語</tspan> 2.19</text><text x="306" y="186">6.57 <tspan data-en="Korean">韓国語</tspan></text><text x="154" y="132" text-anchor="end"><tspan data-en="English">英語</tspan> 5.92</text><text x="306" y="78">5.92 <tspan data-en="English">英語</tspan></text><text x="154" y="159" text-anchor="end"><tspan data-en="German">ドイツ語</tspan> 6.29</text><text x="306" y="105">6.39 <tspan data-en="German">ドイツ語</tspan></text><text x="154" y="186" text-anchor="end"><tspan data-en="French">フランス語</tspan> 6.35</text><text x="306" y="159">6.56 <tspan data-en="French">フランス語</tspan></text><text x="154" y="213" text-anchor="end"><tspan data-en="Spanish">スペイン語</tspan> 6.38</text><text x="306" y="213">6.58 <tspan data-en="Spanish">スペイン語</tspan></text><text x="154" y="240" text-anchor="end"><tspan data-en="Italian">イタリア語</tspan> 6.48</text><text x="306" y="132">6.51 <tspan data-en="Italian">イタリア語</tspan></text><text x="154" y="105" text-anchor="end" class="hot"><tspan data-en="Japanese">日本語</tspan> 2.26</text><text x="306" y="240" class="hot">6.78 <tspan data-en="Japanese">日本語</tspan></text>
+      </svg>
+      <p><span data-en="Average length of 291 words with the same meaning in 8 languages. ">同じ意味の291語を8言語で数えた平均です。</span><a href="/articles/shortest-language" data-en="How I counted (Japanese)">数え方と結果を読む</a></p>
+    </figure>
   </section>
 
   <section class="catalog" id="sites" aria-labelledby="cat-h">
-    <div class="sec-h"><h2 id="cat-h" data-en="Catalog">サイト目録</h2><nav class="jump" aria-label="分類"><a href="#cat-tool" data-en="Tools">ツール</a> <a href="#cat-learn" data-en="Learning">学習サイト</a> <a href="#cat-quiz" data-en="Quizzes">クイズ</a> <a href="#cat-game" data-en="Games">ゲーム</a></nav></div>
-    <section class="cat" id="cat-tool" style="--c:var(--c-tool)">
-      <h3 class="cat-h"><span class="sq" aria-hidden="true"></span><span data-en="Tools">ツール</span><span class="cat-sub" data-en="Handy utilities — count characters or look up a word in many languages">作業にすぐ使える、文字数カウントや多言語の調べもの</span></h3>
-      <ol class="entries">
+    <div class="sec-h"><h2 id="cat-h" data-en="Catalog of 8 sites">サイト目録</h2><nav class="jump" aria-label="分類"><a class="k-tool" href="#cat-tool" data-en="Tools">ツール</a><a class="k-learn" href="#cat-learn" data-en="Learning">学習サイト</a><a class="k-quiz" href="#cat-quiz" data-en="Quizzes">クイズ</a><a class="k-game" href="#cat-game" data-en="Games">ゲーム</a></nav></div>
+    <section class="cat k-tool" id="cat-tool" aria-labelledby="h-tool">
+      <div class="cat-top"><h3 class="cat-h" id="h-tool" data-en="Tools">ツール</h3></div>
+      <p class="cat-sub" data-en="Count characters, or look up a word in many languages">すぐ使える、文字数カウントと多言語の調べもの</p>
+      <ul class="entries">
       <li class="entry">
-        <dl class="call">
-          <div><dt data-en="No.">番号</dt><dd class="no">LAB-01</dd></div>
-          <div><dt data-en="Class">分類</dt><dd data-en="Tool">ツール</dd></div>
-          <div><dt data-en="Language">言語</dt><dd data-en="Japanese, English">日本語・英語</dd></div>
-          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-09">2026-09 公開</dd></div>
-        </dl>
+        <div class="spec" aria-hidden="true"><div class="s-moji"><div class="cells"><span>吾</span><span>輩</span><span>は</span><span>猫</span><span>で</span><span>あ</span><span>る</span><span>。</span></div><div class="cnt"><span><b>8</b> <span data-en="characters">文字</span></span><span><b>24</b> <span data-en="bytes">バイト</span></span><span><b>16</b> / 280 <span data-en="on X">X</span></span></div><div class="bar"><i></i></div></div></div>
         <div class="ent-main">
-          <h3><a class="ent-link" href="https://moji.labfond.com/" data-en="MojiTool">モジツール</a></h3>
-          <p class="ent-tag" data-en="Character counter &amp; text tools">文字数カウント・テキスト整形</p>
-          <p class="ent-desc" data-en="Counts characters, lines and bytes as you type. A gauge shows whether your text fits the limits of X (Twitter), Instagram and more, and X counts follow the official rule where each Japanese character counts as 2. It also converts full-width and half-width characters, removes extra spaces and line breaks, generates dummy and test text, and compares two texts. Everything you type is processed in your browser and never sent to a server.">文章の文字数・行数・バイト数をその場で数えます。X（旧Twitter）やInstagramなど用途ごとの上限に収まっているかをゲージで確認でき、Xでは日本語を1文字＝2として数える公式の方式で計算します。全角・半角の変換、空白や改行の削除、ダミーテキストやテスト用文字列の生成、差分比較もできます。入力した文章はブラウザの中だけで処理され、サーバーには送られません。</p>
-          <p class="ent-links"><a href="https://moji.labfond.com/guide-limits.html" data-en="Character limits by use">用途別の文字数の目安</a><a href="https://moji.labfond.com/guide-bytes.html" data-en="Full-width, half-width &amp; bytes">全角・半角とバイト数</a></p>
+          <h4><a class="ent-link" href="https://moji.labfond.com/" data-en="MojiTool">モジツール</a></h4>
+          <p class="ent-tag" data-en="Character counter and text tools">文字数カウントとテキスト整形</p>
+          <p class="ent-desc" data-en="Counts characters, lines and bytes as you type, and a gauge shows whether your text fits the limits of X (Twitter) or Instagram. It also converts full-width and half-width text, generates test strings and compares two texts. Nothing you type is sent to a server.">文字数、行数、バイト数を、打ったそばから数えます。X（旧Twitter）やInstagramの上限に収まるかはゲージで分かります。全角・半角の変換、テスト用文字列の生成、差分比較もできます。入力した文章はサーバーに送りません。</p>
+          <p class="ent-links"><a class="btn" href="https://moji.labfond.com/" data-en="Open the site">サイトを開く</a><a href="https://moji.labfond.com/guide-limits.html" data-en="Limits by use">用途別の文字数の目安</a><a href="https://moji.labfond.com/guide-bytes.html" data-en="Widths and bytes">全角・半角とバイト数</a></p>
+          <dl class="ent-meta"><div><dt data-en="Language">言語</dt><dd data-en="Japanese, English">日本語・英語</dd></div><div><dt data-en="Opened">公開</dt><dd data-en="2026-09">2026年9月</dd></div></dl>
         </div>
       </li>
       <li class="entry">
-        <dl class="call">
-          <div><dt data-en="No.">番号</dt><dd class="no">LAB-04</dd></div>
-          <div><dt data-en="Class">分類</dt><dd data-en="Tool">ツール</dd></div>
-          <div><dt data-en="Language">言語</dt><dd data-en="Japanese, English, Korean, Chinese">日本語・英語・韓国語・中国語</dd></div>
-          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-10">2026-10 公開</dd></div>
-        </dl>
+        <div class="spec" aria-hidden="true"><div class="s-star"><b>星</b><ul><li>star<small data-en="English">英語</small></li><li>étoile<small data-en="French">フランス語</small></li><li>stella<small data-en="Italian">イタリア語</small></li><li>estrella<small data-en="Spanish">スペイン語</small></li><li>Stern<small data-en="German">ドイツ語</small></li><li>별<small data-en="Korean">韓国語</small></li></ul></div></div>
         <div class="ent-main">
-          <h3><a class="ent-link" href="https://kotoba.labfond.com/" data-en="How to Say It in World Languages">世界の言葉でなんて言う？</a></h3>
-          <p class="ent-tag" data-en="Multilingual word dictionary">多言語単語辞典</p>
-          <p class="ent-desc" data-en="A dictionary that shows a Japanese word side by side in English, French, Italian, Spanish, German, Korean and Chinese. Along with katakana readings, pronunciation symbols, noun genders and audio, it also flags meanings you may want to avoid before using a word as a name or title.">日本語の単語を、英語・フランス語・イタリア語・スペイン語・ドイツ語・韓国語・中国語で一覧表示する辞典です。カタカナでの読み方の目安、発音記号、名詞の性、音声に加えて、名前や作品に使う前に知っておきたい「避けたほうがよい意味」も確認できます。</p>
-          <p class="ent-links"><a href="https://kotoba.labfond.com/words/" data-en="Word list">収録語一覧</a></p>
+          <h4><a class="ent-link" href="https://kotoba.labfond.com/" data-en="How to Say It in World Languages">世界の言葉でなんて言う？</a></h4>
+          <p class="ent-tag" data-en="Multilingual word dictionary">多言語の単語辞典</p>
+          <p class="ent-desc" data-en="Shows a Japanese word side by side in English, French, Italian, Spanish, German, Korean and Chinese, with readings, pronunciation symbols and audio. It also flags meanings to avoid before you use a word as a name or title.">日本語の単語を、英語、フランス語、イタリア語、スペイン語、ドイツ語、韓国語、中国語で一覧にします。カタカナの読み、発音記号、音声つき。名前や作品に使う前に、避けたほうがよい意味も確かめられます。</p>
+          <p class="ent-links"><a class="btn" href="https://kotoba.labfond.com/" data-en="Open the site">サイトを開く</a><a href="https://kotoba.labfond.com/words/" data-en="Word list">収録語一覧</a></p>
+          <dl class="ent-meta"><div><dt data-en="Language">言語</dt><dd data-en="Japanese, English, Korean, Chinese">日本語・英語・韓国語・中国語</dd></div><div><dt data-en="Opened">公開</dt><dd data-en="2026-10">2026年10月</dd></div></dl>
         </div>
       </li>
-      </ol>
+      </ul>
     </section>
-    <section class="cat" id="cat-learn" style="--c:var(--c-learn)">
-      <h3 class="cat-h"><span class="sq" aria-hidden="true"></span><span data-en="Learning">学習サイト</span><span class="cat-sub" data-en="Learn software testing and engineering roles, hands-on">ソフトウェアテストやエンジニアの仕事を、手を動かしながら学ぶ</span></h3>
-      <ol class="entries">
-      <li class="entry">
-        <dl class="call">
-          <div><dt data-en="No.">番号</dt><dd class="no">LAB-05</dd></div>
-          <div><dt data-en="Class">分類</dt><dd data-en="Learning">学習サイト</dd></div>
-          <div><dt data-en="Language">言語</dt><dd data-en="Japanese">日本語</dd></div>
-          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-10">2026-10 公開</dd></div>
-        </dl>
+    <section class="cat k-learn" id="cat-learn" aria-labelledby="h-learn">
+      <div class="cat-top"><h3 class="cat-h" id="h-learn" data-en="Learning">学習サイト</h3></div>
+      <p class="cat-sub" data-en="Learn software testing and engineering roles, hands-on">ソフトウェアテストとエンジニアの仕事を、手を動かして学ぶ</p>
+      <ul class="entries">
+      <li class="entry big">
+        <div class="spec" aria-hidden="true"><div class="s-mark"><p data-en="A field accepts integers from 1 to 100. Which values does 2-value boundary value analysis test?">1〜100の整数を受け付ける入力欄。2値境界値分析で試す値は？</p><ol><li><i>a</i>1、50、100</li><li class="on"><i>b</i>0、1、100、101</li><li><i>c</i>0、50、101</li><li><i>d</i>2、99</li></ol></div></div>
         <div class="ent-main">
-          <h3><a class="ent-link" href="https://tesdori.labfond.com/" data-en="Tesdori">テスドリ</a></h3>
-          <p class="ent-tag" data-en="JSTQB practice questions (unofficial, Japanese)">JSTQB 練習問題（非公式）</p>
-          <p class="ent-desc" data-en="Original practice questions for the JSTQB software testing certification (Foundation Level and Advanced Level Test Management). It offers chapter-by-chapter drills, full mock exams, explanations and a glossary, written from the operator&#x27;s hands-on experience as a QA engineer. The content is in Japanese.">ソフトウェアテストの資格「JSTQB認定テスト技術者資格」の Foundation Level と Advanced Level テストマネジメントに対応した、オリジナルの練習問題サイトです。章ごとの演習と本番形式の模擬試験に加えて、解説や用語集も用意しています。運営者のQAエンジニアとしての実務経験をもとに作成しています。</p>
-          <p class="ent-links"><a href="https://tesdori.labfond.com/explain.html" data-en="Explanations">問題解説</a><a href="https://tesdori.labfond.com/glossary.html" data-en="Glossary">用語集</a></p>
+          <h4><a class="ent-link" href="https://tesdori.labfond.com/" data-en="Tesdori">テスドリ</a></h4>
+          <p class="ent-tag" data-en="JSTQB practice questions (unofficial, Japanese)">JSTQBの練習問題（非公式）</p>
+          <p class="ent-desc" data-en="Original practice questions for the JSTQB software testing certification (Foundation Level and Advanced Level Test Management). Work chapter by chapter or take a full mock exam, with explanations and a glossary. Written from the operator&#x27;s hands-on work as a QA engineer. In Japanese.">テスト技術者資格「JSTQB」の Foundation Level と Advanced Level テストマネジメントに対応した、オリジナルの問題集です。章ごとに解く、本番形式の模擬試験で解く、の2通りで使えます。解説と用語集もあります。運営者のQAエンジニアとしての実務をもとに作っています。</p>
+          <p class="ent-links"><a class="btn" href="https://tesdori.labfond.com/" data-en="Open the site">サイトを開く</a><a href="https://tesdori.labfond.com/explain.html" data-en="Explanations">問題解説</a><a href="https://tesdori.labfond.com/glossary.html" data-en="Glossary">用語集</a></p>
+          <dl class="ent-meta"><div><dt data-en="Language">言語</dt><dd data-en="Japanese">日本語</dd></div><div><dt data-en="Opened">公開</dt><dd data-en="2026-10">2026年10月</dd></div></dl>
         </div>
       </li>
       <li class="entry">
-        <dl class="call">
-          <div><dt data-en="No.">番号</dt><dd class="no">LAB-07</dd></div>
-          <div><dt data-en="Class">分類</dt><dd data-en="Learning">学習サイト</dd></div>
-          <div><dt data-en="Language">言語</dt><dd data-en="Japanese">日本語</dd></div>
-          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-11">2026-11 公開</dd></div>
-        </dl>
+        <div class="spec" aria-hidden="true"><div class="s-form"><div>日付<span>2026/12/31</span><em>昨日なら？</em></div><div>人数<span class="ring">0 名</span><em>通る？</em></div><div>名前<span></span><em>空欄は？</em></div><div style="margin:0">電話<span>０９０…</span><em>全角は？</em></div></div></div>
         <div class="ent-main">
-          <h3><a class="ent-link" href="https://otesuto.labfond.com/" data-en="Tespra">テスプラ</a></h3>
-          <p class="ent-tag" data-en="Software testing practice site (Japanese)">ソフトウェアテストの練習サイト</p>
-          <p class="ent-desc" data-en="A hands-on practice site for learning software testing, set in Otesuto-tei, a fictional restaurant. It runs from beginner steps for people who have never tested anything, through a guide to test design techniques, to a test design workshop based on a written spec. You can test a demo reservation form with deliberately planted bugs and check your results, and your written answers are checked automatically on the page. The content is in Japanese.">架空のレストラン「おてすと亭」を題材に、ソフトウェアテストを手を動かして学べる練習サイトです。テストをしたことがない人向けの入門ステップから、テスト技法の解説、仕様書をもとにしたテスト設計ワークまであり、バグをわざと仕込んだデモの予約フォームで実際にテストして答え合わせができます。書いた答えはページ上で自動チェックされます。</p>
-          <p class="ent-links"><a href="https://otesuto.labfond.com/techniques" data-en="Test techniques guide">テスト技法ガイド</a><a href="https://otesuto.labfond.com/glossary" data-en="Glossary">用語集</a></p>
+          <h4><a class="ent-link" href="https://otesuto.labfond.com/" data-en="Tespra">テスプラ</a></h4>
+          <p class="ent-tag" data-en="Testing practice with a deliberately buggy form (Japanese)">バグ入りフォームで練習するテスト入門</p>
+          <p class="ent-desc" data-en="The reservation form of Otesuto-tei, a fictional restaurant, has bugs planted on purpose. Read the spec, design your own tests and check what you found. There are beginner steps for people who have never tested anything. In Japanese.">架空のレストラン「おてすと亭」の予約フォームには、わざとバグを仕込んであります。仕様書を読み、自分でテストを考え、見つけたバグを答え合わせします。テストがはじめての人向けの入門ステップもあります。</p>
+          <p class="ent-links"><a class="btn" href="https://otesuto.labfond.com/" data-en="Open the site">サイトを開く</a><a href="https://otesuto.labfond.com/techniques" data-en="Test techniques">テスト技法ガイド</a><a href="https://otesuto.labfond.com/glossary" data-en="Glossary">用語集</a></p>
+          <dl class="ent-meta"><div><dt data-en="Language">言語</dt><dd data-en="Japanese">日本語</dd></div><div><dt data-en="Opened">公開</dt><dd data-en="2026-11">2026年11月</dd></div></dl>
         </div>
       </li>
       <li class="entry">
-        <dl class="call">
-          <div><dt data-en="No.">番号</dt><dd class="no">LAB-08</dd></div>
-          <div><dt data-en="Class">分類</dt><dd data-en="Learning">学習サイト</dd></div>
-          <div><dt data-en="Language">言語</dt><dd data-en="Japanese">日本語</dd></div>
-          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-11">2026-11 公開</dd></div>
-        </dl>
+        <div class="spec" aria-hidden="true"><div class="s-flow"><b></b><span class="ph">企画</span><span class="ph">設計</span><span class="ph">実装</span><span class="ph">テスト</span><span class="ph">公開</span><b>PdM</b><i></i><i></i><span></span><span></span><i></i><b>デザイナー</b><span></span><i></i><i></i><span></span><span></span><b>エンジニア</b><span></span><i></i><i></i><i></i><i></i><b>QA</b><span></span><i></i><span></span><i></i><i></i></div></div>
         <div class="ent-main">
-          <h3><a class="ent-link" href="https://engineer-map.labfond.com/" data-en="Engineer Role Map">エンジニア職種マップ</a></h3>
+          <h4><a class="ent-link" href="https://engineer-map.labfond.com/" data-en="Engineer Role Map">エンジニア職種マップ</a></h4>
           <p class="ent-tag" data-en="A role guide for agents and recruiters (Japanese)">エージェント・営業向けの職種ガイド</p>
-          <p class="ent-desc" data-en="A guide for freelance agents and recruiters that explains what each engineering role does, following the flow from planning a product to its release. You can see each role&#x27;s tasks in every phase and what it receives and hands over. Paste a job posting into the checker to see the closest roles and the questions to ask the company and the engineer. The content is in Japanese.">フリーランスエージェントや営業の方向けに、エンジニアの職種ごとの役割を、プロダクトがリリースされるまでの流れに沿って解説するガイドです。職種ごとに、工程別のタスクや受け取るもの・渡すものが分かります。募集要項を貼り付けると、近い職種と、企業・エンジニアに確認したい質問をまとめる「募集要項チェック」もあります。</p>
-          <p class="ent-links"><a href="https://engineer-map.labfond.com/check.html" data-en="Job posting checker">募集要項チェック</a></p>
+          <p class="ent-desc" data-en="See which role does what, from planning to release. Paste a job posting to get the closest roles and the questions to ask the company and the engineer. In Japanese.">企画からリリースまでの流れに沿って、どの職種がいつ何をするのかを見られます。募集要項を貼り付けると、近い職種と、企業やエンジニアに確認したい質問をまとめます。</p>
+          <p class="ent-links"><a class="btn" href="https://engineer-map.labfond.com/" data-en="Open the site">サイトを開く</a><a href="https://engineer-map.labfond.com/check.html" data-en="Job posting checker">募集要項チェック</a></p>
+          <dl class="ent-meta"><div><dt data-en="Language">言語</dt><dd data-en="Japanese">日本語</dd></div><div><dt data-en="Opened">公開</dt><dd data-en="2026-11">2026年11月</dd></div></dl>
         </div>
       </li>
-      </ol>
+      </ul>
     </section>
-    <section class="cat" id="cat-quiz" style="--c:var(--c-quiz)">
-      <h3 class="cat-h"><span class="sq" aria-hidden="true"></span><span data-en="Quizzes">クイズ</span><span class="cat-sub" data-en="Learn color names and kanji readings through quizzes">色の名前や漢字の読み方を、クイズで楽しく覚える</span></h3>
-      <ol class="entries">
+    <section class="cat k-quiz" id="cat-quiz" aria-labelledby="h-quiz">
+      <div class="cat-top"><h3 class="cat-h" id="h-quiz" data-en="Quizzes">クイズ</h3></div>
+      <p class="cat-sub" data-en="Learn color names and kanji readings by answering">色の名前と漢字の読みを、問題を解きながら覚える</p>
+      <ul class="entries">
       <li class="entry">
-        <dl class="call">
-          <div><dt data-en="No.">番号</dt><dd class="no">LAB-02</dd></div>
-          <div><dt data-en="Class">分類</dt><dd data-en="Quiz">クイズ</dd></div>
-          <div><dt data-en="Language">言語</dt><dd data-en="Japanese, English">日本語・英語</dd></div>
-          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-09">2026-09 公開</dd></div>
-        </dl>
+        <div class="spec" aria-hidden="true"><div class="s-col"><span style="background:#22577E;color:#fff">藍色</span><span style="background:#00A3AF;color:#08282b">浅葱色</span><span style="background:#F8B500;color:#2b2000">山吹色</span><span style="background:#AACF53;color:#1f2a05">萌黄色</span><span style="background:#B7282E;color:#fff">茜色</span><span style="background:#1E50A2;color:#fff">瑠璃色</span><span style="background:#FEEEED;color:#4b2a28">桜色</span></div></div>
         <div class="ent-main">
-          <h3><a class="ent-link" href="https://colorquiz.labfond.com/" data-en="What Color Is This?">これは何色？</a></h3>
-          <p class="ent-tag" data-en="Color name quiz and color games">色の名前当てクイズと色の遊び</p>
-          <p class="ent-desc" data-en="Look at a color and pick its correct name from four choices. Five levels take you from everyday colors like red and blue to traditional Japanese colors such as kurenai and asagi-iro, and each correct answer shows where the name comes from. There is also a daily Color Memory Test, where you see a color for 5 seconds and recreate it from memory, and Odd Color Out, where you find the one different tile among 15. A dictionary explains traditional Japanese colors one by one.">表示された色を見て、正しい色の名前を4択で選ぶクイズです。赤や青などの定番の色から、紅（くれない）や浅葱色（あさぎいろ）といった日本の伝統色まで5つのレベルがあり、正解後には色の由来が表示されます。5秒見た色を記憶で再現する「色の記憶テスト」、15枚から1枚だけ違う色を探す「色違い探し」、和色を1色ずつ解説する辞典もあります。</p>
-          <p class="ent-links"><a href="https://colorquiz.labfond.com/wairo.html" data-en="Traditional Japanese colors">和色図鑑</a><a href="https://colorquiz.labfond.com/hex-color-code.html" data-en="Reading HEX color codes">カラーコードの読み方</a></p>
+          <h4><a class="ent-link" href="https://colorquiz.labfond.com/" data-en="What Color Is This?">これは何色？</a></h4>
+          <p class="ent-tag" data-en="Color name quiz and color games">色の名前当てと、色の遊び</p>
+          <p class="ent-desc" data-en="Pick the name of the color you see from four choices. Five levels run from red and blue to traditional Japanese colors such as asagi-iro, and each answer shows where the name comes from. There is also a color memory game and a dictionary of Japanese colors.">表示された色の名前を4択で答えます。赤や青から、浅葱色（あさぎいろ）のような和色まで5つのレベル。正解すると色の由来が出ます。見た色を記憶で再現する遊びと、和色の辞典もあります。</p>
+          <p class="ent-links"><a class="btn" href="https://colorquiz.labfond.com/" data-en="Open the site">サイトを開く</a><a href="https://colorquiz.labfond.com/wairo.html" data-en="Japanese colors">和色図鑑</a><a href="https://colorquiz.labfond.com/hex-color-code.html" data-en="Reading HEX codes">カラーコードの読み方</a></p>
+          <dl class="ent-meta"><div><dt data-en="Language">言語</dt><dd data-en="Japanese, English">日本語・英語</dd></div><div><dt data-en="Opened">公開</dt><dd data-en="2026-09">2026年9月</dd></div></dl>
         </div>
       </li>
       <li class="entry">
-        <dl class="call">
-          <div><dt data-en="No.">番号</dt><dd class="no">LAB-06</dd></div>
-          <div><dt data-en="Class">分類</dt><dd data-en="Quiz">クイズ</dd></div>
-          <div><dt data-en="Language">言語</dt><dd data-en="English">英語</dd></div>
-          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-11">2026-11 公開</dd></div>
-        </dl>
+        <div class="spec" aria-hidden="true"><div class="s-kan"><ul lang="ja"><li><ruby>生<rt>い</rt></ruby>きる</li><li><ruby>生<rt>う</rt></ruby>まれる</li><li><ruby>生<rt>は</rt></ruby>える</li></ul><b lang="ja">生</b><ul lang="ja"><li><ruby>生<rt>なま</rt></ruby>ビール</li><li>学<ruby>生<rt>せい</rt></ruby></li><li>一<ruby>生<rt>しょう</rt></ruby></li></ul></div></div>
         <div class="ent-main">
-          <h3><a class="ent-link" href="https://kanjireadings.labfond.com/" data-en="Kanji Readings Quiz">漢字の読み分けクイズ</a></h3>
-          <p class="ent-tag" data-en="Kanji reading quiz (for learners of Japanese, in English)">漢字の読み方クイズ（英語・日本語学習者向け）</p>
-          <p class="ent-desc" data-en="Many kanji have more than one reading: 生 has 12 and 下 has 12 in the official Jōyō list. This quiz uses real sentences to teach which reading fits, with Easy, Hard and Very hard levels. Each kanji has its own page listing every reading with example words and tips for telling them apart. The site is written in English.">生や下のように、1つの漢字にたくさんの読み方がある漢字（常用漢字表で生は12通り、下も12通り）を、実際の文章で読み分けるクイズです。やさしい・むずかしい・超むずかしいの3段階があり、漢字ごとに全部の読み方と例の単語、見分け方のコツをまとめたページもあります。サイト本体は英語で書かれています。</p>
-          <p class="ent-links"><a href="https://kanjireadings.labfond.com/kanji/sei-life/" data-en="All readings of 生">生の読み方一覧</a><a href="https://kanjireadings.labfond.com/kanji/ka-down/" data-en="All readings of 下">下の読み方一覧</a></p>
+          <h4><a class="ent-link" href="https://kanjireadings.labfond.com/" data-en="Kanji Readings Quiz">漢字の読み分けクイズ</a></h4>
+          <p class="ent-tag" data-en="Kanji reading quiz for learners of Japanese">日本語を学ぶ人のための読み方クイズ</p>
+          <p class="ent-desc" data-en="Both 生 and 下 have 12 readings in the official Jōyō list. This quiz uses real sentences to teach which reading fits, in three levels. Each kanji has its own page with every reading and tips for telling them apart.">「生」も「下」も、常用漢字表での読みは12通り。どの読みになるかを、実際の文で答えるクイズです。難しさは3段階。漢字ごとに、全部の読みと見分け方をまとめたページがあります。サイトは英語です。</p>
+          <p class="ent-links"><a class="btn" href="https://kanjireadings.labfond.com/" data-en="Open the site">サイトを開く</a><a href="https://kanjireadings.labfond.com/kanji/sei-life/" data-en="Readings of 生">生の読み方</a><a href="https://kanjireadings.labfond.com/kanji/ka-down/" data-en="Readings of 下">下の読み方</a></p>
+          <dl class="ent-meta"><div><dt data-en="Language">言語</dt><dd data-en="English">英語</dd></div><div><dt data-en="Opened">公開</dt><dd data-en="2026-11">2026年11月</dd></div></dl>
         </div>
       </li>
-      </ol>
+      </ul>
     </section>
-    <section class="cat" id="cat-game" style="--c:var(--c-game)">
-      <h3 class="cat-h"><span class="sq" aria-hidden="true"></span><span data-en="Games">ゲーム</span><span class="cat-sub" data-en="Puzzles that double as language practice">遊びながら語学の練習にもなるパズル</span></h3>
-      <ol class="entries">
-      <li class="entry">
-        <dl class="call">
-          <div><dt data-en="No.">番号</dt><dd class="no">LAB-03</dd></div>
-          <div><dt data-en="Class">分類</dt><dd data-en="Game">ゲーム</dd></div>
-          <div><dt data-en="Language">言語</dt><dd data-en="Japanese, Korean, English">日本語・韓国語・英語</dd></div>
-          <div><dt data-en="Opened">公開</dt><dd data-en="Opened 2026-10">2026-10 公開</dd></div>
-        </dl>
+    <section class="cat k-game" id="cat-game" aria-labelledby="h-game">
+      <div class="cat-top"><h3 class="cat-h" id="h-game" data-en="Games">ゲーム</h3></div>
+      <p class="cat-sub" data-en="A puzzle that doubles as language practice">遊びながら語学の練習になるパズル</p>
+      <ul class="entries">
+      <li class="entry big">
+        <div class="spec" aria-hidden="true"><div class="s-cross"><div><i>さ</i><i>く</i><i>ら</i><i class="x"></i><i>か</i><i class="x"></i><i class="x"></i><i class="x"></i><i>な</i><i class="q">す</i><i class="x"></i><i class="x"></i></div><div><i>사</i><i class="x"></i><i class="x"></i><i class="x"></i><i>과</i><i>일</i><i class="x"></i><i class="x"></i><i class="x"></i><i class="q">요</i><i class="x"></i><i class="x"></i><i class="x"></i><i>일</i><i class="x"></i><i class="x"></i></div><div><i>C</i><i>A</i><i>T</i><i class="x"></i><i class="x"></i><i class="x"></i><i class="q">E</i><i class="x"></i><i>S</i><i>E</i><i>A</i><i>T</i></div></div></div>
         <div class="ent-main">
-          <h3><a class="ent-link" href="https://crossword.labfond.com/" data-en="Multilingual Crossword">多言語クロスワード</a></h3>
-          <p class="ent-tag" data-en="Japanese · Korean · English">日本語・한국어・English</p>
-          <p class="ent-desc" data-en="A crossword puzzle you can play in Japanese, Korean or English. Choose a topic such as fruit, animals or countries and a difficulty level, and a new puzzle is generated on the spot. Clues are written in the language you choose, so it doubles as practice for learning words together with their meanings.">日本語・韓国語・英語の3つの言語で遊べるクロスワードパズルです。果物・動物・国などのお題と、初級・中級・上級の難易度を選ぶと、その場でパズルが自動で作られます。ヒントは選んだ言語で書かれているので、韓国語や英語の単語を意味と一緒に覚える練習にもなります。</p>
-          <p class="ent-links"><a href="https://crossword.labfond.com/howto.html" data-en="How to play">遊び方</a></p>
+          <h4><a class="ent-link" href="https://crossword.labfond.com/" data-en="Multilingual Crossword">多言語クロスワード</a></h4>
+          <p class="ent-tag" data-en="Play in Japanese, Korean or English">日本語・韓国語・英語で遊ぶパズル</p>
+          <p class="ent-desc" data-en="Choose a topic such as fruit, animals or countries and a difficulty, and a new puzzle is made on the spot. Clues come in the language you choose, so you learn words together with their meanings.">果物、動物、国などのお題と難しさを選ぶと、その場で新しい盤面を作ります。ヒントも選んだ言語で出るので、韓国語や英語の単語を意味と一緒に覚える練習になります。</p>
+          <p class="ent-links"><a class="btn" href="https://crossword.labfond.com/" data-en="Open the site">サイトを開く</a><a href="https://crossword.labfond.com/howto.html" data-en="How to play">遊び方</a></p>
+          <dl class="ent-meta"><div><dt data-en="Language">言語</dt><dd data-en="Japanese, Korean, English">日本語・韓国語・英語</dd></div><div><dt data-en="Opened">公開</dt><dd data-en="2026-10">2026年10月</dd></div></dl>
         </div>
       </li>
-      </ol>
+      </ul>
     </section>
+  </section>
+
+  <section class="path" aria-labelledby="path-h">
+    <div class="sec-h"><h2 id="path-h" data-en="A route for learning software testing">ソフトウェアテストを学ぶ道順</h2><a href="/learn-testing" data-en="Open the full guide (Japanese)">道順をくわしく見る</a></div>
+    <p class="sec-lead" data-en="The order to use the sites and notes, for three starting points.">サイトとコラムをどの順番で使うか、今の経験に合わせて3通りにまとめました。</p>
+    <ul class="routes">
+      <li class="route k-exam"><h3><a href="/learn-testing#a" data-en="New to testing">テストがはじめての人</a></h3><ol><li data-en="See how engineering teams work">エンジニアの仕事の全体を見る</li><li data-en="Learn the vocabulary">テストの言葉を知る</li><li data-en="Write and run one test case">1ケース作って実行する</li><li data-en="Learn common bugs">よくあるバグを知る</li></ol><p class="goal"><b data-en="By the end">終わったら</b><span data-en="You can write test cases and bug reports from a spec">仕様書を見て、テストケースとバグ報告を書ける</span></p></li>
+      <li class="route k-learn"><h3><a href="/learn-testing#b" data-en="Taking the JSTQB FL exam">JSTQB FLを受ける人</a></h3><ol><li data-en="See how questions are split">出題の配分を知る</li><li data-en="Read the syllabus">シラバスを通して読む</li><li data-en="Drill by chapter">章ごとに解く</li><li data-en="Practise calculations">計算問題を固める</li><li data-en="Take a timed mock exam">時間を計って解く</li></ol><p class="goal"><b data-en="By the end">終わったら</b><span data-en="You clear the 26-of-40 pass line reliably in a 60-minute mock exam">40問・60分の模擬試験で、合格ラインの26問を安定して超える</span></p></li>
+      <li class="route k-tool"><h3><a href="/learn-testing#c" data-en="One year or more on the job">実務1年以上の人</a></h3><ol><li data-en="Separate viewpoints and techniques">観点と技法を分ける</li><li data-en="Design tests from a spec">仕様書から設計する</li><li data-en="Try them on a buggy form">バグ入りのフォームで試す</li><li data-en="Add text-length cases">文字の境界を足す</li><li data-en="Consider the next exam">上の資格を考える</li></ol><p class="goal"><b data-en="By the end">終わったら</b><span data-en="You can choose techniques and explain why">観点と技法を選び、理由を説明できる</span></p></li>
+    </ul>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-h">
+    <div class="sec-h"><h2 id="notes-h" data-en="Latest notes (in Japanese)">新しいコラム</h2><a href="/articles/" data-en="All 15 notes">15本すべて見る</a></div>
+    <ol class="note-list">
+      <li class="note k-text"><span class="tile" aria-hidden="true">3位<small>バイトは8位</small></span><div class="note-b"><div class="note-k"><b>文字とテキスト</b><time datetime="2026-12-18">2026年12月18日</time></div><a href="/articles/shortest-language">いちばん短い言語はどれか<span>291語を8言語で数えると、日本語は文字数で3位、バイト数で最下位</span></a></div></li>
+      <li class="note k-exam"><span class="tile" aria-hidden="true">v4.0<small>31 → 36</small></span><div class="note-b"><div class="note-k"><b>資格</b><time datetime="2026-12-18">2026年12月18日</time></div><a href="/articles/jstqb-ta-v4">JSTQB テストアナリスト v4.0で何が変わった？<span>旧版との対応表と、予約フォームで試す新しい技法</span></a></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true"><span class="lg">30</span><small>ケース</small></span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/char-limit-tests">文字数上限のテストケース30選<span>境界・文字の種類・空白・入力方法・保存のあと</span></a></div></li>
+      <li class="note k-text"><span class="tile" aria-hidden="true"><span class="lg">𠮷</span></span><div class="note-b"><div class="note-k"><b>文字とテキスト</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う<span>JavaScript・Python・UTF-8・データベース・Xの数え方比較表</span></a></div></li>
+      <li class="note k-language"><span class="tile" aria-hidden="true">4×20<small>＝ 80</small></span><div class="note-b"><div class="note-k"><b>語学</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/numbers-languages">70は「60と10」、80は「4つの20」<span>言語によって違う数字の数え方</span></a></div></li>
+      <li class="note k-language"><span class="tile" aria-hidden="true">하나<small>일</small></span><div class="note-b"><div class="note-k"><b>語学</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/korean-numbers">韓国語の数字はなぜ2種類？<span>漢数詞と固有数詞の使い分け</span></a></div></li>
+    </ol>
   </section>
 
   <section class="about" aria-labelledby="about-h">
     <div class="sec-h"><h2 id="about-h" data-en="About this lab">この実験室について</h2></div>
+    <div class="about-box">
     <div data-lang="ja">
       <p>labfond（ラボフォンド）は、QAエンジニアのFDが個人で運営しているサイトです。日々の仕事で「あると便利」だと感じたものや、楽しみながら知識が身につくものを、ひとつずつ作って公開しています。</p>
       <p>入力した内容をできるだけ外部に送らない作りにすること、計算や説明が正しいことを確かめてから公開することを大切にしています。誤りに気づいたときは<a href="/contact">お問い合わせ</a>から教えてください。運営者について詳しくは<a href="/about">運営者情報</a>へ。</p>
@@ -206,6 +200,7 @@
     <div data-lang="en" hidden>
       <p>labfond is run independently by FD, a QA engineer. I build and publish things that are handy in everyday work, or that help you learn while having fun — one at a time.</p>
       <p>I care about keeping what you type on your own device, and about checking calculations and explanations before publishing. If you spot a mistake, please tell me via the <a href="/contact">contact form</a>. More on the <a href="/about">About page</a>.</p>
+    </div>
     </div>
   </section>
 
@@ -221,6 +216,6 @@
     </nav>
   </footer>
 </div>
-<script src="/assets/lab.js?v=20261218"></script>
+<script src="/assets/lab.js?v=20261219"></script>
 </body>
 </html>

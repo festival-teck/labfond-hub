@@ -24,10 +24,12 @@
 <meta property="og:url" content="https://labfond.com/articles/boundary-value">
 <meta property="og:type" content="article">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで", "description": "境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。", "datePublished": "2026-12-12", "dateModified": "2026-12-18", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/boundary-value", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
-<link rel="stylesheet" href="/assets/lab.css?v=20261218">
+<meta name="theme-color" content="#eef1f4">
+<script>(function(){var t;try{t=localStorage.getItem("labfond-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="/assets/lab.css?v=20261219">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap k-testing">
   <header class="site-header">
     <a class="site-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="var(--ink)"/><path d="M8 5v14M14.2 19V9.2C14.2 6.6 15.6 5.4 18 5.6M11.4 11h6" fill="none" stroke="var(--bg)" stroke-width="2.6"/></svg><span>labfond</span></a>
     <div class="header-right">
@@ -36,25 +38,28 @@
         <a href="/articles/" data-en="Notes">コラム</a>
         <a href="/about" data-en="About">運営者情報</a>
       </nav>
-      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      <div class="controls">
+        <div class="theme" role="group" aria-label="画面の明るさ"><button type="button" data-set="light" data-en="Light">ライト</button><button type="button" data-set="dark" data-en="Dark">ダーク</button></div>
+        <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      </div>
     </div>
   </header>
 
   <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
-  <p class="sheet-no"><span>NOTE-04</span><a href="/articles/#testing">テストの実務</a></p>
-  <h1>境界値テストで見落としやすい5つのポイント<span class="sub-t">仕様書の「以上・未満」から入力欄の上限まで</span></h1>
+  <div class="art-head"><span class="tile" aria-hidden="true"><span>17 | 18</span></span><div class="art-t"><div class="note-k"><a href="/articles/#testing">テストの実務</a></div><h1>境界値テストで見落としやすい5つのポイント<span class="sub-t">仕様書の「以上・未満」から入力欄の上限まで</span></h1></div></div>
   <dl class="sheet-meta">
     <div><dt>公開</dt><dd><time datetime="2026-12-12">2026年12月12日</time></dd></div>
     <div><dt>更新</dt><dd><time datetime="2026-12-18">2026年12月18日</time></dd></div>
     <div><dt>書いた人</dt><dd><a href="/about">FD</a>（QAエンジニア）</dd></div>
     <div><dt>確かめ方</dt><dd>3値の答えをプログラムで計算し、ISTQBの解説文書の例と照合</dd></div>
   </dl>
+  <nav class="toc" aria-labelledby="toc-h"><b id="toc-h">目次</b><ol><li><a href="#s1">バグは「範囲の端」に集まりやすい</a></li><li><a href="#s2">基本：2値と3値の境界値分析</a></li><li><a href="#s3">ポイント1：「以上・以下・未満・超」を読み違えない</a></li><li><a href="#s4">ポイント2：「隣の値」は最小単位で決まる</a></li><li><a href="#s5">ポイント3：画面に書いていない境界を探す</a></li><li><a href="#s6">ポイント4：条件が重なると境界も増える</a></li><li><a href="#s7">ポイント5：日付と時刻の境界</a></li><li><a href="#s8">まとめ：境界値テストのチェックリスト</a></li><li><a href="#s9">手を動かして練習するなら</a></li><li><a href="#sources">出典と確認</a></li></ol></nav>
   <div class="article">
-    <h2>バグは「範囲の端」に集まりやすい</h2>
+    <h2 id="s1">バグは「範囲の端」に集まりやすい</h2>
     <p>「18歳以上なら登録できる」「3,000円以上で送料無料」――仕様には、こうした<b>範囲の決まり</b>がたくさん出てきます。そして実装のミスは、範囲の真ん中よりも<b>端（境目）</b>で起きやすいことが知られています。<code>&gt;=</code> と書くべきところを <code>&gt;</code> と書いてしまう、といった1文字の違いで、境目の1つの値だけがおかしくなるからです。</p>
     <p>この「境目とそのすぐ隣」を狙って試す方法が<b>境界値分析</b>です。この記事では、基本をおさらいしたうえで、QAエンジニアとして現場でテストをしていて見落としやすいと感じる5つのポイントを紹介します。</p>
 
-    <h2>基本：2値と3値の境界値分析</h2>
+    <h2 id="s2">基本：2値と3値の境界値分析</h2>
     <p>まず入力を、同じ扱いになる値のまとまり（<b>同値パーティション</b>）に分けます。例として「18歳以上65歳未満が対象」という年齢欄（整数のみ）を考えます。</p>
     <div class="tbl" tabindex="0" role="region" aria-label="表"><table>
       <thead><tr><th>パーティション</th><th>範囲</th><th>扱い</th></tr></thead>
@@ -78,11 +83,11 @@
     </div>
     <p>3値のほうがテストは増えますが、2値では見つからないミスも見つけられます。たとえば「20以上なら割引」を <code>x &gt;= 20</code> ではなく <code>x == 20</code> と書いてしまった場合、2値の19と20では仕様どおりに動いて見え、21を試してはじめて間違いだと分かります。</p>
 
-    <h2>ポイント1：「以上・以下・未満・超」を読み違えない</h2>
+    <h2 id="s3">ポイント1：「以上・以下・未満・超」を読み違えない</h2>
     <p>境界値テストの前に、まず<b>境界がどちら側に入るか</b>を確定させます。「以上」「以下」は境界の値を含み、「未満」「超（超える）」は含みません。上の例の「65歳未満」なら、65歳は対象外です。</p>
     <p>注意したいのは、仕様書に「18〜65歳」とだけ書かれている場合です。65歳を含むのかどうかが、書いた人によって違うことがあります。<b>迷う書き方を見つけたら、テストする前に仕様を確認する</b>のが、いちばん安上がりなバグの見つけ方です。</p>
 
-    <h2>ポイント2：「隣の値」は最小単位で決まる</h2>
+    <h2 id="s4">ポイント2：「隣の値」は最小単位で決まる</h2>
     <p>境界の「隣」がいくつになるかは、値の<b>最小単位（精度）</b>で変わります。</p>
     <ul>
       <li>整数の年齢なら、18の隣は17と19</li>
@@ -91,7 +96,7 @@
     </ul>
     <p>最小単位があいまいなまま「17と18を試したからOK」とすると、小数を入れたときの動き（17.5歳はどうなる？）を見落とします。入力できる値の種類そのものも、テストの対象です。</p>
 
-    <h2>ポイント3：画面に書いていない境界を探す</h2>
+    <h2 id="s5">ポイント3：画面に書いていない境界を探す</h2>
     <p>仕様書に書かれた境界だけでなく、<b>システムの中にある境界</b>もあります。</p>
     <ul>
       <li><b>文字数の上限</b>：入力欄の最大文字数と、保存先のデータベースの上限が一致しているか。データベースが「文字数」ではなく「バイト数」で数えていると、日本語や絵文字だけ先にあふれることがあります。</li>
@@ -100,11 +105,11 @@
     </ul>
     <p>上限ちょうどと、上限を1つ超えた長さのテストデータは、手で作ると数え間違えがちです。<a href="https://moji.labfond.com/">モジツール</a>では、指定した文字数のテスト用文字列を作ったり、<a href="https://moji.labfond.com/chars-255.html">255文字</a>・<a href="https://moji.labfond.com/chars-256.html">256文字</a>のような境目の長さを確かめたりできます。</p>
 
-    <h2>ポイント4：条件が重なると境界も増える</h2>
+    <h2 id="s6">ポイント4：条件が重なると境界も増える</h2>
     <p>「購入額3,000円以上で送料無料。ただし会員は2,000円以上で無料」のように条件が組み合わさると、境界は<b>条件ごと</b>にできます。会員と非会員のそれぞれで、1,999円・2,000円・2,999円・3,000円を試さないと、片方の境界しか確かめていないことになります。</p>
     <p>条件が3つ、4つと増えてきたら、境界値分析だけで考えるのではなく、条件の組み合わせを表に整理する<b>デシジョンテーブル</b>と一緒に使うのがおすすめです。</p>
 
-    <h2>ポイント5：日付と時刻の境界</h2>
+    <h2 id="s7">ポイント5：日付と時刻の境界</h2>
     <p>日付と時刻は、境界の宝庫です。</p>
     <ul>
       <li>締め切りの「23:59:59」と翌日の「0:00:00」</li>
@@ -114,7 +119,7 @@
     </ul>
     <p>特に「◯日以内」は、申込日を1日目と数えるのか0日目と数えるのかで結果が1日ずれます。ポイント1と同じく、まず数え方を仕様で確認しましょう。</p>
 
-    <h2>まとめ：境界値テストのチェックリスト</h2>
+    <h2 id="s8">まとめ：境界値テストのチェックリスト</h2>
     <div class="tbl"><table>
       <thead><tr><th>確認すること</th><th>例</th></tr></thead>
       <tbody>
@@ -127,7 +132,7 @@
       </tbody>
     </table></div>
 
-    <h2>手を動かして練習するなら</h2>
+    <h2 id="s9">手を動かして練習するなら</h2>
     <ul>
       <li><a href="https://tesdori.labfond.com/">テスドリ</a>：JSTQB の練習問題サイトです。Foundation Level の第4章で、境界値分析のテストケース数を求める計算問題を解けます。</li>
       <li><a href="https://otesuto.labfond.com/">テスプラ</a>：架空のレストラン「おてすと亭」の予約フォームと仕様書を使って、テスト設計から実施までを練習できます。</li>
@@ -160,11 +165,11 @@
   </script>
 
   <section class="more" aria-labelledby="more-h">
-    <div class="sec-h"><h2 id="more-h" data-en="Related notes">つづけて読む</h2><a href="/articles/" data-en="All notes →">すべてのコラム →</a></div>
+    <div class="sec-h"><h2 id="more-h" data-en="Related notes">つづけて読む</h2><a href="/articles/" data-en="All notes">すべてのコラム</a></div>
     <ol class="note-list">
-      <li><span class="no">NOTE-14</span><a href="/articles/jstqb-ta-v4">JSTQB テストアナリスト v4.0で何が変わった？ ― 旧版との対応表と、予約フォームで試す新しい技法</a></li>
-      <li><span class="no">NOTE-13</span><a href="/articles/char-limit-tests">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと</a></li>
-      <li><span class="no">NOTE-06</span><a href="/articles/test-viewpoint">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a></li>
+      <li class="note k-exam"><span class="tile" aria-hidden="true">v4.0<small>31 → 36</small></span><div class="note-b"><div class="note-k"><b>資格</b><time datetime="2026-12-18">2026年12月18日</time></div><a href="/articles/jstqb-ta-v4">JSTQB テストアナリスト v4.0で何が変わった？<span>旧版との対応表と、予約フォームで試す新しい技法</span></a></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true"><span class="lg">30</span><small>ケース</small></span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/char-limit-tests">文字数上限のテストケース30選<span>境界・文字の種類・空白・入力方法・保存のあと</span></a></div></li>
+      <li class="note k-testing"><span class="tile" aria-hidden="true">観点<small>何を見る？</small></span><div class="note-b"><div class="note-k"><b>テストの実務</b><time datetime="2026-12-14">2026年12月14日</time></div><a href="/articles/test-viewpoint">テスト観点とは？<span>テストケースを書く前に「何を確かめるか」を整理する</span></a></div></li>
     </ol>
   </section>
 
@@ -180,6 +185,6 @@
     </nav>
   </footer>
 </div>
-<script src="/assets/lab.js?v=20261218"></script>
+<script src="/assets/lab.js?v=20261219"></script>
 </body>
 </html>
