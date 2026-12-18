@@ -26,13 +26,13 @@
 <style>
   :root {
     --bg: #f4f4f1; --paper: #fbfbf9; --ink: #1d1f22; --sub: #5d6168; --line: #d9d9d3; --rule: #1d1f22;
-    --accent: #1e4e8c; --text: var(--ink); --text-sub: var(--sub); --border: var(--line); --panel: var(--paper); --accent-soft: #e6ecf4; --radius: 4px;
+    --c-tool: #1e4e8c; --c-learn: #2f6b4f; --c-quiz: #a4492f; --c-game: #6b5a2e; --accent: #1e4e8c; --text: var(--ink); --text-sub: var(--sub); --border: var(--line); --panel: var(--paper); --accent-soft: #e6ecf4; --radius: 4px;
     --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg: #161718; --paper: #1d1e20; --ink: #ececea; --sub: #a3a6ab; --line: #34363a; --rule: #ececea; --accent: #8fb3e6; --accent-soft: #24303f; }
+    :root:not([data-theme="light"]) { --bg: #161718; --paper: #1d1e20; --ink: #ececea; --sub: #a3a6ab; --line: #34363a; --rule: #ececea; --accent: #8fb3e6; --accent-soft: #24303f; --c-tool: #8fb3e6; --c-learn: #86c4a4; --c-quiz: #e59a80; --c-game: #cdb87f; }
   }
-  :root[data-theme="dark"] { --bg: #161718; --paper: #1d1e20; --ink: #ececea; --sub: #a3a6ab; --line: #34363a; --rule: #ececea; --accent: #8fb3e6; --accent-soft: #24303f; }
+  :root[data-theme="dark"] { --bg: #161718; --paper: #1d1e20; --ink: #ececea; --sub: #a3a6ab; --line: #34363a; --rule: #ececea; --accent: #8fb3e6; --accent-soft: #24303f; --c-tool: #8fb3e6; --c-learn: #86c4a4; --c-quiz: #e59a80; --c-game: #cdb87f; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body { background: var(--bg); color: var(--ink); font-family: "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", sans-serif; line-height: 1.75;
@@ -105,7 +105,7 @@
       <nav class="site-nav">
         <a href="/#sites" data-en="Sites">サイト一覧</a>
         <a href="/articles/" data-en="Columns">コラム</a>
-        <a href="/about.html" data-en="About">運営者情報</a>
+        <a href="/about" data-en="About">運営者情報</a>
       </nav>
       <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
     </div>
@@ -120,18 +120,18 @@
   <section class="notes" aria-labelledby="notes-h">
     <div class="sec-h"><h2 id="notes-h" data-en="Lab notes (columns, Japanese)">実験ノート（コラム）</h2><a href="/articles/" data-en="All columns →">すべてのコラム →</a></div>
     <ol class="note-list">
-      <li><time>2026.12.14</time><span class="n-cat">テストの実務</span><a href="/articles/char-limit-tests.html">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと</a></li>
-      <li><time>2026.12.14</time><span class="n-cat">文字とテキスト</span><a href="/articles/char-count-methods.html">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a></li>
-      <li><time>2026.12.14</time><span class="n-cat">テストの実務</span><a href="/articles/test-viewpoint.html">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a></li>
-      <li><time>2026.12.14</time><span class="n-cat">語学</span><a href="/articles/numbers-languages.html">70は「60と10」、80は「4つの20」 ― 言語によって違う数字の数え方</a></li>
-      <li><time>2026.12.14</time><span class="n-cat">語学</span><a href="/articles/korean-numbers.html">韓国語の数字はなぜ2種類？ ― 漢数詞と固有数詞の使い分け</a></li>
-      <li><time>2026.12.14</time><span class="n-cat">資格</span><a href="/articles/jstqb-fl-study.html">JSTQB Foundation Level の勉強の進め方 ― 章ごとの出題数から考える</a></li>
+      <li><time>2026.12.14</time><span class="n-cat">テストの実務</span><a href="/articles/char-limit-tests">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと</a></li>
+      <li><time>2026.12.14</time><span class="n-cat">文字とテキスト</span><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a></li>
+      <li><time>2026.12.14</time><span class="n-cat">テストの実務</span><a href="/articles/test-viewpoint">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a></li>
+      <li><time>2026.12.14</time><span class="n-cat">語学</span><a href="/articles/numbers-languages">70は「60と10」、80は「4つの20」 ― 言語によって違う数字の数え方</a></li>
+      <li><time>2026.12.14</time><span class="n-cat">語学</span><a href="/articles/korean-numbers">韓国語の数字はなぜ2種類？ ― 漢数詞と固有数詞の使い分け</a></li>
+      <li><time>2026.12.14</time><span class="n-cat">資格</span><a href="/articles/jstqb-fl-study">JSTQB Foundation Level の勉強の進め方 ― 章ごとの出題数から考える</a></li>
     </ol>
   </section>
 
   <section class="catalog" id="sites" aria-labelledby="cat-h">
     <div class="sec-h"><h2 id="cat-h" data-en="Catalog">サイト目録</h2><nav class="jump" aria-label="分類"><a href="#cat-tool" data-en="Tools">ツール</a> <a href="#cat-learn" data-en="Learning">学習サイト</a> <a href="#cat-quiz" data-en="Quizzes">クイズ</a> <a href="#cat-game" data-en="Games">ゲーム</a></nav></div>
-    <section class="cat" id="cat-tool" style="--c:#1e4e8c">
+    <section class="cat" id="cat-tool" style="--c:var(--c-tool)">
       <h3 class="cat-h"><span class="sq" aria-hidden="true"></span><span data-en="Tools">ツール</span><span class="cat-sub" data-en="Handy utilities — count characters or look up a word in many languages">作業にすぐ使える、文字数カウントや多言語の調べもの</span></h3>
       <ol class="entries">
       <li class="entry">
@@ -154,7 +154,7 @@
       </li>
       </ol>
     </section>
-    <section class="cat" id="cat-learn" style="--c:#2f6b4f">
+    <section class="cat" id="cat-learn" style="--c:var(--c-learn)">
       <h3 class="cat-h"><span class="sq" aria-hidden="true"></span><span data-en="Learning">学習サイト</span><span class="cat-sub" data-en="Learn software testing and engineering roles, hands-on">ソフトウェアテストやエンジニアの仕事を、手を動かしながら学ぶ</span></h3>
       <ol class="entries">
       <li class="entry">
@@ -186,15 +186,15 @@
       </li>
       </ol>
     </section>
-    <section class="cat" id="cat-quiz" style="--c:#a4492f">
+    <section class="cat" id="cat-quiz" style="--c:var(--c-quiz)">
       <h3 class="cat-h"><span class="sq" aria-hidden="true"></span><span data-en="Quizzes">クイズ</span><span class="cat-sub" data-en="Learn color names and kanji readings through quizzes">色の名前や漢字の読み方を、クイズで楽しく覚える</span></h3>
       <ol class="entries">
       <li class="entry">
         <span class="no">LAB-02</span>
         <div class="ent-main">
           <h3><a class="ent-link" href="https://colorquiz.labfond.com/" data-en="What Color Is This?">これは何色？</a></h3>
-          <p class="ent-tag" data-en="Color name quiz">色の名前当てクイズ</p>
-          <p class="ent-desc" data-en="Look at a color and pick its correct name from four choices. Five levels take you from everyday colors like red and blue to traditional Japanese colors such as kurenai and asagi-iro. After each correct answer you&#x27;ll see where the color name comes from and how it is used — great for designers who want to learn color names, or anyone curious about Japanese color culture.">表示された色を見て、正しい色の名前を4択で選ぶクイズです。赤や青などの定番の色から、紅（くれない）や浅葱色（あさぎいろ）といった日本の伝統色まで、5つのレベルがあります。正解後には色の由来や使われ方が表示されるので、デザインで色名を正確に覚えたい人や、日本の色の文化に興味がある人におすすめです。</p>
+          <p class="ent-tag" data-en="Color name quiz and color games">色の名前当てクイズと色の遊び</p>
+          <p class="ent-desc" data-en="Look at a color and pick its correct name from four choices. Five levels take you from everyday colors like red and blue to traditional Japanese colors such as kurenai and asagi-iro, and each correct answer shows where the name comes from. There is also a daily Color Memory Test, where you see a color for 5 seconds and recreate it from memory, and Odd Color Out, where you find the one different tile among 15. A dictionary explains traditional Japanese colors one by one.">表示された色を見て、正しい色の名前を4択で選ぶクイズです。赤や青などの定番の色から、紅（くれない）や浅葱色（あさぎいろ）といった日本の伝統色まで5つのレベルがあり、正解後には色の由来が表示されます。5秒見た色を記憶で再現する「色の記憶テスト」、15枚から1枚だけ違う色を探す「色違い探し」、和色を1色ずつ解説する辞典もあります。</p>
           <p class="ent-links"><a href="https://colorquiz.labfond.com/wairo.html" data-en="Traditional Japanese colors">和色図鑑</a><a href="https://colorquiz.labfond.com/hex-color-code.html" data-en="Reading HEX color codes">カラーコードの読み方</a></p>
         </div>
       </li>
@@ -209,7 +209,7 @@
       </li>
       </ol>
     </section>
-    <section class="cat" id="cat-game" style="--c:#6b5a2e">
+    <section class="cat" id="cat-game" style="--c:var(--c-game)">
       <h3 class="cat-h"><span class="sq" aria-hidden="true"></span><span data-en="Games">ゲーム</span><span class="cat-sub" data-en="Puzzles that double as language practice">遊びながら語学の練習にもなるパズル</span></h3>
       <ol class="entries">
       <li class="entry">
@@ -229,11 +229,11 @@
     <div class="sec-h"><h2 id="about-h" data-en="About this lab">この実験室について</h2></div>
     <div data-lang="ja">
       <p>labfond（ラボフォンド）は、QAエンジニアのFDが個人で運営しているサイトです。日々の仕事で「あると便利」だと感じたものや、楽しみながら知識が身につくものを、ひとつずつ作って公開しています。</p>
-      <p>入力した内容をできるだけ外部に送らない作りにすること、計算や説明が正しいことを確かめてから公開することを大切にしています。誤りに気づいたときは<a href="/contact.html">お問い合わせ</a>から教えてください。運営者について詳しくは<a href="/about.html">運営者情報</a>へ。</p>
+      <p>入力した内容をできるだけ外部に送らない作りにすること、計算や説明が正しいことを確かめてから公開することを大切にしています。誤りに気づいたときは<a href="/contact">お問い合わせ</a>から教えてください。運営者について詳しくは<a href="/about">運営者情報</a>へ。</p>
     </div>
     <div data-lang="en" hidden>
       <p>labfond is run independently by FD, a QA engineer. I build and publish things that are handy in everyday work, or that help you learn while having fun — one at a time.</p>
-      <p>I care about keeping what you type on your own device, and about checking calculations and explanations before publishing. If you spot a mistake, please tell me via the <a href="/contact.html">contact form</a>. More on the <a href="/about.html">About page</a>.</p>
+      <p>I care about keeping what you type on your own device, and about checking calculations and explanations before publishing. If you spot a mistake, please tell me via the <a href="/contact">contact form</a>. More on the <a href="/about">About page</a>.</p>
     </div>
   </section>
 
@@ -242,9 +242,9 @@
     <nav>
       <a href="/" data-en="Home">トップ</a>
       <a href="/articles/" data-en="Columns">コラム</a>
-      <a href="/about.html" data-en="About">運営者情報</a>
-      <a href="/privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
-      <a href="/contact.html" data-en="Contact">お問い合わせ</a>
+      <a href="/about" data-en="About">運営者情報</a>
+      <a href="/privacy" data-en="Privacy Policy">プライバシーポリシー</a>
+      <a href="/contact" data-en="Contact">お問い合わせ</a>
     </nav>
   </footer>
 </div>

@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<link rel="canonical" href="https://labfond.com/articles/boundary-value.html">
+<link rel="canonical" href="https://labfond.com/articles/boundary-value">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
@@ -21,9 +21,9 @@
 <meta name="description" content="境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。">
 <meta property="og:title" content="境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで｜labfond">
 <meta property="og:description" content="境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。">
-<meta property="og:url" content="https://labfond.com/articles/boundary-value.html">
+<meta property="og:url" content="https://labfond.com/articles/boundary-value">
 <meta property="og:type" content="article">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで", "description": "境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。", "datePublished": "2026-12-12", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/boundary-value.html", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about.html"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで", "description": "境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。", "datePublished": "2026-12-12", "dateModified": "2026-12-18", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/boundary-value", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
 <style>
   :root {
     --bg: #f4f4f1; --panel: #fbfbf9; --border: #d9d9d3; --text: #1d1f22;
@@ -74,7 +74,7 @@
   .updated { color: var(--text-sub); font-size: 0.8rem !important; margin-top: 24px; }
   .form-btn {
     display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 10px;
-    background: var(--accent); color: #fff !important; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+    background: var(--accent); color: var(--bg) !important; text-decoration: none; font-weight: 700; font-size: 0.9rem;
   }
   .form-btn:hover { opacity: 0.9; }
   .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 0 14px; }
@@ -116,7 +116,7 @@
       <nav class="site-nav">
         <a href="/#sites" data-en="Sites">サイト一覧</a>
         <a href="/articles/" data-en="Columns">コラム</a>
-        <a href="/about.html" data-en="About">運営者情報</a>
+        <a href="/about" data-en="About">運営者情報</a>
       </nav>
       <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
     </div>
@@ -124,7 +124,7 @@
 
   <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
   <h1>境界値テストで見落としやすい5つのポイント<br>― 仕様書の「以上・未満」から入力欄の上限まで</h1>
-  <p class="meta">公開日：2026年12月12日｜運営者：FD</p>
+  <p class="meta">公開日：2026年12月12日｜更新日：2026年12月18日｜運営者：FD</p>
   <div class="article">
     <h2>バグは「範囲の端」に集まりやすい</h2>
     <p>「18歳以上なら登録できる」「3,000円以上で送料無料」――仕様には、こうした<b>範囲の決まり</b>がたくさん出てきます。そして実装のミスは、範囲の真ん中よりも<b>端（境目）</b>で起きやすいことが知られています。<code>&gt;=</code> と書くべきところを <code>&gt;</code> と書いてしまう、といった1文字の違いで、境目の1つの値だけがおかしくなるからです。</p>
@@ -143,9 +143,10 @@
     <p>境界値は、各パーティションの端の値です。ここでは 17・18・64・65 になります。ソフトウェアテストの資格 ISTQB／JSTQB の Foundation Level シラバス（Version 4.0）では、次の2つのやり方が紹介されています。</p>
     <ul>
       <li><b>2値境界値分析</b>：境界の値と、隣のパーティションのいちばん近い値を試す → 17・18・64・65</li>
-      <li><b>3値境界値分析</b>：境界の値と、その両隣の値を試す → 17・18・19・63・64・65</li>
+      <li><b>3値境界値分析</b>：境界の値と、その両隣の値を試す → 16・17・18・19・63・64・65・66</li>
     </ul>
-    <p>3値のほうがテストは増えますが、「<code>age == 18</code> のときだけ通す」のような、境界の片側しか見ない実装ミスも見つけやすくなります。</p>
+    <p>3値の答えは8個です。境界値は18と64だけでなく、外側のパーティションの端である17と65も含むので、17の隣の16、65の隣の66まで入ります。有効な範囲の端（18と64）だけに3値を当てはめると 17・18・19・63・64・65 の6個になり、数え間違えやすいところです。</p>
+    <p>3値のほうがテストは増えますが、2値では見つからないミスも見つけられます。たとえば「20以上なら割引」を <code>x &gt;= 20</code> ではなく <code>x == 20</code> と書いてしまった場合、2値の19と20では仕様どおりに動いて見え、21を試してはじめて間違いだと分かります。</p>
 
     <h2>ポイント1：「以上・以下・未満・超」を読み違えない</h2>
     <p>境界値テストの前に、まず<b>境界がどちら側に入るか</b>を確定させます。「以上」「以下」は境界の値を含み、「未満」「超（超える）」は含みません。上の例の「65歳未満」なら、65歳は対象外です。</p>
@@ -201,17 +202,18 @@
       <li><a href="https://tesdori.labfond.com/">テスドリ</a>：JSTQB の練習問題サイトです。Foundation Level の第4章で、境界値分析のテストケース数を求める計算問題を解けます。</li>
       <li><a href="https://otesuto.labfond.com/">テスプラ</a>：架空のレストラン「おてすと亭」の予約フォームと仕様書を使って、テスト設計から実施までを練習できます。</li>
     </ul>
+    <p class="note-box"><b>訂正（2026年12月18日）</b>：3値境界値分析の値を6個としていましたが、正しくは16と66を加えた8個です。あわせて、3値でしか見つからないミスの例を差し替えました。</p>
     <p class="note-box">この記事は、筆者（QAエンジニア）の実務経験と、ISTQB／JSTQB Foundation Level シラバスの内容をもとに書いています。用語の正確な定義は、公式のシラバスで確認してください。</p>
   </div>
 
   <div class="more">
     <h2 data-en="More columns">ほかのコラム</h2>
     <ul class="article-list">
-      <li><a href="/articles/char-limit-tests.html">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと</a><p>入力欄の文字数上限をテストするときに試したい30のケースを、境界値、文字の種類（絵文字・𠮷・半角カナ）、空白と改行、入力のしかた、保存したあとの表示の5つに分けて紹介します。</p></li>
-      <li><a href="/articles/test-viewpoint.html">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a><p>テストケースをいきなり書くと、漏れや重複が起きやすくなります。テスト観点の考え方と洗い出し方、観点表の作り方を、予約フォームの例で解説します。</p></li>
-      <li><a href="/articles/flaky-bug.html">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報</a><p>「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。</p></li>
-      <li><a href="/articles/form-bugs.html">入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと</a><p>前後の空白、全角数字、上限ちょうどの文字数、二重送信、ブラウザの「戻る」…。入力フォームのテストで、筆者が最初に試すことにしている10のパターンを紹介します。</p></li>
-      <li><a href="/articles/char-count-methods.html">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a><p>「𠮷野家」は3文字？4文字？絵文字や半角カナ、濁点を使った文字列を、JavaScript・Python・UTF-8・Shift_JIS・Xの数え方で実際に数えた比較表と、データベースごとの上限の数え方を解説します。</p></li>
+      <li><a href="/articles/char-limit-tests">文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと</a><p>入力欄の文字数上限をテストするときに試したい30のケースを、境界値、文字の種類（絵文字・𠮷・半角カナ）、空白と改行、入力のしかた、保存したあとの表示の5つに分けて紹介します。</p></li>
+      <li><a href="/articles/test-viewpoint">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a><p>テストケースをいきなり書くと、漏れや重複が起きやすくなります。テスト観点の考え方と洗い出し方、観点表の作り方を、予約フォームの例で解説します。</p></li>
+      <li><a href="/articles/flaky-bug">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報</a><p>「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。</p></li>
+      <li><a href="/articles/form-bugs">入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと</a><p>前後の空白、全角数字、上限ちょうどの文字数、二重送信、ブラウザの「戻る」…。入力フォームのテストで、筆者が最初に試すことにしている10のパターンを紹介します。</p></li>
+      <li><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a><p>「𠮷野家」は3文字？4文字？絵文字や半角カナ、濁点を使った文字列を、JavaScript・Python・UTF-8・Shift_JIS・Xの数え方で実際に数えた比較表と、データベースごとの上限の数え方を解説します。</p></li>
     </ul>
   </div>
   <footer class="site-footer">
@@ -219,9 +221,9 @@
     <nav>
       <a href="/" data-en="Home">トップ</a>
       <a href="/articles/" data-en="Columns">コラム</a>
-      <a href="/about.html" data-en="About">運営者情報</a>
-      <a href="/privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
-      <a href="/contact.html" data-en="Contact">お問い合わせ</a>
+      <a href="/about" data-en="About">運営者情報</a>
+      <a href="/privacy" data-en="Privacy Policy">プライバシーポリシー</a>
+      <a href="/contact" data-en="Contact">お問い合わせ</a>
     </nav>
   </footer>
 </div>

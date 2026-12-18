@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<link rel="canonical" href="https://labfond.com/articles/char-limit-tests.html">
+<link rel="canonical" href="https://labfond.com/articles/char-limit-tests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
@@ -21,9 +21,9 @@
 <meta name="description" content="入力欄の文字数上限をテストするときに試したい30のケースを、境界値、文字の種類（絵文字・𠮷・半角カナ）、空白と改行、入力のしかた、保存したあとの表示の5つに分けて紹介します。">
 <meta property="og:title" content="文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと｜labfond">
 <meta property="og:description" content="入力欄の文字数上限をテストするときに試したい30のケースを、境界値、文字の種類（絵文字・𠮷・半角カナ）、空白と改行、入力のしかた、保存したあとの表示の5つに分けて紹介します。">
-<meta property="og:url" content="https://labfond.com/articles/char-limit-tests.html">
+<meta property="og:url" content="https://labfond.com/articles/char-limit-tests">
 <meta property="og:type" content="article">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと", "description": "入力欄の文字数上限をテストするときに試したい30のケースを、境界値、文字の種類（絵文字・𠮷・半角カナ）、空白と改行、入力のしかた、保存したあとの表示の5つに分けて紹介します。", "datePublished": "2026-12-14", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/char-limit-tests.html", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about.html"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "文字数上限のテストケース30選 ― 境界・文字の種類・空白・入力方法・保存のあと", "description": "入力欄の文字数上限をテストするときに試したい30のケースを、境界値、文字の種類（絵文字・𠮷・半角カナ）、空白と改行、入力のしかた、保存したあとの表示の5つに分けて紹介します。", "datePublished": "2026-12-14", "dateModified": "2026-12-18", "inLanguage": "ja", "mainEntityOfPage": "https://labfond.com/articles/char-limit-tests", "author": {"@type": "Person", "name": "FD", "url": "https://labfond.com/about"}, "publisher": {"@type": "Organization", "name": "labfond", "url": "https://labfond.com/"}}</script>
 <style>
   :root {
     --bg: #f4f4f1; --panel: #fbfbf9; --border: #d9d9d3; --text: #1d1f22;
@@ -74,7 +74,7 @@
   .updated { color: var(--text-sub); font-size: 0.8rem !important; margin-top: 24px; }
   .form-btn {
     display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 10px;
-    background: var(--accent); color: #fff !important; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+    background: var(--accent); color: var(--bg) !important; text-decoration: none; font-weight: 700; font-size: 0.9rem;
   }
   .form-btn:hover { opacity: 0.9; }
   .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 0 14px; }
@@ -116,7 +116,7 @@
       <nav class="site-nav">
         <a href="/#sites" data-en="Sites">サイト一覧</a>
         <a href="/articles/" data-en="Columns">コラム</a>
-        <a href="/about.html" data-en="About">運営者情報</a>
+        <a href="/about" data-en="About">運営者情報</a>
       </nav>
       <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
     </div>
@@ -124,10 +124,10 @@
 
   <p class="note-box" data-lang="en" hidden>This article is available in Japanese only.</p>
   <h1>文字数上限のテストケース30選<br>― 境界・文字の種類・空白・入力方法・保存のあと</h1>
-  <p class="meta">公開日：2026年12月14日｜運営者：FD</p>
+  <p class="meta">公開日：2026年12月14日｜更新日：2026年12月18日｜運営者：FD</p>
   <div class="article">
     <h2>「上限ちょうど」だけでは足りない</h2>
-    <p>「名前は20文字まで」のような文字数の上限は、ほとんどのフォームにあります。テストでは上限ちょうどと1文字超えを試すのが基本ですが、それだけでは見つからないバグもたくさんあります。<a href="/articles/char-count-methods.html">同じ文字列でも数え方によって文字数が変わる</a>からです。</p>
+    <p>「名前は20文字まで」のような文字数の上限は、ほとんどのフォームにあります。テストでは上限ちょうどと1文字超えを試すのが基本ですが、それだけでは見つからないバグもたくさんあります。<a href="/articles/char-count-methods">同じ文字列でも数え方によって文字数が変わる</a>からです。</p>
     <p>ここでは、筆者がQAとして文字数上限のある欄をテストするときに使っている30のケースを、5つのグループに分けて紹介します。上限を N 文字とします。</p>
 
     <h2>1. 境界の長さ（5ケース）</h2>
@@ -197,7 +197,7 @@
     </table></div>
 
     <h2>全部やる時間がないときは</h2>
-    <p>すべてのケースを毎回試す必要はありません。優先したいのは、<b>No.2（N文字ちょうど）・No.3（N+1文字）・No.9〜11（絵文字と𠮷）・No.17（改行）・No.25（サーバー側のチェック）</b>です。この6つで、文字数まわりのよくあるバグの多くを確かめられます。</p>
+    <p>すべてのケースを毎回試す必要はありません。優先したいのは、<b>No.2（N文字ちょうど）・No.3（N+1文字）・No.9〜11（絵文字と𠮷）・No.17（改行）・No.25（サーバー側のチェック）</b>です。この7つで、文字数まわりのよくあるバグの多くを確かめられます。</p>
 
     <h2>テストデータを作るなら</h2>
     <ul>
@@ -211,11 +211,11 @@
   <div class="more">
     <h2 data-en="More columns">ほかのコラム</h2>
     <ul class="article-list">
-      <li><a href="/articles/test-viewpoint.html">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a><p>テストケースをいきなり書くと、漏れや重複が起きやすくなります。テスト観点の考え方と洗い出し方、観点表の作り方を、予約フォームの例で解説します。</p></li>
-      <li><a href="/articles/flaky-bug.html">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報</a><p>「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。</p></li>
-      <li><a href="/articles/form-bugs.html">入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと</a><p>前後の空白、全角数字、上限ちょうどの文字数、二重送信、ブラウザの「戻る」…。入力フォームのテストで、筆者が最初に試すことにしている10のパターンを紹介します。</p></li>
-      <li><a href="/articles/boundary-value.html">境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで</a><p>境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。</p></li>
-      <li><a href="/articles/char-count-methods.html">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a><p>「𠮷野家」は3文字？4文字？絵文字や半角カナ、濁点を使った文字列を、JavaScript・Python・UTF-8・Shift_JIS・Xの数え方で実際に数えた比較表と、データベースごとの上限の数え方を解説します。</p></li>
+      <li><a href="/articles/test-viewpoint">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a><p>テストケースをいきなり書くと、漏れや重複が起きやすくなります。テスト観点の考え方と洗い出し方、観点表の作り方を、予約フォームの例で解説します。</p></li>
+      <li><a href="/articles/flaky-bug">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報</a><p>「さっきは起きたのに、もう一度やると起きない」。再現しないバグを直してもらうために、その場で集めておきたい情報と、よくある原因、報告の書き方を紹介します。</p></li>
+      <li><a href="/articles/form-bugs">入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと</a><p>前後の空白、全角数字、上限ちょうどの文字数、二重送信、ブラウザの「戻る」…。入力フォームのテストで、筆者が最初に試すことにしている10のパターンを紹介します。</p></li>
+      <li><a href="/articles/boundary-value">境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで</a><p>境界値分析の基本（2値・3値）と、現場で見落としやすい5つのポイントを、年齢・送料・文字数・日付などの具体例で解説します。テスト設計の練習ができるサイトも紹介します。</p></li>
+      <li><a href="/articles/char-count-methods">同じ文字列なのに文字数が違う ― JavaScript・Python・UTF-8・データベース・Xの数え方比較表</a><p>「𠮷野家」は3文字？4文字？絵文字や半角カナ、濁点を使った文字列を、JavaScript・Python・UTF-8・Shift_JIS・Xの数え方で実際に数えた比較表と、データベースごとの上限の数え方を解説します。</p></li>
     </ul>
   </div>
   <footer class="site-footer">
@@ -223,9 +223,9 @@
     <nav>
       <a href="/" data-en="Home">トップ</a>
       <a href="/articles/" data-en="Columns">コラム</a>
-      <a href="/about.html" data-en="About">運営者情報</a>
-      <a href="/privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
-      <a href="/contact.html" data-en="Contact">お問い合わせ</a>
+      <a href="/about" data-en="About">運営者情報</a>
+      <a href="/privacy" data-en="Privacy Policy">プライバシーポリシー</a>
+      <a href="/contact" data-en="Contact">お問い合わせ</a>
     </nav>
   </footer>
 </div>
